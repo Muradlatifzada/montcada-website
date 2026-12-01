@@ -2356,7 +2356,30 @@ height:100%;
   font-size: 24px;
   cursor: pointer;
 }
+/* LAMİNAT — ÜSTÜNLÜKLƏR */
 
+.page-laminat .benefits {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  padding: 13px 5.5%;
+  border-top: 1px solid #c5a36a55;
+  border-bottom: 1px solid #c5a36a55;
+  background: #0c1d16;
+}
+
+.page-laminat .benefit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 4px 12px;
+  border-right: 1px solid #c5a36a55;
+  font-size: 15px;
+}
+
+.page-laminat .benefit:last-child {
+  border: 0;
+}
 .page-laminat .section {
   padding: 35px 5.5%;
 }
