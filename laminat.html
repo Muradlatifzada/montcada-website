@@ -56,22 +56,6 @@ function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),1000
 document.getElementById("prev").addEventListener("click",()=>show(current-1));document.getElementById("next").addEventListener("click",()=>show(current+1));reset();
 </script>
 
-<script>
-(function(){
- const button=document.getElementById("menuToggle");
- const nav=document.getElementById("mainNav");
- if(button && nav){
-  button.addEventListener("click",()=>{
-   const opened=nav.classList.toggle("open");
-   button.setAttribute("aria-expanded",String(opened));
-  });
-  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-   nav.classList.remove("open");
-   button.setAttribute("aria-expanded","false");
-  }));
- }
-})();
-</script>
-
+<script src="header.js"></script>
 </body>
 </html>
