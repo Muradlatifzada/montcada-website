@@ -2408,20 +2408,8 @@ height:100%;
   border-bottom: 1px solid #ffffff18;
 }
 
-@media(max-width:1050px) {
-  .page-laminat .products {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-  }
-}
-
 @media(max-width:850px) {
-  .page-laminat .products {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
 
-  .page-laminat .product img {
-    height: 180px;
-  }
 
   .page-laminat .about {
     grid-template-columns: 1fr;
