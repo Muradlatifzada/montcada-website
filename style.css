@@ -2365,46 +2365,7 @@ height:100%;
   margin-bottom: 22px;
 }
 
-.page-laminat .products {
-  display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: 15px;
-}
 
-.page-laminat .product {
-  min-width: 0;
-  overflow: hidden;
-  background: var(--panel);
-  border-radius: 6px;
-}
-
-.page-laminat .product img {
-  display: block;
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  transition: transform .5s ease;
-}
-
-.page-laminat .product:hover img {
-  transform: scale(1.04);
-}
-
-.page-laminat .product-info {
-  padding: 13px;
-}
-
-.page-laminat .product-info h3 {
-  margin: 0 0 7px;
-  font: 18px "Playfair Display",serif;
-}
-
-.page-laminat .product-info p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-}
 
 .page-laminat .about {
   display: grid;
