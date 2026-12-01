@@ -2255,3 +2255,266 @@ height:100%;
     gap: 10px;
   }
 }
+
+
+
+/* =====================================
+   LAMİNAT SƏHİFƏSİ
+===================================== */
+
+.page-laminat .hero {
+  height: 310px;
+  min-height: 310px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.page-laminat .hero-images,
+.page-laminat .hero-images img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-laminat .hero-images img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.page-laminat .hero-images img.active {
+  opacity: 1;
+}
+
+.page-laminat .hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7,20,15,.95),
+    rgba(7,20,15,.65) 45%,
+    rgba(7,20,15,.12)
+  );
+}
+
+.page-laminat .hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 34px 5.8%;
+  max-width: 650px;
+}
+
+.page-laminat .actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.page-laminat .dots {
+  position: absolute;
+  z-index: 3;
+  left: 5.8%;
+  bottom: 22px;
+  display: flex;
+  gap: 12px;
+}
+
+.page-laminat .dot {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.page-laminat .dot.active {
+  background: var(--gold);
+}
+
+.page-laminat .arrows {
+  position: absolute;
+  z-index: 3;
+  right: 5.5%;
+  bottom: 15px;
+  display: flex;
+  gap: 12px;
+}
+
+.page-laminat .arrows button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: rgba(7,20,15,.6);
+  color: var(--cream);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.page-laminat .section {
+  padding: 35px 5.5%;
+}
+
+.page-laminat .section-head {
+  margin-bottom: 22px;
+}
+
+.page-laminat .products {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 15px;
+}
+
+.page-laminat .product {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border-radius: 6px;
+}
+
+.page-laminat .product img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.page-laminat .product:hover img {
+  transform: scale(1.04);
+}
+
+.page-laminat .product-info {
+  padding: 13px;
+}
+
+.page-laminat .product-info h3 {
+  margin: 0 0 7px;
+  font: 18px "Playfair Display",serif;
+}
+
+.page-laminat .product-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.page-laminat .about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--panel);
+}
+
+.page-laminat .about img {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+}
+
+.page-laminat .about-copy {
+  padding: 38px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page-laminat .about-copy h2 {
+  font: 500 36px/1.15 "Playfair Display",serif;
+  margin: 10px 0;
+}
+
+.page-laminat .about-copy p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.page-laminat .about-points {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.page-laminat .about-points div {
+  padding: 9px 0;
+  border-bottom: 1px solid #ffffff18;
+}
+
+@media(max-width:1050px) {
+  .page-laminat .products {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:850px) {
+  .page-laminat .products {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .page-laminat .product img {
+    height: 180px;
+  }
+
+  .page-laminat .about {
+    grid-template-columns: 1fr;
+  }
+
+  .page-laminat .about img {
+    min-height: 240px;
+    max-height: 300px;
+  }
+
+  .page-laminat .about-copy {
+    padding: 30px 6%;
+  }
+}
+
+@media(max-width:520px) {
+  .page-laminat .hero {
+    height: 380px;
+    min-height: 380px;
+  }
+
+  .page-laminat .hero-content {
+    padding: 35px 6%;
+  }
+
+  .page-laminat .hero h1 {
+    font-size: 42px;
+  }
+
+  .page-laminat .hero p {
+    font-size: 14px;
+  }
+
+  .page-laminat .section {
+    padding: 25px 4%;
+  }
+
+  .page-laminat .products {
+    gap: 9px;
+  }
+
+  .page-laminat .product img {
+    height: 145px;
+  }
+
+  .page-laminat .product-info {
+    padding: 9px;
+  }
+
+  .page-laminat .product-info h3 {
+    font-size: 14px;
+  }
+
+  .page-laminat .about-copy h2 {
+    font-size: 30px;
+  }
+}
