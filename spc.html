@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MONTCADA | SPC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
 :root{--bg:#071f16;--deep:#041a12;--gold:#c59a4a;--cream:#eee8d8;--muted:#b6b6a6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}
@@ -58,25 +58,10 @@ nav a:hover,nav a.active{color:var(--gold)}
 
 </style>
 </head>
-<body>
-<div class="topbar"><div><span>☎ +994 70 364 03 09</span><span>☎ +994 55 204 65 98</span><span>✉ info@montcada.az</span></div><div>AZ　 RU　 EN</div></div>
+<body class="page-spc">
 
-<header>
- <a class="brand" href="index.html" aria-label="MONTCADA ana səhifə"><img src="montcada-logo.webp" alt="MONTCADA"></a>
- <button class="menu-toggle" id="menuToggle" aria-label="Menyunu aç" aria-expanded="false">☰</button>
- <nav id="mainNav">
-  <a href="mebel.html">Mebel</a>
-  <a href="decking.html">Decking</a>
-  <a href="divar-panelleri.html">Divar panelləri</a>
-  <a href="parket.html">Parket</a>
-  <a href="laminat.html">Laminat</a>
-  <a href="spc.html">SPC</a>
-  <a href="index.html#projects">Layihələr</a>
-  <a href="index.html#about">Haqqımızda</a>
-  <a href="index.html#contact">Əlaqə</a>
- </nav>
-</header>
-
+<div id="siteHeader"></div>
+ 
 <section class="hero">
 <div class="hero-images" id="heroImages">
 <img class="active" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1800&amp;q=82" alt="SPC döşəməli müasir qonaq otağı">
@@ -119,22 +104,7 @@ function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),1000
 document.getElementById("prev").addEventListener("click",()=>show(current-1));document.getElementById("next").addEventListener("click",()=>show(current+1));reset();
 </script>
 
-<script>
-(function(){
- const button=document.getElementById("menuToggle");
- const nav=document.getElementById("mainNav");
- if(button && nav){
-  button.addEventListener("click",()=>{
-   const opened=nav.classList.toggle("open");
-   button.setAttribute("aria-expanded",String(opened));
-  });
-  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-   nav.classList.remove("open");
-   button.setAttribute("aria-expanded","false");
-  }));
- }
-})();
-</script>
+<script src="header.js"></script>
 
 </body>
 </html>
