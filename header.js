@@ -10,6 +10,11 @@ fetch("header.html")
 
     container.innerHTML = html;
 
+    // Mərkəzi əlaqə məlumatlarını header-ə tətbiq et
+    if (window.applyMontcadaContacts) {
+      window.applyMontcadaContacts(container);
+    }
+
     const currentPage = location.pathname.split("/").pop() || "index.html";
     const nav = container.querySelector("#mainNav");
     const links = nav.querySelectorAll("a");
@@ -19,9 +24,9 @@ fetch("header.html")
       const targetPage = url.pathname.split("/").pop() || "index.html";
 
       if (
-  targetPage === currentPage &&
-  (!url.hash || (currentPage === "index.html" && url.hash === "#home"))
-) {
+        targetPage === currentPage &&
+        (!url.hash || (currentPage === "index.html" && url.hash === "#home"))
+      ) {
         link.classList.add("active");
         link.setAttribute("aria-current", "page");
       } else {
