@@ -2447,21 +2447,7 @@ height:100%;
     padding: 30px 6%;
   }
 }
-  .page-laminat .benefits {
-    grid-template-columns: repeat(2,1fr);
-    padding: 8px 3%;
-  }
-
-  .page-laminat .benefit {
-    font-size: 11px;
-    justify-content: flex-start;
-    padding: 9px 7px;
-    gap: 8px;
-  }
-
-  .page-laminat .benefit:nth-child(2) {
-    border-right: 0;
-  }
+  
 @media(max-width:520px) {
   .page-laminat .hero {
     height: 380px;
