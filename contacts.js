@@ -17,3 +17,33 @@ window.MONTCADA_CONTACTS = {
     text: "📍 BAKI, AZƏRBAYCAN"
   }
 };
+
+window.applyMontcadaContacts = function (root = document) {
+  const contacts = window.MONTCADA_CONTACTS;
+  if (!contacts || !root) return;
+
+  root.querySelectorAll("[data-contact]").forEach(element => {
+    const contact = contacts[element.dataset.contact];
+    if (!contact) return;
+
+    if (element.hasAttribute("href")) {
+      element.setAttribute("href", contact.href);
+    }
+
+    element.textContent = contact.text;
+  });
+
+  root.querySelectorAll("[data-contact-text]").forEach(element => {
+    const contact = contacts[element.dataset.contactText];
+    if (contact) element.textContent = contact.text;
+  });
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => {
+    window.applyMontcadaContacts(document);
+  });
+} else {
+  window.applyMontcadaContacts(document);
+}
+
