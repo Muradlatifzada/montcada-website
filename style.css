@@ -708,6 +708,17 @@ grid-column:span 1
 .project-card{height:190px}
 
 .contact-section{grid-template-columns:1fr}
+
+  .site-footer .footer-main {
+  grid-template-columns: 1fr 1fr;
+  gap: 35px 25px;
+  padding: 40px 6%;
+}
+
+.site-footer .footer-brand {
+  grid-column: 1 / -1;
+}
+  
 }
 
 /* TELEFON */
@@ -822,13 +833,23 @@ font-size:17px
 .contact-section h2{font-size:34px}
 
 .site-footer .footer-main {
-  grid-template-columns: 1fr 1fr;
-  gap: 35px 25px;
-  padding: 40px 6%;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding: 35px 7%;
 }
 
 .site-footer .footer-brand {
-  grid-column: 1 / -1;
+  grid-column: auto;
+}
+
+.site-footer .footer-logo {
+  font-size: 30px;
+}
+
+.site-footer .footer-bottom {
+  flex-direction: column;
+  padding: 18px 7%;
+  line-height: 1.7;
 }
 }
 
