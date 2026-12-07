@@ -2371,10 +2371,11 @@ height:100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 4px 12px;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px;
   border-right: 1px solid #c5a36a55;
-  font-size: 15px;
+  font: 400 16px "Playfair Display", serif;
 }
 
 .page-laminat .benefit:last-child {
