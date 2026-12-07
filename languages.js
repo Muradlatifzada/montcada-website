@@ -10,8 +10,8 @@ const translations = {
     "nav.spc": "SPC",
     "nav.projects": "Layihələr",
     "nav.about": "Haqqımızda",
-    "nav.contact": "Əlaqə"
-      },
+    "nav.contact": "Əlaqə",
+    
 "home.benefit1": "Premium keyfiyyət",
 "home.benefit2": "Davamlı və etibarlı",
 "home.benefit3": "Ekoloji və təhlükəsiz",
@@ -28,8 +28,8 @@ const translations = {
     "nav.spc": "SPC",
     "nav.projects": "Проекты",
     "nav.about": "О компании",
-    "nav.contact": "Контакты"
-},
+    "nav.contact": "Контакты",
+    
     "home.benefit1": "Премиальное качество",
 "home.benefit2": "Прочность и надежность",
 "home.benefit3": "Экологичность и безопасность",
@@ -46,8 +46,8 @@ const translations = {
     "nav.spc": "SPC",
     "nav.projects": "Projects",
     "nav.about": "About Us",
-    "nav.contact": "Contact"
-},
+    "nav.contact": "Contact",
+    
     "home.benefit1": "Premium Quality",
 "home.benefit2": "Durable and Reliable",
 "home.benefit3": "Eco-Friendly and Safe",
