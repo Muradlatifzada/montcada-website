@@ -26,7 +26,7 @@ window.applyMontcadaContacts = function (root = document) {
     const contact = contacts[element.dataset.contact];
     if (!contact) return;
 
-    if (element.hasAttribute("href")) {
+    if (contact.href) {
       element.setAttribute("href", contact.href);
     }
 
