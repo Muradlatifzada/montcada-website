@@ -52,7 +52,8 @@ function applySiteLanguage(lang) {
 
     if (value && element.textContent !== value) {
   element.textContent = value;
-});
+}
+        });
 
   document.querySelectorAll("[data-lang]").forEach(button => {
     button.classList.toggle("active", button.dataset.lang === lang);
