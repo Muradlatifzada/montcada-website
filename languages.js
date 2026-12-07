@@ -48,7 +48,9 @@ async function applySiteLanguage(lang) {
     const value = getTranslation(translations, key);
 
     if (value !== undefined) {
-      element.textContent = value;
+      if (element.textContent !== String(value)) {
+  element.textContent = value;
+}
     }
   });
 
