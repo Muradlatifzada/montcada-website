@@ -53,7 +53,7 @@
 <img loading="lazy" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&amp;fit=crop&amp;w=1100&amp;q=82" alt="Müasir SPC döşəmə interyeri">
 <div class="about-copy"><div class="eyebrow">SPC DÖŞƏMƏ HAQQINDA</div><h2>Gündəlik həyat üçün praktik həll</h2><p>SPC döşəmə daş-polimer kompozit əsaslı çoxqatlı döşəmə örtüyüdür. Sabit konstruksiyası və dekorativ üst qatı ilə yaşayış və kommersiya məkanlarında istifadə üçün nəzərdə tutulur. Məhsul seçərkən qalınlıq, aşınma qatı, altlıq və istehsalçı göstəricilərini nəzərə almaq vacibdir.</p><div class="about-points"><span>Suya davamlılıq</span><span>Dayanıqlı əsas</span><span>Müxtəlif dekorlar</span><span>Asan qulluq</span></div></div>
 </section>
-<footer><div>MONTCADA · PREMIUM MATERIALS &amp; FURNITURE</div><div>BAKI, AZƏRBAYCAN</div><div>© MONTCADA</div></footer>
+<div id="siteFooter"></div>
 <script>
 const slides=[...document.querySelectorAll("#heroImages img")],dotsBox=document.getElementById("dots");let current=0,timer;
 slides.forEach((s,i)=>{const b=document.createElement("button");b.className="dot"+(i===0?" active":"");b.type="button";b.setAttribute("aria-label","Slayd "+(i+1));b.addEventListener("click",()=>show(i));dotsBox.appendChild(b)});
@@ -65,6 +65,7 @@ document.getElementById("prev").addEventListener("click",()=>show(current-1));do
 
 <script src="contacts.js"></script>
 <script src="header.js"></script>
+ <script src="footer.js"></script>
 
 </body>
 </html>
