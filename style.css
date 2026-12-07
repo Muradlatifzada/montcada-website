@@ -821,9 +821,14 @@ font-size:17px
 
 .contact-section h2{font-size:34px}
 
-footer{
-flex-direction:column;
-font-size:9px
+.site-footer .footer-main {
+  grid-template-columns: 1fr 1fr;
+  gap: 35px 25px;
+  padding: 40px 6%;
+}
+
+.site-footer .footer-brand {
+  grid-column: 1 / -1;
 }
 }
 
