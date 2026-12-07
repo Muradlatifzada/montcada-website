@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Ana səhifə",
+    "furniture": "Mebel",
+    "decking": "Decking",
+    "panels": "Divar panelləri",
+    "parquet": "Parket",
+    "laminate": "Laminat",
+    "spc": "SPC",
+    "projects": "Layihələr",
+    "about": "Haqqımızda",
+    "contact": "Əlaqə"
+  },
+  "home": {
+    "benefit1": "Premium keyfiyyət",
+    "benefit2": "Davamlı və etibarlı",
+    "benefit3": "Ekoloji və təhlükəsiz",
+    "benefit4": "Peşəkar quraşdırma"
+  }
+}
