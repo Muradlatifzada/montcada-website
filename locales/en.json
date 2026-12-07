@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Home",
+    "furniture": "Furniture",
+    "decking": "Decking",
+    "panels": "Wall Panels",
+    "parquet": "Parquet",
+    "laminate": "Laminate",
+    "spc": "SPC",
+    "projects": "Projects",
+    "about": "About Us",
+    "contact": "Contact"
+  },
+  "home": {
+    "benefit1": "Premium Quality",
+    "benefit2": "Durable and Reliable",
+    "benefit3": "Eco-Friendly and Safe",
+    "benefit4": "Professional Installation"
+  }
+}
