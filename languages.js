@@ -50,8 +50,9 @@ function applySiteLanguage(lang) {
     const key = element.dataset.i18n;
     const value = translations[lang][key];
 
-    if (value) element.textContent = value;
-  });
+    if (value && element.textContent !== value) {
+  element.textContent = value;
+});
 
   document.querySelectorAll("[data-lang]").forEach(button => {
     button.classList.toggle("active", button.dataset.lang === lang);
