@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "home": "Ana səhifə",
+    "furniture": "Mebel",
+    "decking": "Decking",
+    "panels": "Divar panelləri",
+    "parquet": "Parket",
+    "laminate": "Laminat",
+    "spc": "SPC",
+    "projects": "Layihələr",
+    "about": "Haqqımızda",
+    "contact": "Əlaqə"
+  },
+  "home": {
+    "benefit1": "Premium keyfiyyət",
+    "benefit2": "Davamlı və etibarlı",
+    "benefit3": "Ekoloji və təhlükəsiz",
+    "benefit4": "Peşəkar quraşdırma",
+    "exploreCollections": "Kolleksiyaları kəşf et →",
+    "projectConsultation": "Layihə üçün məsləhət",
+    "productCategories": "Məhsul kateqoriyaları",
+    "ourCollections": "Kolleksiyalarımız",
+    "viewAllProducts": "Bütün məhsullara bax →",
+    "aboutTitle": "Daxili və xarici məkanlar üçün kompleks həllər",
+    "aboutDescription": "Decking, parket, laminat, SPC, divar panelləri və mebel həlləri ilə məkanlarınıza estetika, funksionallıq və dəyər qatırıq.",
+    "aboutButton": "Haqqımızda →",
+    "ourProjects": "Layihələrimiz",
+    "viewAllProjects": "Bütün layihələr →",
+    "contact": "Əlaqə",
+    "contactTitle": "Layihənizi birlikdə reallaşdıraq",
+    "contactDescription": "Məhsullarımız və əməkdaşlıq barədə məlumat almaq üçün bizimlə əlaqə saxlayın."
+  },
+  "categories": {
+    "furniture": "Mebel",
+    "decking": "Decking",
+    "deckingSubtitle": "Teras döşəməsi",
+    "parquet": "Parket",
+    "laminate": "Laminat",
+    "spc": "SPC",
+    "panels": "Divar panelləri"
+  },
+  "hero": {
+    "slide1": {
+      "title": "Premium<br>Decking",
+      "description": "Açıq məkanlar üçün estetik, davamlı və uzunömürlü həllər."
+    },
+    "slide2": {
+      "title": "Premium Mebel",
+      "description": "Daxili və xarici məkanlar üçün zövqlü mebel həlləri."
+    },
+    "slide3": {
+      "title": "Müasir İnteryer",
+      "description": "Məkanınıza xüsusi xarakter verən müasir dizayn həlləri."
+    },
+    "slide4": {
+      "title": "Təbii Parket",
+      "description": "Təbii ağacın istiliyi və zərifliyi ilə seçilən döşəmələr."
+    },
+    "slide5": {
+      "title": "Laminat",
+      "description": "Hər interyerə uyğun davamlı və praktik döşəmə həlləri."
+    },
+    "slide6": {
+      "title": "Divar Panelləri",
+      "description": "İnteryerinizə xüsusi görünüş verən müasir divar üzlükləri."
+    },
+    "slide7": {
+      "title": "SPC Döşəmə",
+      "description": "Suya davamlı və müasir məkanlar üçün universal döşəmə."
+    },
+    "slide8": {
+      "title": "Premium Kolleksiyalar",
+      "description": "Zövqünüzə və məkanınıza uyğun geniş məhsul seçimi."
+    },
+    "slide9": {
+      "title": "MONTCADA",
+      "description": "Keyfiyyət, estetika və etibarlı xidmət bir arada."
+    }
+  }
+}
