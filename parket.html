@@ -106,7 +106,7 @@ function updateParketTextNodes(translations) {
     document.querySelectorAll("[data-parket-benefit]").forEach(element => {
         const value = data.benefits?.[Number(element.dataset.parketBenefit)];
         const node = [...element.childNodes].find(n => n.nodeType === Node.TEXT_NODE && n.nodeValue.trim());
-        if (value && node) node.nodeValue = "\\n    " + value + "\\n  ";
+        if (value && node) node.nodeValue = value;
     });
     document.querySelectorAll("[data-parket-list]").forEach(element => {
         const value = data.list?.[Number(element.dataset.parketList)];
