@@ -395,5 +395,15 @@
     "slideLabel": "Slayd",
     "prevSlide": "Əvvəlki slayd",
     "nextSlide": "Növbəti slayd"
+  },
+  "furnitureCategoryNav": {
+    "navTitle": "MEBEL KATEQORİYALARI",
+    "living": "Qonaq otağı",
+    "bedroom": "Yataq otağı",
+    "dining": "Yemək otağı",
+    "office": "Ofis mebeli",
+    "decor": "Dekorativ mebel",
+    "garden": "Bağ mebeli",
+    "emptyTitle": "Məhsullar tezliklə əlavə olunacaq"
   }
 }

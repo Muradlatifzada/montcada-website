@@ -395,5 +395,15 @@
     "slideLabel": "Slide",
     "prevSlide": "Previous slide",
     "nextSlide": "Next slide"
+  },
+  "furnitureCategoryNav": {
+    "navTitle": "FURNITURE CATEGORIES",
+    "living": "Living Room",
+    "bedroom": "Bedroom",
+    "dining": "Dining Room",
+    "office": "Office Furniture",
+    "decor": "Decorative Furniture",
+    "garden": "Garden Furniture",
+    "emptyTitle": "Products will be added soon"
   }
 }

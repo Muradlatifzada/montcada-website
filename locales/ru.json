@@ -395,5 +395,15 @@
     "slideLabel": "Слайд",
     "prevSlide": "Предыдущий слайд",
     "nextSlide": "Следующий слайд"
+  },
+  "furnitureCategoryNav": {
+    "navTitle": "КАТЕГОРИИ МЕБЕЛИ",
+    "living": "Гостиная",
+    "bedroom": "Спальня",
+    "dining": "Столовая",
+    "office": "Офисная мебель",
+    "decor": "Декоративная мебель",
+    "garden": "Садовая мебель",
+    "emptyTitle": "Товары скоро появятся"
   }
 }
