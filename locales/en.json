@@ -1,0 +1,168 @@
+{
+  "nav": {
+    "home": "Home",
+    "furniture": "Furniture",
+    "decking": "Decking",
+    "panels": "Wall Panels",
+    "parquet": "Parquet",
+    "laminate": "Laminate",
+    "spc": "SPC",
+    "projects": "Projects",
+    "about": "About Us",
+    "contact": "Contact"
+  },
+  "home": {
+    "benefit1": "Premium quality",
+    "benefit2": "Durable and reliable",
+    "benefit3": "Eco-friendly and safe",
+    "benefit4": "Professional installation",
+    "exploreCollections": "Explore collections →",
+    "projectConsultation": "Project consultation",
+    "productCategories": "Product categories",
+    "ourCollections": "Our collections",
+    "viewAllProducts": "View all products →",
+    "aboutTitle": "Complete solutions for indoor and outdoor spaces",
+    "aboutDescription": "We bring aesthetics, functionality and value to your spaces with decking, parquet, laminate, SPC, wall panels and furniture solutions.",
+    "aboutButton": "About us →",
+    "ourProjects": "Our projects",
+    "viewAllProjects": "All projects →",
+    "contact": "Contact",
+    "contactTitle": "Let’s bring your project to life together",
+    "contactDescription": "Contact us to learn more about our products and cooperation."
+  },
+  "categories": {
+    "furniture": "Furniture",
+    "decking": "Decking",
+    "deckingSubtitle": "Terrace flooring",
+    "parquet": "Parquet",
+    "laminate": "Laminate",
+    "spc": "SPC",
+    "panels": "Wall panels"
+  },
+  "hero": {
+    "slide1": {
+      "title": "Premium<br>Decking",
+      "description": "Aesthetic, durable and long-lasting solutions for outdoor spaces."
+    },
+    "slide2": {
+      "title": "Premium Furniture",
+      "description": "Elegant furniture solutions for indoor and outdoor spaces."
+    },
+    "slide3": {
+      "title": "Modern Interiors",
+      "description": "Contemporary design solutions that give your space a distinctive character."
+    },
+    "slide4": {
+      "title": "Natural Parquet",
+      "description": "Flooring defined by the warmth and elegance of natural wood."
+    },
+    "slide5": {
+      "title": "Laminate",
+      "description": "Durable and practical flooring solutions for every interior."
+    },
+    "slide6": {
+      "title": "Wall Panels",
+      "description": "Modern wall finishes that give your interior a distinctive look."
+    },
+    "slide7": {
+      "title": "SPC Flooring",
+      "description": "Versatile, water-resistant flooring for modern spaces."
+    },
+    "slide8": {
+      "title": "Premium Collections",
+      "description": "A wide product selection tailored to your taste and space."
+    },
+    "slide9": {
+      "title": "MONTCADA",
+      "description": "Quality, aesthetics and reliable service in one place."
+    }
+  },
+  "furniture": {
+    "kicker": "MONTCADA × WISANKA",
+    "heroCta": "Explore furniture　→",
+    "wisankaCta": "About Wisanka",
+    "benefit1": "Natural wood",
+    "benefit2": "Refined design",
+    "benefit3": "Craftsmanship details",
+    "benefit4": "Distinct collections",
+    "sectionKicker": "FURNITURE COLLECTIONS",
+    "sectionTitle": "Find the right fit for your space",
+    "sectionIntro": "A curated selection of wooden furniture for different rooms.",
+    "categories": [
+      {
+        "title": "Living room",
+        "description": "Coffee tables and display cabinets",
+        "alt": "Living room furniture"
+      },
+      {
+        "title": "Bedroom",
+        "description": "Beds and bedside chests",
+        "alt": "Bedroom furniture"
+      },
+      {
+        "title": "Dining room",
+        "description": "Tables and chairs",
+        "alt": "Dining room furniture"
+      },
+      {
+        "title": "Office furniture",
+        "description": "Desks and cabinets",
+        "alt": "Office furniture"
+      },
+      {
+        "title": "Decorative furniture",
+        "description": "Consoles and accessories",
+        "alt": "Decorative furniture"
+      },
+      {
+        "title": "Garden furniture",
+        "description": "For outdoor spaces",
+        "alt": "Garden furniture"
+      }
+    ],
+    "origin": "FROM INDONESIA",
+    "wisankaDescription": "The MONTCADA collection features wooden furniture by Indonesia’s Wisanka. The distinctive texture of natural wood and elegant design bring character to any interior.",
+    "slides": [
+      {
+        "title": "Living Room<br>Collection",
+        "description": "Comfortable and elegant living room furniture crafted from natural wood."
+      },
+      {
+        "title": "Dining Room<br>Collection",
+        "description": "Wooden tables and chairs for family and guests."
+      },
+      {
+        "title": "Bedroom<br>Furniture",
+        "description": "Comfort and elegance combined. Bedroom sets made from natural wood."
+      },
+      {
+        "title": "Decorative<br>Furniture",
+        "description": "Wooden furniture and accessories that add character to your interior."
+      },
+      {
+        "title": "Garden Furniture<br>Collection",
+        "description": "Comfortable and durable wooden furniture for outdoor spaces."
+      },
+      {
+        "title": "Modern Wooden<br>Furniture Design",
+        "description": "The beauty of natural wood paired with functional design."
+      },
+      {
+        "title": "Office Furniture<br>Collection",
+        "description": "Elegant wooden desks and cabinets for workspaces."
+      },
+      {
+        "title": "Wisanka<br>Furniture",
+        "description": "Indonesian woodworking craftsmanship presented by MONTCADA."
+      },
+      {
+        "title": "The Beauty of<br>Natural Wood",
+        "description": "Craftsmanship details and carefully selected wooden furniture."
+      }
+    ],
+    "dotsLabel": "Slide selection",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "wisankaImageAlt": "Wooden furniture interior"
+  }
+}
