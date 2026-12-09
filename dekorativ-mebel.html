@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140f">
+<title>MONTCADA | Dekorativ mebel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Yalnız mebel kateqoriya menyusu; ümumi sayt dizaynına toxunmur */
+.furniture-category-page .category-nav-wrap {
+  padding: 22px 5.5% 18px;
+  background: #0c1d16;
+  border-bottom: 1px solid #c5a36a33;
+}
+.furniture-category-page .category-nav-title {
+  margin: 0 0 13px;
+  color: var(--gold);
+  font: 11px "DM Sans",sans-serif;
+  letter-spacing: 3px;
+}
+.furniture-category-page .category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.furniture-category-page .category-nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font: 15px "Playfair Display",serif;
+  transition: color .2s ease;
+}
+.furniture-category-page .category-nav a:hover,
+.furniture-category-page .category-nav a.active {
+  color: var(--gold);
+}
+.furniture-category-page .empty-category {
+  min-height: 58vh;
+  background: var(--bg);
+}
+@media(max-width:850px) {
+  .furniture-category-page .category-nav-wrap { padding: 18px 5%; }
+  .furniture-category-page .category-nav { gap: 12px 18px; }
+  .furniture-category-page .category-nav a { font-size: 14px; }
+}
+</style>
+</head>
+<body class="furniture-category-page">
+<div id="siteHeader"></div>
+<section class="category-nav-wrap">
+  <p class="category-nav-title" data-i18n="furnitureCategoryNav.navTitle">MEBEL KATEQORİYALARI</p>
+  <nav class="category-nav" aria-label="Mebel kateqoriyaları">
+    <a href="qonaq-otagi.html" data-i18n="furnitureCategoryNav.living">Qonaq otağı</a>
+    <a href="yataq-otagi.html" data-i18n="furnitureCategoryNav.bedroom">Yataq otağı</a>
+    <a href="yemek-otagi.html" data-i18n="furnitureCategoryNav.dining">Yemək otağı</a>
+    <a href="ofis-mebeli.html" data-i18n="furnitureCategoryNav.office">Ofis mebeli</a>
+    <a href="dekorativ-mebel.html" data-i18n="furnitureCategoryNav.decor" class="active" aria-current="page">Dekorativ mebel</a>
+    <a href="bag-mebeli.html" data-i18n="furnitureCategoryNav.garden">Bağ mebeli</a>
+  </nav>
+</section>
+<main class="empty-category" aria-label="Dekorativ mebel">
+  <!-- Bu kateqoriyanın məhsulları sonradan əlavə ediləcək. -->
+</main>
+<div id="siteFooter"></div>
+<script src="contacts.js"></script>
+<script src="languages.js"></script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+</body>
+</html>
