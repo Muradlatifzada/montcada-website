@@ -73,6 +73,11 @@ async function applySiteLanguage(lang) {
   document.dispatchEvent(new CustomEvent("siteLanguageChanged", {
     detail: { lang, translations }
   }));
+const headerReady = !headerContainer || headerContainer.querySelector("[data-lang]");
+
+if (headerReady) {
+  document.documentElement.classList.remove("language-pending");
+}
 }
 
 function getSiteLanguage() {
