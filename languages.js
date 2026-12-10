@@ -7,21 +7,47 @@ const languageFiles = {
 const languageCache = {};
 let languageRequestId = 0;
 
+
 async function loadLanguage(lang) {
   if (!languageFiles[lang]) return null;
-  if (languageCache[lang]) return languageCache[lang];
+
+  if (languageCache[lang]) {
+    return languageCache[lang];
+  }
+
+  const storageKey = "montcada-translations-" + lang;
 
   try {
-    const response = await fetch(languageFiles[lang], { cache: "no-cache" });
-    if (!response.ok) throw new Error("Language file not found: " + lang);
+    const savedData = localStorage.getItem(storageKey);
+
+    if (savedData) {
+      const data = JSON.parse(savedData);
+      languageCache[lang] = data;
+      return data;
+    }
+  } catch (error) {
+    console.warn("Saved language data error:", error);
+  }
+
+  try {
+    const response = await fetch(languageFiles[lang]);
+
+    if (!response.ok) {
+      throw new Error("Language file not found: " + lang);
+    }
+
     const data = await response.json();
+
     languageCache[lang] = data;
+    localStorage.setItem(storageKey, JSON.stringify(data));
+
     return data;
   } catch (error) {
     console.error("Language loading error:", error);
     return null;
   }
 }
+
 
 function getTranslation(data, key) {
   return key.split(".").reduce((value, part) => value == null ? undefined : value[part], data);
