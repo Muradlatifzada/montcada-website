@@ -341,34 +341,7 @@ let heroTranslations = null;
 let heroLanguageRequest = 0;
 
 
-/* SLAYD MƏTNLƏRİNİ SEÇİLMİŞ DİLƏ UYĞUN GÖSTƏR */
-function getHeroValue(data,key){
-  return key.split(".").reduce((value,part)=>value?.[part],data);
-}
 
-function renderHeroText(item){
-  const title = heroTranslations ? getHeroValue(heroTranslations,item.titleKey) : null;
-  const description = heroTranslations ? getHeroValue(heroTranslations,item.descKey) : null;
-  titleEl.innerHTML = title ?? item.title;
-  descEl.textContent = description ?? item.desc;
-}
-
-async function loadHeroLanguage(lang){
-  const request = ++heroLanguageRequest;
-  try{
-    const response = await fetch(`locales/${lang}.json`);
-    if(!response.ok) throw new Error("Language file not found");
-    const data = await response.json();
-    if(request !== heroLanguageRequest) return;
-    heroTranslations = data;
-    renderHeroText(heroItems[heroIndex]);
-  }catch(error){
-    console.error("Hero language loading error:",error);
-  }
-}
-
-const heroLanguageObserver = new MutationObserver(()=>{
-  loadHeroLanguage(document.documentElement.lang || "az");
 });
 heroLanguageObserver.observe(document.documentElement,{
   attributes:true,
