@@ -3108,9 +3108,6 @@ height:100%;
   }
 }
 
-html.language-pending [data-i18n],
-html.language-pending [data-i18n-html],
-html.language-pending [data-i18n-alt],
-html.language-pending [data-i18n-aria] {
-  visibility: hidden;
+html.language-pending body {
+    visibility: hidden;
 }
