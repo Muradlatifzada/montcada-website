@@ -3108,6 +3108,7 @@ height:100%;
   }
 }
 
-html.language-pending body {
-    visibility: hidden;
+/* Səhifələr arası keçiddə yumşaq keçid (Chrome, Edge, Safari) */
+@view-transition {
+  navigation: auto;
 }

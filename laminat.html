@@ -3,7 +3,6 @@
 <head>
 <script>
 (function () {
-  document.documentElement.classList.add("language-pending");
   try {
     var saved = localStorage.getItem("montcada-language");
     if (saved === "az" || saved === "ru" || saved === "en") {
@@ -121,9 +120,10 @@ function updateLaminatTextNodes(translations) {
 document.addEventListener("siteLanguageChanged", event => updateLaminatTextNodes(event.detail && event.detail.translations));
 </script>
 
+<script src="translations.js"></script>
 <script src="contacts.js"></script>
- <script src="languages.js"></script>
 <script src="header.js"></script>
- <script src="footer.js"></script>
+<script src="footer.js"></script>
+<script src="languages.js"></script>
 </body>
 </html>
