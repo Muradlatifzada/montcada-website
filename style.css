@@ -3107,3 +3107,8 @@ height:100%;
     flex-direction: column;
   }
 }
+
+
+html.language-pending body {
+  visibility: hidden;
+}
