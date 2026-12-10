@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="az">
 <head>
+  <script>
+(function () {
+  document.documentElement.classList.add("language-pending");
+  try {
+    var saved = localStorage.getItem("montcada-language");
+    if (saved === "az" || saved === "ru" || saved === "en") {
+      document.documentElement.lang = saved;
+    }
+  } catch (error) {}
+})();
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MONTCADA | Wisanka Furniture</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
