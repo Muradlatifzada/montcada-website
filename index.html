@@ -339,16 +339,7 @@ let activeBg=0;
 let heroTimer;
 let heroTranslations = null;
 let heroLanguageRequest = 0;
-
-
-
 });
-heroLanguageObserver.observe(document.documentElement,{
-  attributes:true,
-  attributeFilter:["lang"]
-});
-loadHeroLanguage(document.documentElement.lang || "az");
-
 /* NOQTƏLƏRİ YARAT */
 
 heroItems.forEach((item,index)=>{
