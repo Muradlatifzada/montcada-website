@@ -338,8 +338,29 @@ let heroIndex=0;
 let activeBg=0;
 let heroTimer;
 let heroTranslations = null;
-let heroLanguageRequest = 0;
+  let heroIndex=0;
+let activeBg=0;
+let heroTimer;
+let heroTranslations = null;
+
+/* SLAYD MƏTNLƏRİNİ MÖVCUD DİL TƏRCÜMƏSİNDƏN GÖTÜR */
+function getHeroValue(data,key){
+  return key.split(".").reduce((value,part)=>value?.[part],data);
+}
+
+function renderHeroText(item){
+  const title = heroTranslations ? getHeroValue(heroTranslations,item.titleKey) : null;
+  const description = heroTranslations ? getHeroValue(heroTranslations,item.descKey) : null;
+
+  titleEl.innerHTML = title ?? item.title;
+  descEl.textContent = description ?? item.desc;
+}
+
+document.addEventListener("siteLanguageChanged", event => {
+  heroTranslations = event.detail.translations;
+  renderHeroText(heroItems[heroIndex]);
 });
+
 /* NOQTƏLƏRİ YARAT */
 
 heroItems.forEach((item,index)=>{
