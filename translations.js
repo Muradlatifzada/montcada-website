@@ -209,7 +209,12 @@ window.MONTCADA_TRANSLATIONS = {
       "pageTitle": "Decking",
       "noProducts": "Bu rəngdə məhsullar tezliklə əlavə olunacaq",
       "prevProduct": "Əvvəlki məhsul",
-      "nextProduct": "Növbəti məhsul"
+      "nextProduct": "Növbəti məhsul",
+      "breadcrumbProjects": "Layihələr",
+      "projectsPageDescription": "Decking ilə həyata keçirdiyimiz teras, bağ və açıq məkan layihələri.",
+      "projectsEmpty": "Layihələr tezliklə əlavə olunacaq",
+      "prevProject": "Əvvəlki layihə",
+      "nextProject": "Növbəti layihə"
     },
     "wallPanels": {
       "title": "MONTCADA | Divar panelləri",
@@ -627,7 +632,12 @@ window.MONTCADA_TRANSLATIONS = {
       "pageTitle": "Террасная доска",
       "noProducts": "Товары в этом цвете скоро появятся",
       "prevProduct": "Предыдущий товар",
-      "nextProduct": "Следующий товар"
+      "nextProduct": "Следующий товар",
+      "breadcrumbProjects": "Проекты",
+      "projectsPageDescription": "Наши проекты террас, садов и открытых пространств с декингом.",
+      "projectsEmpty": "Проекты скоро появятся",
+      "prevProject": "Предыдущий проект",
+      "nextProject": "Следующий проект"
     },
     "wallPanels": {
       "title": "MONTCADA | Стеновые панели",
@@ -1045,7 +1055,12 @@ window.MONTCADA_TRANSLATIONS = {
       "pageTitle": "Decking",
       "noProducts": "Products in this colour are coming soon",
       "prevProduct": "Previous product",
-      "nextProduct": "Next product"
+      "nextProduct": "Next product",
+      "breadcrumbProjects": "Projects",
+      "projectsPageDescription": "Terrace, garden and outdoor projects we have completed with decking.",
+      "projectsEmpty": "Projects are coming soon",
+      "prevProject": "Previous project",
+      "nextProject": "Next project"
     },
     "wallPanels": {
       "title": "MONTCADA | Wall Panels",

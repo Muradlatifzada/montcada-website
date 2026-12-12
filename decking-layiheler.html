@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="az">
+<head>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("montcada-language");
+    if (saved === "az" || saved === "ru" || saved === "en") {
+      document.documentElement.lang = saved;
+    }
+  } catch (error) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140f">
+<title>MONTCADA | Decking layihələri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-decking deck-projects-page">
+<div id="siteHeader"></div>
+<main>
+<section class="projects-head">
+  <div class="breadcrumb">
+    <a href="index.html">⌂ <span data-i18n="decking.breadcrumbHome">Ana səhifə</span></a>　›　<a href="decking.html" data-i18n="decking.breadcrumbCategory">Decking</a>　›　<span data-i18n="decking.breadcrumbProjects">Layihələr</span>
+  </div>
+  <div class="eyebrow">MONTCADA DECKING</div>
+  <h1 data-i18n="decking.projectsTitle">Həyata keçirdiyimiz layihələr</h1>
+  <p data-i18n="decking.projectsPageDescription">Decking ilə həyata keçirdiyimiz teras, bağ və açıq məkan layihələri.</p>
+</section>
+<div class="projects-gallery"></div>
+<p class="projects-empty" data-i18n="decking.projectsEmpty" hidden>Layihələr tezliklə əlavə olunacaq</p>
+</main>
+<div id="siteFooter"></div>
+<script src="decking-projects.js"></script>
+<script src="projects-view.js"></script>
+<script src="translations.js"></script>
+<script src="contacts.js"></script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="languages.js"></script>
+</body>
+</html>
