@@ -4,9 +4,10 @@
      göstəricilər seçilən məhsula görə dəyişir. Şəkli sürüşdürəndə (oxlar və ya
      barmaqla) məhsul və göstəricilər də dəyişir.
    - Seçilmiş rəngə yenidən basanda ilkin görünüşə qayıdır.
-   Məhsullar decking-products.js faylındadır. */
+   Məhsullar decking-products.js faylındadır. Başqa səhifədə (məs. divar panelləri)
+   .colors elementinə data-products="MONTCADA_WALL_PRODUCTS" yazılır. */
 (function () {
-  var PRODUCTS = window.MONTCADA_DECKING_PRODUCTS || [];
+  var PRODUCTS = [];
   var buttons, image, specs, defaultSpecs, slider, sliderImg, caption, counter, dots;
   var currentColor = null, list = [], index = 0;
 
@@ -139,6 +140,8 @@
   }
 
   function init() {
+    var box = document.querySelector(".colors");
+    PRODUCTS = window[(box && box.dataset.products) || "MONTCADA_DECKING_PRODUCTS"] || [];
     buttons = Array.prototype.slice.call(document.querySelectorAll(".color-option[data-color]"));
     image = document.querySelector(".details .detail-image");
     specs = document.querySelector(".details .specs");

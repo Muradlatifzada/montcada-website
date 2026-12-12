@@ -268,7 +268,13 @@ window.MONTCADA_TRANSLATIONS = {
       "decorativeDescriptionHtml": "Fərqli interyer həlləri <span>→</span>",
       "woodDescriptionHtml": "Təbii və isti rənglər <span>→</span>",
       "slatDescriptionHtml": "Zərif və müasir görünüş <span>→</span>",
-      "aboutListHtml": "◇ Estetik görünüş<br>◇ Müxtəlif tekstura və rənglər<br>◇ Layihəyə uyğun seçim<br>◇ Peşəkar məsləhət"
+      "aboutListHtml": "◇ Estetik görünüş<br>◇ Müxtəlif tekstura və rənglər<br>◇ Layihəyə uyğun seçim<br>◇ Peşəkar məsləhət",
+      "feature1": "Nəmə və suya davamlı",
+      "feature2": "Asan və sürətli montaj",
+      "feature3": "Boya və cilaya ehtiyac yoxdur",
+      "feature4": "Səs-küyü azaldır (reyka panellər)",
+      "feature5": "Minimal qulluq tələbi",
+      "detailImageAlt": "Divar paneli interyerdə"
     },
     "parket": {
       "eyebrow": "Təbii taxta döşəmə",
@@ -691,7 +697,13 @@ window.MONTCADA_TRANSLATIONS = {
       "decorativeDescriptionHtml": "Разнообразные интерьерные решения <span>→</span>",
       "woodDescriptionHtml": "Естественные и тёплые оттенки <span>→</span>",
       "slatDescriptionHtml": "Элегантный современный вид <span>→</span>",
-      "aboutListHtml": "◇ Эстетичный внешний вид<br>◇ Разнообразие текстур и цветов<br>◇ Подбор под проект<br>◇ Профессиональная консультация"
+      "aboutListHtml": "◇ Эстетичный внешний вид<br>◇ Разнообразие текстур и цветов<br>◇ Подбор под проект<br>◇ Профессиональная консультация",
+      "feature1": "Устойчивы к влаге и воде",
+      "feature2": "Простой и быстрый монтаж",
+      "feature3": "Не требуют покраски и лака",
+      "feature4": "Снижают шум (реечные панели)",
+      "feature5": "Минимальный уход",
+      "detailImageAlt": "Стеновые панели в интерьере"
     },
     "parket": {
       "eyebrow": "Натуральное деревянное напольное покрытие",
@@ -1114,7 +1126,13 @@ window.MONTCADA_TRANSLATIONS = {
       "decorativeDescriptionHtml": "Distinctive interior solutions <span>→</span>",
       "woodDescriptionHtml": "Natural and warm tones <span>→</span>",
       "slatDescriptionHtml": "Elegant, modern appearance <span>→</span>",
-      "aboutListHtml": "◇ Aesthetic appearance<br>◇ Variety of textures and colours<br>◇ Selection tailored to your project<br>◇ Professional advice"
+      "aboutListHtml": "◇ Aesthetic appearance<br>◇ Variety of textures and colours<br>◇ Selection tailored to your project<br>◇ Professional advice",
+      "feature1": "Moisture and water resistant",
+      "feature2": "Quick and easy installation",
+      "feature3": "No painting or varnishing needed",
+      "feature4": "Reduces noise (slat panels)",
+      "feature5": "Minimal maintenance",
+      "detailImageAlt": "Wall panels in an interior"
     },
     "parket": {
       "eyebrow": "Natural wood flooring",
