@@ -3,44 +3,44 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** Saytın bütün mətnləri (az/ru/en). İlk dəfə translations.js-dən götürülür. */
+/**
+ * Saytın bütün mətnləri (az/ru/en).
+ * İlk dəfə translations.js-dən götürülür. Sayt yeniləndikdə (yeni mövzu yüklənəndə)
+ * admin paneldə dəyişdirilməmiş mətnlər faylın yeni versiyasına uyğunlaşdırılır,
+ * istifadəçinin özünün dəyişdiyi mətnlərə toxunulmur.
+ */
 function mc_texts() {
 	$texts = get_option( 'mc_texts' );
+	$file  = mc_read_json_js( 'translations.js' );
+	if ( ! $file ) {
+		return is_array( $texts ) ? $texts : array( 'az' => array(), 'ru' => array(), 'en' => array() );
+	}
+	$base = get_option( 'mc_texts_base' );
 	if ( ! is_array( $texts ) || empty( $texts['az'] ) ) {
-		$texts = mc_read_json_js( 'translations.js' );
-		if ( ! $texts ) {
-			$texts = array( 'az' => array(), 'ru' => array(), 'en' => array() );
-		}
-		update_option( 'mc_texts', $texts, false );
-	} else {
-		// Saytın yeni versiyasında əlavə olunan açarları da götür (mövcud mətnlərə toxunmadan).
-		$file = mc_read_json_js( 'translations.js' );
-		if ( $file ) {
-			$merged = false;
-			foreach ( mc_langs() as $l ) {
-				if ( isset( $file[ $l ] ) ) {
-					$before      = wp_json_encode( $texts[ $l ] ?? array() );
-					$texts[ $l ] = mc_merge_missing( $texts[ $l ] ?? array(), $file[ $l ] );
-					$merged      = $merged || wp_json_encode( $texts[ $l ] ) !== $before;
-				}
-			}
-			if ( $merged ) {
-				update_option( 'mc_texts', $texts, false );
-			}
-		}
+		update_option( 'mc_texts', $file, false );
+		update_option( 'mc_texts_base', $file, false );
+		return $file;
 	}
-	return $texts;
-}
+	if ( is_array( $base ) && wp_json_encode( $base ) === wp_json_encode( $file ) ) {
+		return $texts; // fayl dəyişməyib
+	}
 
-function mc_merge_missing( $have, $file ) {
-	foreach ( $file as $k => $v ) {
-		if ( ! array_key_exists( $k, $have ) ) {
-			$have[ $k ] = $v;
-		} elseif ( is_array( $v ) && is_array( $have[ $k ] ) ) {
-			$have[ $k ] = mc_merge_missing( $have[ $k ], $v );
+	$out = $file;
+	foreach ( mc_langs() as $l ) {
+		$have = mc_flatten( $texts[ $l ] ?? array() );
+		$old  = is_array( $base ) ? mc_flatten( $base[ $l ] ?? array() ) : array();
+		$new  = mc_flatten( $file[ $l ] ?? array() );
+		foreach ( $new as $key => $value ) {
+			// Admin paneldə dəyişdirilibsə (köhnə fayl mətnindən fərqlidirsə) — saxla.
+			if ( isset( $have[ $key ], $old[ $key ] ) && $have[ $key ] !== $old[ $key ] ) {
+				mc_set_path( $out[ $l ], $key, $have[ $key ] );
+			}
 		}
 	}
-	return $have;
+	update_option( 'mc_texts', $out, false );
+	update_option( 'mc_texts_base', $file, false );
+	mc_bump_version();
+	return $out;
 }
 
 /** İç-içə massivi "a.b.c" => dəyər formasına salır. */

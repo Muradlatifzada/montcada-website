@@ -80,9 +80,9 @@ window.MONTCADA_TRANSLATIONS = {
       }
     },
     "furniture": {
-      "kicker": "MONTCADA × WISANKA",
+      "kicker": "MONTCADA × İNDONEZİYA",
       "heroCta": "Mebellərə bax　→",
-      "wisankaCta": "Wisanka haqqında",
+      "originCta": "İndoneziya mebeli haqqında",
       "benefit1": "Təbii ağac",
       "benefit2": "Zövqlü dizayn",
       "benefit3": "Usta işi detallar",
@@ -123,7 +123,8 @@ window.MONTCADA_TRANSLATIONS = {
         }
       ],
       "origin": "İNDONEZİYADAN",
-      "wisankaDescription": "MONTCADA kolleksiyasında İndoneziyanın Wisanka şirkətinə məxsus taxta mebellər təqdim olunur. Təbii ağacın özünəməxsus teksturası və zərif dizaynı interyerə fərqli xarakter qazandırır.",
+      "originTitle": "İndoneziya mebeli",
+      "originDescription": "MONTCADA kolleksiyasında İndoneziyada usta əli ilə hazırlanmış taxta mebellər təqdim olunur. Təbii ağacın özünəməxsus teksturası və zərif dizaynı interyerə fərqli xarakter qazandırır.",
       "slides": [
         {
           "title": "Qonaq Otağı<br>Kolleksiyası",
@@ -154,7 +155,7 @@ window.MONTCADA_TRANSLATIONS = {
           "description": "İş məkanları üçün zövqlü taxta masa və dolablar."
         },
         {
-          "title": "Wisanka<br>Furniture",
+          "title": "İndoneziya<br>Mebeli",
           "description": "İndoneziya ağac sənətkarlığı MONTCADA təqdimatında."
         },
         {
@@ -165,7 +166,7 @@ window.MONTCADA_TRANSLATIONS = {
       "dotsLabel": "Slayd seçimi",
       "prevSlide": "Əvvəlki slayd",
       "nextSlide": "Növbəti slayd",
-      "wisankaImageAlt": "Taxta mebel interyeri"
+      "originImageAlt": "Taxta mebel interyeri"
     },
     "decking": {
       "breadcrumbHome": "Ana səhifə",
@@ -544,9 +545,9 @@ window.MONTCADA_TRANSLATIONS = {
       }
     },
     "furniture": {
-      "kicker": "MONTCADA × WISANKA",
+      "kicker": "MONTCADA × ИНДОНЕЗИЯ",
       "heroCta": "Смотреть мебель　→",
-      "wisankaCta": "О компании Wisanka",
+      "originCta": "Об индонезийской мебели",
       "benefit1": "Натуральное дерево",
       "benefit2": "Элегантный дизайн",
       "benefit3": "Мастерская отделка",
@@ -587,7 +588,8 @@ window.MONTCADA_TRANSLATIONS = {
         }
       ],
       "origin": "ИЗ ИНДОНЕЗИИ",
-      "wisankaDescription": "В коллекции MONTCADA представлена деревянная мебель индонезийской компании Wisanka. Уникальная текстура натурального дерева и изящный дизайн придают интерьеру особый характер.",
+      "originTitle": "Мебель из Индонезии",
+      "originDescription": "В коллекции MONTCADA представлена деревянная мебель ручной работы из Индонезии. Уникальная текстура натурального дерева и изящный дизайн придают интерьеру особый характер.",
       "slides": [
         {
           "title": "Коллекция<br>для гостиной",
@@ -618,7 +620,7 @@ window.MONTCADA_TRANSLATIONS = {
           "description": "Элегантные деревянные столы и шкафы для рабочих пространств."
         },
         {
-          "title": "Wisanka<br>Furniture",
+          "title": "Мебель из<br>Индонезии",
           "description": "Индонезийское мастерство работы с деревом в представлении MONTCADA."
         },
         {
@@ -629,7 +631,7 @@ window.MONTCADA_TRANSLATIONS = {
       "dotsLabel": "Выбор слайда",
       "prevSlide": "Предыдущий слайд",
       "nextSlide": "Следующий слайд",
-      "wisankaImageAlt": "Интерьер с деревянной мебелью"
+      "originImageAlt": "Интерьер с деревянной мебелью"
     },
     "decking": {
       "breadcrumbHome": "Главная",
@@ -1008,9 +1010,9 @@ window.MONTCADA_TRANSLATIONS = {
       }
     },
     "furniture": {
-      "kicker": "MONTCADA × WISANKA",
+      "kicker": "MONTCADA × INDONESIA",
       "heroCta": "Explore furniture　→",
-      "wisankaCta": "About Wisanka",
+      "originCta": "About Indonesian furniture",
       "benefit1": "Natural wood",
       "benefit2": "Refined design",
       "benefit3": "Craftsmanship details",
@@ -1051,7 +1053,8 @@ window.MONTCADA_TRANSLATIONS = {
         }
       ],
       "origin": "FROM INDONESIA",
-      "wisankaDescription": "The MONTCADA collection features wooden furniture by Indonesia’s Wisanka. The distinctive texture of natural wood and elegant design bring character to any interior.",
+      "originTitle": "Indonesian Furniture",
+      "originDescription": "The MONTCADA collection features handcrafted wooden furniture from Indonesia. The distinctive texture of natural wood and elegant design bring character to any interior.",
       "slides": [
         {
           "title": "Living Room<br>Collection",
@@ -1082,7 +1085,7 @@ window.MONTCADA_TRANSLATIONS = {
           "description": "Elegant wooden desks and cabinets for workspaces."
         },
         {
-          "title": "Wisanka<br>Furniture",
+          "title": "Indonesian<br>Furniture",
           "description": "Indonesian woodworking craftsmanship presented by MONTCADA."
         },
         {
@@ -1093,7 +1096,7 @@ window.MONTCADA_TRANSLATIONS = {
       "dotsLabel": "Slide selection",
       "prevSlide": "Previous slide",
       "nextSlide": "Next slide",
-      "wisankaImageAlt": "Wooden furniture interior"
+      "originImageAlt": "Wooden furniture interior"
     },
     "decking": {
       "breadcrumbHome": "Home",
