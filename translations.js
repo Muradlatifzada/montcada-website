@@ -206,7 +206,10 @@ window.MONTCADA_TRANSLATIONS = {
       "quoteDescription": "Sahə ölçülərini bizə göndərin, sizə uyğun smeta hazırlayaq.",
       "whatsappCta": "WhatsApp ilə əlaqə →",
       "breadcrumbCategory": "Decking",
-      "pageTitle": "Decking"
+      "pageTitle": "Decking",
+      "noProducts": "Bu rəngdə məhsullar tezliklə əlavə olunacaq",
+      "prevProduct": "Əvvəlki məhsul",
+      "nextProduct": "Növbəti məhsul"
     },
     "wallPanels": {
       "title": "MONTCADA | Divar panelləri",
@@ -621,7 +624,10 @@ window.MONTCADA_TRANSLATIONS = {
       "quoteDescription": "Отправьте нам размеры площади, и мы подготовим подходящую смету.",
       "whatsappCta": "Связаться через WhatsApp →",
       "breadcrumbCategory": "Террасная доска",
-      "pageTitle": "Террасная доска"
+      "pageTitle": "Террасная доска",
+      "noProducts": "Товары в этом цвете скоро появятся",
+      "prevProduct": "Предыдущий товар",
+      "nextProduct": "Следующий товар"
     },
     "wallPanels": {
       "title": "MONTCADA | Стеновые панели",
@@ -1036,7 +1042,10 @@ window.MONTCADA_TRANSLATIONS = {
       "quoteDescription": "Send us the area measurements and we will prepare a suitable estimate.",
       "whatsappCta": "Contact via WhatsApp →",
       "breadcrumbCategory": "Decking",
-      "pageTitle": "Decking"
+      "pageTitle": "Decking",
+      "noProducts": "Products in this colour are coming soon",
+      "prevProduct": "Previous product",
+      "nextProduct": "Next product"
     },
     "wallPanels": {
       "title": "MONTCADA | Wall Panels",

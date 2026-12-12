@@ -1498,6 +1498,30 @@ height:100%;
   text-align:right;
 }
 
+/* RƏNG SEÇİMİNƏ GÖRƏ MƏHSUL SLAYDERİ */
+.page-decking .deck-slider{position:relative;overflow:hidden;border-radius:7px}
+.page-decking .deck-slider[hidden],.page-decking .detail-image[hidden]{display:none}
+.page-decking .deck-slide-img{display:block;opacity:0;transition:opacity .35s ease}
+.page-decking .deck-slide-img.show{opacity:1}
+.page-decking .deck-arrow{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
+  border:1px solid #c5a36a88;background:rgba(3,16,11,.65);color:var(--gold);font-size:20px;line-height:1;cursor:pointer}
+.page-decking .deck-arrow.prev{left:8px}
+.page-decking .deck-arrow.next{right:8px}
+.page-decking .deck-arrow[hidden]{display:none}
+.page-decking .deck-caption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
+  padding:22px 12px 9px;background:linear-gradient(transparent,rgba(3,16,11,.85));font-size:12px;border-radius:0 0 7px 7px}
+.page-decking .deck-caption[hidden]{display:none}
+.page-decking .deck-caption strong{font:500 15px "Playfair Display",serif;color:var(--cream)}
+.page-decking .deck-caption span{color:var(--gold);font-size:11px}
+.page-decking .deck-dots{position:absolute;top:9px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.page-decking .deck-dots button{width:7px;height:7px;padding:0;border-radius:50%;border:0;background:#ffffff66;cursor:pointer}
+.page-decking .deck-dots button.on{background:var(--gold)}
+.page-decking .deck-empty{display:flex;align-items:center;justify-content:center;height:175px;margin:0;padding:0 20px;text-align:center;
+  border:1px dashed #c5a36a66;border-radius:7px;color:#d6c4a4;font-size:13px}
+.page-decking .deck-empty[hidden]{display:none}
+@media(max-width:850px){.page-decking .deck-empty{height:190px}}
+@media(max-width:520px){.page-decking .deck-empty{height:200px}}
+
 /* LAYİHƏLƏR */
 .page-decking .project-grid{
   display:grid;
