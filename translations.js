@@ -430,6 +430,9 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "wallSeriesNav": {
       "navTitle": "DİVAR PANELLƏRİ KATEQORİYALARI"
+    },
+    "parketSeriesNav": {
+      "navTitle": "PARKET MODELLƏRİ"
     }
   },
   "ru": {
@@ -862,6 +865,9 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "wallSeriesNav": {
       "navTitle": "КАТЕГОРИИ СТЕНОВЫХ ПАНЕЛЕЙ"
+    },
+    "parketSeriesNav": {
+      "navTitle": "МОДЕЛИ ПАРКЕТА"
     }
   },
   "en": {
@@ -1294,6 +1300,9 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "wallSeriesNav": {
       "navTitle": "WALL PANEL CATEGORIES"
+    },
+    "parketSeriesNav": {
+      "navTitle": "PARQUET MODELS"
     }
   }
 };
