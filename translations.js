@@ -427,6 +427,9 @@ window.MONTCADA_TRANSLATIONS = {
       "classic": "Classic",
       "natural": "Natural",
       "elite": "Elite"
+    },
+    "wallSeriesNav": {
+      "navTitle": "DİVAR PANELLƏRİ KATEQORİYALARI"
     }
   },
   "ru": {
@@ -856,6 +859,9 @@ window.MONTCADA_TRANSLATIONS = {
       "classic": "Classic",
       "natural": "Natural",
       "elite": "Elite"
+    },
+    "wallSeriesNav": {
+      "navTitle": "КАТЕГОРИИ СТЕНОВЫХ ПАНЕЛЕЙ"
     }
   },
   "en": {
@@ -1285,6 +1291,9 @@ window.MONTCADA_TRANSLATIONS = {
       "classic": "Classic",
       "natural": "Natural",
       "elite": "Elite"
+    },
+    "wallSeriesNav": {
+      "navTitle": "WALL PANEL CATEGORIES"
     }
   }
 };

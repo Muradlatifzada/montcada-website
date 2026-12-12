@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="az">
+<head>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("montcada-language");
+    if (saved === "az" || saved === "ru" || saved === "en") {
+      document.documentElement.lang = saved;
+    }
+  } catch (error) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140f">
+<title>MONTCADA | Reyka panellər</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Yalnız decking seriya səhifələri; ümumi sayt dizaynına toxunmur */
+.deck-series-page .category-nav-wrap { padding: 22px 5.5% 18px; background: #0c1d16; border-bottom: 1px solid #c5a36a33; }
+.deck-series-page .category-nav-title { margin: 0 0 13px; color: var(--gold); font: 11px "DM Sans",sans-serif; letter-spacing: 3px; }
+.deck-series-page .category-nav { display: flex; flex: none; order: 0; width: auto; padding: 0; justify-content: flex-start; flex-wrap: wrap; gap: 10px 24px; }
+.deck-series-page .category-nav a { color: var(--cream); text-decoration: none; font: 15px "Playfair Display",serif; transition: color .2s ease; }
+.deck-series-page .category-nav a:hover,
+.deck-series-page .category-nav a.active { color: var(--gold); }
+.deck-series-page .empty-category { min-height: 45vh; background: var(--bg); }
+@media(max-width:850px) {
+  .deck-series-page .category-nav-wrap { padding: 18px 5%; }
+  .deck-series-page .category-nav { gap: 12px 18px; }
+  .deck-series-page .category-nav a { font-size: 14px; }
+}
+</style>
+</head>
+<body class="deck-series-page">
+<div id="siteHeader"></div>
+<section class="category-nav-wrap">
+  <p class="category-nav-title" data-i18n="wallSeriesNav.navTitle">DİVAR PANELLƏRİ KATEQORİYALARI</p>
+  <nav class="category-nav" aria-label="Divar panelləri kateqoriyaları">
+    <a href="dekorativ-paneller.html" data-i18n="wallPanels.decorativeTitle">Dekorativ panellər</a>
+    <a href="taxta-paneller.html" data-i18n="wallPanels.woodTitle">Taxta görünüşlü panellər</a>
+    <a href="reyka-paneller.html" data-i18n="wallPanels.slatTitle" class="active" aria-current="page">Reyka panellər</a>
+  </nav>
+</section>
+<main class="empty-category" aria-label="Reyka panellər">
+  <!-- Bu kateqoriyanın məhsulları sonradan əlavə ediləcək. -->
+</main>
+<div id="siteFooter"></div>
+<script src="translations.js"></script>
+<script src="contacts.js"></script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="languages.js"></script>
+</body>
+</html>
