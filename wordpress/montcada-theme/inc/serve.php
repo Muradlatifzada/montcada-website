@@ -215,6 +215,12 @@ function mc_rewrite_urls( $ext, $content ) {
 		$content
 	);
 
+	// "index.html" linkləri saytın kökünə getsin (hostinqin öz index.html faylı mane olmasın).
+	if ( 'html' === $ext || 'js' === $ext ) {
+		$root    = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		$content = preg_replace( '~(href=["\'])(?:\./)?index\.html~', '$1' . $root, $content );
+	}
+
 	if ( 'html' === $ext ) {
 		$v       = rawurlencode( mc_data_version() );
 		$home    = home_url( '/' );
