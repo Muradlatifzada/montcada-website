@@ -407,6 +407,12 @@ window.MONTCADA_TRANSLATIONS = {
       "decor": "Dekorativ mebel",
       "garden": "Bağ mebeli",
       "emptyTitle": "Məhsullar tezliklə əlavə olunacaq"
+    },
+    "deckingSeriesNav": {
+      "navTitle": "DECKING SERİYALARI",
+      "classic": "Classic",
+      "natural": "Natural",
+      "elite": "Elite"
     }
   },
   "ru": {
@@ -816,6 +822,12 @@ window.MONTCADA_TRANSLATIONS = {
       "decor": "Декоративная мебель",
       "garden": "Садовая мебель",
       "emptyTitle": "Товары скоро появятся"
+    },
+    "deckingSeriesNav": {
+      "navTitle": "СЕРИИ ДЕКИНГА",
+      "classic": "Classic",
+      "natural": "Natural",
+      "elite": "Elite"
     }
   },
   "en": {
@@ -1225,6 +1237,12 @@ window.MONTCADA_TRANSLATIONS = {
       "decor": "Decorative Furniture",
       "garden": "Garden Furniture",
       "emptyTitle": "Products will be added soon"
+    },
+    "deckingSeriesNav": {
+      "navTitle": "DECKING SERIES",
+      "classic": "Classic",
+      "natural": "Natural",
+      "elite": "Elite"
     }
   }
 };
