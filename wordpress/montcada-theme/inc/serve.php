@@ -27,6 +27,19 @@ function mc_serve_site() {
 		$path = substr( $path, strlen( $base ) );
 	}
 	$path = ltrim( rawurldecode( $path ), '/' );
+
+	// Dil prefiksi: /ru/..., /en/...
+	$lang = mc_langs()[0];
+	if ( preg_match( '~^([a-z]{2})(?:/(.*))?$~', $path, $lm ) && in_array( $lm[1], mc_langs(), true ) && mc_langs()[0] !== $lm[1] ) {
+		if ( ! isset( $lm[2] ) ) {
+			// /ru → /ru/ (nisbi linklər düzgün işləsin)
+			wp_safe_redirect( home_url( '/' . $lm[1] . '/' ), 301 );
+			exit;
+		}
+		$lang = $lm[1];
+		$path = $lm[2];
+	}
+	mc_current_lang( $lang );
 	if ( '' === $path || 'index.php' === $path ) {
 		$path = 'index.html';
 	}
@@ -128,10 +141,17 @@ function mc_process_text( $path, $real ) {
 		$content = file_get_contents( $real );
 		$content = mc_apply_image_overrides( $name, $content );
 	}
+	$query = '';
 	if ( 'mehsul.html' === $name ) {
 		$content = mc_product_page_meta( $content );
+		$slug    = isset( $_GET['p'] ) ? sanitize_title( wp_unslash( $_GET['p'] ) ) : '';
+		$query   = '' !== $slug ? 'p=' . rawurlencode( $slug ) : '';
 	}
-	return mc_rewrite_urls( $ext, $content );
+	$content = mc_rewrite_urls( $ext, $content );
+	if ( 'html' === $ext && dirname( $path ) === '.' ) {
+		$content = mc_localize_html( $content, $name, mc_current_lang(), $query );
+	}
+	return $content;
 }
 
 /**
@@ -193,12 +213,16 @@ function mc_product_page_meta( $html ) {
 		if ( $p['slug'] !== $slug ) {
 			continue;
 		}
-		$title = 'MONTCADA | ' . $p['name']['az'];
+		$lang  = mc_current_lang();
+		$pname = '' !== ( $p['name'][ $lang ] ?? '' ) ? $p['name'][ $lang ] : $p['name']['az'];
+		$pdesc = '' !== ( $p['desc'][ $lang ] ?? '' ) ? $p['desc'][ $lang ] : $p['desc']['az'];
+		$title = $pname . ' | MONTCADA';
 		$meta  = '<meta property="og:type" content="product">' . "\n" .
-			'<meta property="og:title" content="' . esc_attr( $p['name']['az'] ) . '">' . "\n" .
-			'<meta property="og:url" content="' . esc_url( home_url( '/mehsul.html?p=' . rawurlencode( $p['slug'] ) ) ) . '">' . "\n";
-		if ( $p['desc']['az'] ) {
-			$meta .= '<meta property="og:description" content="' . esc_attr( $p['desc']['az'] ) . '">' . "\n";
+			'<meta property="og:title" content="' . esc_attr( $pname ) . '">' . "\n" .
+			'<meta property="og:url" content="' . esc_url( mc_page_url( $lang, 'mehsul.html', 'p=' . rawurlencode( $p['slug'] ) ) ) . '">' . "\n";
+		if ( $pdesc ) {
+			$meta .= '<meta property="og:description" content="' . esc_attr( wp_trim_words( $pdesc, 30 ) ) . '">' . "\n";
+			$meta .= '<meta name="description" content="' . esc_attr( wp_trim_words( $pdesc, 30 ) ) . '">' . "\n";
 		}
 		if ( $p['images'] ) {
 			$meta .= '<meta property="og:image" content="' . esc_url( $p['images'][0]['url'] ) . '">' . "\n";

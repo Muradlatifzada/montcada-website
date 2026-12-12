@@ -358,7 +358,7 @@
     categories: "Ana səhifə — kateqoriyalar", furniture: "Mebel", furnitureCategoryNav: "Mebel kateqoriyaları",
     decking: "Decking", deckingSeriesNav: "Decking seriyaları", wallPanels: "Divar panelləri",
     wallSeriesNav: "Divar panelləri kateqoriyaları", parket: "Parket", parketSeriesNav: "Parket modelləri",
-    laminat: "Laminat", laminatSeriesNav: "Laminat modelləri", spc: "SPC", products: "Məhsul səhifəsi"
+    laminat: "Laminat", laminatSeriesNav: "Laminat modelləri", spc: "SPC", products: "Məhsul səhifəsi", seo: "Google: səhifə başlıqları"
   };
   function groupOf(key) { return key.split(".")[0]; }
   function groupName(g) { return GROUPS[g] || g; }

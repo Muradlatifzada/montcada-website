@@ -6,7 +6,22 @@ function getTranslation(data, key) {
   return key.split(".").reduce((value, part) => value == null ? undefined : value[part], data);
 }
 
+// WordPress saytında hər dilin öz ünvanı var (/ru/, /en/): dil ünvandan götürülür.
+const SERVER_LANG = window.MC_LANG && SITE_TRANSLATIONS[window.MC_LANG] ? window.MC_LANG : null;
+const SITE_LANGS = window.MC_LANGS || ["az", "ru", "en"];
+const SITE_ROOT = window.MC_ROOT || "/";
+
+// Cari səhifənin başqa dildəki ünvanı.
+function languageUrl(lang) {
+  let rest = location.pathname.indexOf(SITE_ROOT) === 0 ? location.pathname.slice(SITE_ROOT.length) : location.pathname.replace(/^\//, "");
+  const parts = rest.split("/");
+  if (SITE_LANGS.indexOf(parts[0]) > 0) rest = parts.slice(1).join("/");
+  const prefix = lang === SITE_LANGS[0] ? "" : lang + "/";
+  return SITE_ROOT + prefix + rest + location.search + location.hash;
+}
+
 function getSiteLanguage() {
+  if (SERVER_LANG) return SERVER_LANG;
   let saved = null;
   try { saved = localStorage.getItem("montcada-language"); } catch (error) {}
   return SITE_TRANSLATIONS[saved] ? saved : "az";
@@ -16,7 +31,9 @@ function applySiteLanguage(lang) {
   const translations = SITE_TRANSLATIONS[lang];
   if (!translations) return;
 
-  try { localStorage.setItem("montcada-language", lang); } catch (error) {}
+  if (!SERVER_LANG) {
+    try { localStorage.setItem("montcada-language", lang); } catch (error) {}
+  }
   document.documentElement.lang = lang;
 
   document.querySelectorAll("[data-i18n]").forEach(element => {
@@ -52,10 +69,34 @@ function applySiteLanguage(lang) {
 document.addEventListener("click", event => {
   const target = event.target instanceof Element ? event.target : event.target.parentElement;
   const button = target && target.closest("[data-lang]");
-  if (!button) return;
-  event.preventDefault();
-  applySiteLanguage(button.dataset.lang);
+  if (button) {
+    event.preventDefault();
+    const lang = button.dataset.lang;
+    if (SERVER_LANG && SITE_TRANSLATIONS[lang]) {
+      try { localStorage.setItem("montcada-language", lang); } catch (error) {}
+      if (lang !== SERVER_LANG) location.href = languageUrl(lang);
+      return;
+    }
+    applySiteLanguage(lang);
+    return;
+  }
+
+  // Ana səhifə linkləri ("/", "/#about") cari dilin ana səhifəsinə getsin.
+  const link = SERVER_LANG && SERVER_LANG !== SITE_LANGS[0] && target && target.closest("a[href]");
+  if (link && link.origin === location.origin && link.pathname === SITE_ROOT && !link.target) {
+    event.preventDefault();
+    location.href = SITE_ROOT + SERVER_LANG + "/" + link.search + link.hash;
+  }
 });
+
+// Əsas (AZ) ünvana girən, amma əvvəl başqa dil seçmiş ziyarətçini öz dilinə apar.
+if (SERVER_LANG === SITE_LANGS[0]) {
+  let saved = null;
+  try { saved = localStorage.getItem("montcada-language"); } catch (error) {}
+  if (saved && saved !== SERVER_LANG && SITE_LANGS.indexOf(saved) > 0 && SITE_TRANSLATIONS[saved]) {
+    location.replace(languageUrl(saved));
+  }
+}
 
 // Köhnə versiyanın brauzerdə saxladığı tərcümə nüsxələrini təmizlə
 try {

@@ -463,6 +463,122 @@ window.MONTCADA_TRANSLATIONS = {
       "contact": "Əlaqə",
       "map": "Bakı, Azərbaycan — Xəritədə",
       "rights": "© MONTCADA — Bütün hüquqlar qorunur."
+    },
+    "seo": {
+      "pages": {
+        "index": {
+          "title": "MONTCADA | Decking, mebel, parket və laminat Bakıda",
+          "description": "Bakıda premium kompozit decking, İndoneziya taxta mebeli, parket, laminat, SPC və divar panelləri. Seçim, çatdırılma və peşəkar quraşdırma."
+        },
+        "mebel": {
+          "title": "Taxta mebel Bakıda — İndoneziya mebeli | MONTCADA",
+          "description": "Təbii ağacdan İndoneziya mebeli: qonaq otağı, yataq otağı, yemək otağı, ofis və bağ mebeli. Bakıda MONTCADA kolleksiyaları."
+        },
+        "qonaq-otagi": {
+          "title": "Qonaq otağı mebeli Bakıda | MONTCADA",
+          "description": "Təbii taxtadan qonaq otağı mebeli: divan masaları, vitrinlər və TV altlıqları. Bakıda MONTCADA."
+        },
+        "yataq-otagi": {
+          "title": "Yataq otağı mebeli Bakıda | MONTCADA",
+          "description": "Təbii ağacdan çarpayılar, komodlar və tumbalar. Bakıda MONTCADA yataq otağı mebeli."
+        },
+        "yemek-otagi": {
+          "title": "Yemək otağı mebeli — masa və stullar Bakıda | MONTCADA",
+          "description": "Ailə və qonaqlar üçün təbii taxta yemək masaları və stullar. Bakıda MONTCADA."
+        },
+        "ofis-mebeli": {
+          "title": "Ofis mebeli Bakıda | MONTCADA",
+          "description": "Təbii taxtadan iş masaları, dolablar və ofis mebeli. Bakıda MONTCADA."
+        },
+        "dekorativ-mebel": {
+          "title": "Dekorativ mebel və aksesuarlar Bakıda | MONTCADA",
+          "description": "Konsollar, dekorativ mebel və interyer aksesuarları. Bakıda MONTCADA."
+        },
+        "bag-mebeli": {
+          "title": "Bağ mebeli Bakıda — teras və həyət üçün | MONTCADA",
+          "description": "Açıq məkanlar üçün taxta bağ mebeli: masalar, stullar və şezlonqlar. Bakıda MONTCADA."
+        },
+        "decking": {
+          "title": "Kompozit decking Bakıda — teras taxtası | MONTCADA",
+          "description": "Teras və açıq məkanlar üçün premium kompozit decking: suya, nəmə və UV şüalarına davamlı. Classic, Natural, Elite seriyaları, Bakıda quraşdırma."
+        },
+        "decking-classic": {
+          "title": "Decking Classic — sərfəli kompozit decking | MONTCADA",
+          "description": "Decking Classic seriyası: praktik və sərfəli kompozit teras taxtası. Rənglər və ölçülər, Bakıda."
+        },
+        "decking-natural": {
+          "title": "Decking Natural — təbii ağac görünüşü | MONTCADA",
+          "description": "Decking Natural seriyası: təbii ağac görünüşlü kompozit teras taxtası. Bakıda MONTCADA."
+        },
+        "decking-elite": {
+          "title": "Decking Elite — premium kompozit decking | MONTCADA",
+          "description": "Decking Elite seriyası: premium seqment kompozit teras taxtası. Bakıda MONTCADA."
+        },
+        "decking-layiheler": {
+          "title": "Decking layihələri — görülən işlər | MONTCADA",
+          "description": "MONTCADA-nın Bakıda və Azərbaycanda quraşdırdığı decking layihələrinin şəkil və videoları."
+        },
+        "divar-panelleri": {
+          "title": "Divar panelləri Bakıda | MONTCADA",
+          "description": "Müasir interyer üçün dekorativ, taxta görünüşlü və reyka divar panelləri. Bakıda seçim və peşəkar montaj."
+        },
+        "dekorativ-paneller": {
+          "title": "Dekorativ divar panelləri Bakıda | MONTCADA",
+          "description": "İnteryerə xüsusi görünüş verən dekorativ divar panelləri. Bakıda MONTCADA."
+        },
+        "taxta-paneller": {
+          "title": "Taxta görünüşlü divar panelləri | MONTCADA",
+          "description": "Təbii ağac görünüşlü divar panelləri. Bakıda MONTCADA."
+        },
+        "reyka-paneller": {
+          "title": "Reyka panellər Bakıda | MONTCADA",
+          "description": "Müasir interyer üçün reyka (lamel) divar panelləri. Bakıda MONTCADA."
+        },
+        "parket": {
+          "title": "Parket Bakıda — təbii taxta döşəmə | MONTCADA",
+          "description": "Təbii ağacdan parket: plank, herringbone, French herringbone və curved leaf modelləri. Bakıda seçim və quraşdırma."
+        },
+        "parket-plank": {
+          "title": "Plank parket Bakıda | MONTCADA",
+          "description": "Klassik düz taxta düzülüşlü plank parket. Bakıda MONTCADA."
+        },
+        "parket-herringbone": {
+          "title": "Herringbone parket (ziqzaq) Bakıda | MONTCADA",
+          "description": "Ənənəvi ziqzaq naxışlı herringbone parket. Bakıda MONTCADA."
+        },
+        "parket-french-herringbone": {
+          "title": "French herringbone parket Bakıda | MONTCADA",
+          "description": "Zərif French herringbone (fransız ziqzaq) parket. Bakıda MONTCADA."
+        },
+        "parket-curved-leaf": {
+          "title": "Curved leaf parket Bakıda | MONTCADA",
+          "description": "Fərqli naxışlı curved leaf parket. Bakıda MONTCADA."
+        },
+        "laminat": {
+          "title": "Laminat Bakıda — döşəmə | MONTCADA",
+          "description": "Müasir, dayanıqlı və nəmə davamlı laminat: plank, herringbone, fishbone və modular modellər. Bakıda seçim və quraşdırma."
+        },
+        "laminat-plank": {
+          "title": "Plank laminat Bakıda | MONTCADA",
+          "description": "Klassik düz düzülüşlü plank laminat. Bakıda MONTCADA."
+        },
+        "laminat-herringbone": {
+          "title": "Herringbone laminat Bakıda | MONTCADA",
+          "description": "Ziqzaq naxışlı herringbone laminat. Bakıda MONTCADA."
+        },
+        "laminat-fishbone": {
+          "title": "Fishbone laminat Bakıda | MONTCADA",
+          "description": "Fishbone (fransız ziqzaq) naxışlı laminat. Bakıda MONTCADA."
+        },
+        "laminat-modular": {
+          "title": "Modular laminat Bakıda | MONTCADA",
+          "description": "Modul naxışlı dekorativ laminat. Bakıda MONTCADA."
+        },
+        "spc": {
+          "title": "SPC döşəmə Bakıda — suya davamlı | MONTCADA",
+          "description": "Suya davamlı, möhkəm SPC döşəmə: ağac dekorları, praktik quraşdırma. Bakıda MONTCADA."
+        }
+      }
     }
   },
   "ru": {
@@ -928,6 +1044,122 @@ window.MONTCADA_TRANSLATIONS = {
       "contact": "Контакты",
       "map": "Баку, Азербайджан — на карте",
       "rights": "© MONTCADA — Все права защищены."
+    },
+    "seo": {
+      "pages": {
+        "index": {
+          "title": "MONTCADA | Декинг, мебель, паркет и ламинат в Баку",
+          "description": "Премиальный композитный декинг, мебель из Индонезии, паркет, ламинат, SPC и стеновые панели в Баку. Подбор, доставка и профессиональный монтаж."
+        },
+        "mebel": {
+          "title": "Мебель из дерева в Баку — мебель из Индонезии | MONTCADA",
+          "description": "Мебель из натурального дерева из Индонезии: гостиная, спальня, столовая, офис и садовая мебель. Коллекции MONTCADA в Баку."
+        },
+        "qonaq-otagi": {
+          "title": "Мебель для гостиной в Баку | MONTCADA",
+          "description": "Мебель для гостиной из натурального дерева: журнальные столики, витрины и ТВ-тумбы. MONTCADA в Баку."
+        },
+        "yataq-otagi": {
+          "title": "Мебель для спальни в Баку | MONTCADA",
+          "description": "Кровати, комоды и тумбы из натурального дерева. Мебель для спальни MONTCADA в Баку."
+        },
+        "yemek-otagi": {
+          "title": "Мебель для столовой — столы и стулья в Баку | MONTCADA",
+          "description": "Обеденные столы и стулья из натурального дерева для семьи и гостей. MONTCADA в Баку."
+        },
+        "ofis-mebeli": {
+          "title": "Офисная мебель в Баку | MONTCADA",
+          "description": "Рабочие столы, шкафы и офисная мебель из натурального дерева. MONTCADA в Баку."
+        },
+        "dekorativ-mebel": {
+          "title": "Декоративная мебель и аксессуары в Баку | MONTCADA",
+          "description": "Консоли, декоративная мебель и аксессуары для интерьера. MONTCADA в Баку."
+        },
+        "bag-mebeli": {
+          "title": "Садовая мебель в Баку — для террасы и двора | MONTCADA",
+          "description": "Деревянная садовая мебель для улицы: столы, стулья и шезлонги. MONTCADA в Баку."
+        },
+        "decking": {
+          "title": "Композитный декинг в Баку — террасная доска | MONTCADA",
+          "description": "Премиальный композитный декинг для террас: устойчив к воде, влаге и УФ. Серии Classic, Natural, Elite, монтаж в Баку."
+        },
+        "decking-classic": {
+          "title": "Декинг Classic — доступный композитный декинг | MONTCADA",
+          "description": "Серия Classic: практичная и доступная композитная террасная доска. Цвета и размеры, Баку."
+        },
+        "decking-natural": {
+          "title": "Декинг Natural — под натуральное дерево | MONTCADA",
+          "description": "Серия Natural: композитная террасная доска с фактурой натурального дерева. MONTCADA в Баку."
+        },
+        "decking-elite": {
+          "title": "Декинг Elite — премиальный композитный декинг | MONTCADA",
+          "description": "Серия Elite: композитная террасная доска премиум-сегмента. MONTCADA в Баку."
+        },
+        "decking-layiheler": {
+          "title": "Проекты декинга — наши работы | MONTCADA",
+          "description": "Фото и видео проектов декинга, выполненных MONTCADA в Баку и Азербайджане."
+        },
+        "divar-panelleri": {
+          "title": "Стеновые панели в Баку | MONTCADA",
+          "description": "Декоративные, реечные и панели под дерево для современного интерьера. Подбор и профессиональный монтаж в Баку."
+        },
+        "dekorativ-paneller": {
+          "title": "Декоративные стеновые панели в Баку | MONTCADA",
+          "description": "Декоративные стеновые панели, которые придают интерьеру особый характер. MONTCADA в Баку."
+        },
+        "taxta-paneller": {
+          "title": "Стеновые панели под дерево в Баку | MONTCADA",
+          "description": "Стеновые панели с фактурой натурального дерева. MONTCADA в Баку."
+        },
+        "reyka-paneller": {
+          "title": "Реечные панели в Баку | MONTCADA",
+          "description": "Реечные стеновые панели для современного интерьера. MONTCADA в Баку."
+        },
+        "parket": {
+          "title": "Паркет в Баку — натуральный деревянный пол | MONTCADA",
+          "description": "Паркет из натурального дерева: планк, ёлочка, французская ёлочка и curved leaf. Подбор и укладка в Баку."
+        },
+        "parket-plank": {
+          "title": "Паркетная доска (планк) в Баку | MONTCADA",
+          "description": "Паркетная доска с классической прямой укладкой. MONTCADA в Баку."
+        },
+        "parket-herringbone": {
+          "title": "Паркет ёлочка в Баку | MONTCADA",
+          "description": "Паркет ёлочка с традиционным рисунком. MONTCADA в Баку."
+        },
+        "parket-french-herringbone": {
+          "title": "Паркет французская ёлочка в Баку | MONTCADA",
+          "description": "Изысканный паркет французская ёлочка (шеврон). MONTCADA в Баку."
+        },
+        "parket-curved-leaf": {
+          "title": "Паркет Curved Leaf в Баку | MONTCADA",
+          "description": "Паркет Curved Leaf с необычным рисунком. MONTCADA в Баку."
+        },
+        "laminat": {
+          "title": "Ламинат в Баку | MONTCADA",
+          "description": "Современный, прочный и влагостойкий ламинат: планк, ёлочка, fishbone и модульный. Подбор и укладка в Баку."
+        },
+        "laminat-plank": {
+          "title": "Ламинат планк в Баку | MONTCADA",
+          "description": "Ламинат с классической прямой укладкой. MONTCADA в Баку."
+        },
+        "laminat-herringbone": {
+          "title": "Ламинат ёлочка в Баку | MONTCADA",
+          "description": "Ламинат с рисунком ёлочка. MONTCADA в Баку."
+        },
+        "laminat-fishbone": {
+          "title": "Ламинат французская ёлочка (fishbone) в Баку | MONTCADA",
+          "description": "Ламинат с рисунком французская ёлочка. MONTCADA в Баку."
+        },
+        "laminat-modular": {
+          "title": "Модульный ламинат в Баку | MONTCADA",
+          "description": "Декоративный ламинат с модульным рисунком. MONTCADA в Баку."
+        },
+        "spc": {
+          "title": "SPC покрытие в Баку — водостойкий пол | MONTCADA",
+          "description": "Водостойкое и прочное SPC напольное покрытие с декорами под дерево. Удобный монтаж, MONTCADA в Баку."
+        }
+      }
     }
   },
   "en": {
@@ -1393,6 +1625,122 @@ window.MONTCADA_TRANSLATIONS = {
       "contact": "Contact",
       "map": "Baku, Azerbaijan — on the map",
       "rights": "© MONTCADA — All rights reserved."
+    },
+    "seo": {
+      "pages": {
+        "index": {
+          "title": "MONTCADA | Decking, Furniture, Parquet & Laminate in Baku",
+          "description": "Premium composite decking, Indonesian wooden furniture, parquet, laminate, SPC flooring and wall panels in Baku. Selection, delivery and professional installation."
+        },
+        "mebel": {
+          "title": "Wooden Furniture in Baku — Indonesian Furniture | MONTCADA",
+          "description": "Solid wood furniture from Indonesia for living rooms, bedrooms, dining rooms, offices and gardens. MONTCADA collections in Baku."
+        },
+        "qonaq-otagi": {
+          "title": "Living Room Furniture in Baku | MONTCADA",
+          "description": "Solid wood living room furniture: coffee tables, display cabinets and TV units. MONTCADA in Baku."
+        },
+        "yataq-otagi": {
+          "title": "Bedroom Furniture in Baku | MONTCADA",
+          "description": "Solid wood beds, dressers and nightstands. MONTCADA bedroom furniture in Baku."
+        },
+        "yemek-otagi": {
+          "title": "Dining Room Furniture — Tables & Chairs in Baku | MONTCADA",
+          "description": "Solid wood dining tables and chairs for family and guests. MONTCADA in Baku."
+        },
+        "ofis-mebeli": {
+          "title": "Office Furniture in Baku | MONTCADA",
+          "description": "Solid wood desks, cabinets and office furniture. MONTCADA in Baku."
+        },
+        "dekorativ-mebel": {
+          "title": "Decorative Furniture & Accessories in Baku | MONTCADA",
+          "description": "Consoles, decorative furniture and interior accessories. MONTCADA in Baku."
+        },
+        "bag-mebeli": {
+          "title": "Garden Furniture in Baku — for Terraces & Patios | MONTCADA",
+          "description": "Wooden outdoor furniture: tables, chairs and loungers. MONTCADA in Baku."
+        },
+        "decking": {
+          "title": "Composite Decking in Baku | MONTCADA",
+          "description": "Premium composite decking for terraces and outdoor spaces: water, moisture and UV resistant. Classic, Natural and Elite series with installation in Baku."
+        },
+        "decking-classic": {
+          "title": "Decking Classic — Affordable Composite Decking | MONTCADA",
+          "description": "Classic series: practical, affordable composite deck boards. Colours and sizes, Baku."
+        },
+        "decking-natural": {
+          "title": "Decking Natural — Natural Wood Look | MONTCADA",
+          "description": "Natural series: composite deck boards with a natural wood look. MONTCADA in Baku."
+        },
+        "decking-elite": {
+          "title": "Decking Elite — Premium Composite Decking | MONTCADA",
+          "description": "Elite series: premium composite deck boards. MONTCADA in Baku."
+        },
+        "decking-layiheler": {
+          "title": "Decking Projects — Our Work | MONTCADA",
+          "description": "Photos and videos of decking projects installed by MONTCADA in Baku and Azerbaijan."
+        },
+        "divar-panelleri": {
+          "title": "Wall Panels in Baku | MONTCADA",
+          "description": "Decorative, slatted and wood-look wall panels for modern interiors. Selection and professional installation in Baku."
+        },
+        "dekorativ-paneller": {
+          "title": "Decorative Wall Panels in Baku | MONTCADA",
+          "description": "Decorative wall panels that give your interior character. MONTCADA in Baku."
+        },
+        "taxta-paneller": {
+          "title": "Wood-Look Wall Panels in Baku | MONTCADA",
+          "description": "Wall panels with a natural wood look. MONTCADA in Baku."
+        },
+        "reyka-paneller": {
+          "title": "Slatted Wall Panels in Baku | MONTCADA",
+          "description": "Slatted wall panels for modern interiors. MONTCADA in Baku."
+        },
+        "parket": {
+          "title": "Parquet Flooring in Baku — Natural Wood | MONTCADA",
+          "description": "Natural wood parquet: plank, herringbone, French herringbone and curved leaf. Selection and installation in Baku."
+        },
+        "parket-plank": {
+          "title": "Plank Parquet Flooring in Baku | MONTCADA",
+          "description": "Plank parquet with a classic straight layout. MONTCADA in Baku."
+        },
+        "parket-herringbone": {
+          "title": "Herringbone Parquet in Baku | MONTCADA",
+          "description": "Herringbone parquet with a traditional zigzag pattern. MONTCADA in Baku."
+        },
+        "parket-french-herringbone": {
+          "title": "French Herringbone Parquet in Baku | MONTCADA",
+          "description": "Elegant French herringbone (chevron) parquet. MONTCADA in Baku."
+        },
+        "parket-curved-leaf": {
+          "title": "Curved Leaf Parquet in Baku | MONTCADA",
+          "description": "Curved leaf parquet with a distinctive pattern. MONTCADA in Baku."
+        },
+        "laminat": {
+          "title": "Laminate Flooring in Baku | MONTCADA",
+          "description": "Modern, durable, moisture-resistant laminate: plank, herringbone, fishbone and modular. Selection and installation in Baku."
+        },
+        "laminat-plank": {
+          "title": "Plank Laminate in Baku | MONTCADA",
+          "description": "Laminate with a classic straight layout. MONTCADA in Baku."
+        },
+        "laminat-herringbone": {
+          "title": "Herringbone Laminate in Baku | MONTCADA",
+          "description": "Herringbone pattern laminate. MONTCADA in Baku."
+        },
+        "laminat-fishbone": {
+          "title": "Fishbone Laminate in Baku | MONTCADA",
+          "description": "Fishbone (chevron) pattern laminate. MONTCADA in Baku."
+        },
+        "laminat-modular": {
+          "title": "Modular Laminate in Baku | MONTCADA",
+          "description": "Decorative laminate with a modular pattern. MONTCADA in Baku."
+        },
+        "spc": {
+          "title": "SPC Flooring in Baku — Waterproof | MONTCADA",
+          "description": "Waterproof, durable SPC flooring with wood decors and easy installation. MONTCADA in Baku."
+        }
+      }
     }
   }
 };
