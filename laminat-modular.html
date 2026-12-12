@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="az">
+<head>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("montcada-language");
+    if (saved === "az" || saved === "ru" || saved === "en") {
+      document.documentElement.lang = saved;
+    }
+  } catch (error) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140f">
+<title>MONTCADA | Laminat Modular</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Yalnız decking seriya səhifələri; ümumi sayt dizaynına toxunmur */
+.deck-series-page .category-nav-wrap { padding: 22px 5.5% 18px; background: #0c1d16; border-bottom: 1px solid #c5a36a33; }
+.deck-series-page .category-nav-title { margin: 0 0 13px; color: var(--gold); font: 11px "DM Sans",sans-serif; letter-spacing: 3px; }
+.deck-series-page .category-nav { display: flex; flex: none; order: 0; width: auto; padding: 0; justify-content: flex-start; flex-wrap: wrap; gap: 10px 24px; }
+.deck-series-page .category-nav a { color: var(--cream); text-decoration: none; font: 15px "Playfair Display",serif; transition: color .2s ease; }
+.deck-series-page .category-nav a:hover,
+.deck-series-page .category-nav a.active { color: var(--gold); }
+.deck-series-page .empty-category { min-height: 45vh; background: var(--bg); }
+@media(max-width:850px) {
+  .deck-series-page .category-nav-wrap { padding: 18px 5%; }
+  .deck-series-page .category-nav { gap: 12px 18px; }
+  .deck-series-page .category-nav a { font-size: 14px; }
+}
+</style>
+</head>
+<body class="deck-series-page">
+<div id="siteHeader"></div>
+<section class="category-nav-wrap">
+  <p class="category-nav-title" data-i18n="laminatSeriesNav.navTitle">LAMİNAT MODELLƏRİ</p>
+  <nav class="category-nav" aria-label="Laminat modelləri">
+    <a href="laminat-plank.html" data-i18n="laminat.plankTitle">Plank Flooring</a>
+    <a href="laminat-herringbone.html" data-i18n="laminat.herringboneTitle">Herringbone</a>
+    <a href="laminat-fishbone.html" data-i18n="laminat.fishboneTitle">Fishbone</a>
+    <a href="laminat-modular.html" data-i18n="laminat.modularTitle" class="active" aria-current="page">Modular</a>
+  </nav>
+</section>
+<main class="empty-category" aria-label="Laminat Modular">
+  <!-- Bu modelin məhsulları sonradan əlavə ediləcək. -->
+</main>
+<div id="siteFooter"></div>
+<script src="translations.js"></script>
+<script src="contacts.js"></script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="languages.js"></script>
+</body>
+</html>

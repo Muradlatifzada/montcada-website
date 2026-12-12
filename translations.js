@@ -433,6 +433,9 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "parketSeriesNav": {
       "navTitle": "PARKET MODELLƏRİ"
+    },
+    "laminatSeriesNav": {
+      "navTitle": "LAMİNAT MODELLƏRİ"
     }
   },
   "ru": {
@@ -868,6 +871,9 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "parketSeriesNav": {
       "navTitle": "МОДЕЛИ ПАРКЕТА"
+    },
+    "laminatSeriesNav": {
+      "navTitle": "МОДЕЛИ ЛАМИНАТА"
     }
   },
   "en": {
@@ -1303,6 +1309,9 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "parketSeriesNav": {
       "navTitle": "PARQUET MODELS"
+    },
+    "laminatSeriesNav": {
+      "navTitle": "LAMINATE MODELS"
     }
   }
 };
