@@ -12,6 +12,15 @@ function mc_serve_site() {
 	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		return;
 	}
+	// JS/CSS faylları ?mc_asset=... ilə PHP-dən verilir (hostinqin nginx-i .js/.css
+	// sorğularını özü cavablandırır və WordPress-ə ötürmür).
+	if ( isset( $_GET['mc_asset'] ) ) {
+		$name = (string) wp_unslash( $_GET['mc_asset'] );
+		if ( preg_match( '~^[A-Za-z0-9._-]+\.(js|css)$~', $name ) && is_file( MC_SITE_DIR . '/' . $name ) ) {
+			mc_send_file( $name, MC_SITE_DIR . '/' . $name );
+			exit;
+		}
+	}
 	$path = (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH );
 	$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
 	if ( '' !== $base && 0 === strpos( $path, $base ) ) {
@@ -92,11 +101,7 @@ function mc_send_file( $path, $real ) {
 	if ( 'mehsul.html' === $name ) {
 		$content = mc_product_page_meta( $content );
 	}
-	if ( 'html' === $ext ) {
-		// Data faylları dəyişəndə brauzer köhnəsini göstərməsin.
-		$v       = rawurlencode( mc_data_version() );
-		$content = preg_replace( '~(<script src="(?:' . implode( '|', array_map( 'preg_quote', mc_generated_files() ) ) . '))"~', '$1?v=' . $v . '"', $content );
-	}
+	$content = mc_rewrite_urls( $ext, $content );
 
 	$etag = '"' . md5( $content ) . '"';
 	header( 'Cache-Control: no-cache' );
@@ -142,3 +147,49 @@ add_filter(
 		return preg_match( '~\.(html|css|js|webp|png|jpe?g|svg|gif)$~i', $path ) ? false : $redirect;
 	}
 );
+
+/**
+ * Nisbi ünvanları hostinqdə işləyən ünvanlara çevirir:
+ * - şəkillər və digər fayllar → mövzunun site/ qovluğu (nginx birbaşa verir);
+ * - .js və .css → /?mc_asset=fayl (PHP verir, admin paneldəki dəyişikliklərlə).
+ */
+function mc_rewrite_urls( $ext, $content ) {
+	$base = trailingslashit( get_template_directory_uri() ) . 'site/';
+	$is_relative = function ( $u ) {
+		return '' !== $u && ! preg_match( '~^([a-z][a-z0-9+.-]*:|//|/|#|\$\{)~i', $u );
+	};
+
+	// Şəkillər (img src, CSS url(), JS sətirləri).
+	$content = preg_replace_callback(
+		mc_image_regex(),
+		function ( $m ) use ( $base, $is_relative ) {
+			$orig = trim( $m[1] );
+			return $is_relative( $orig ) ? str_replace( $orig, $base . ltrim( $orig, './' ), $m[0] ) : $m[0];
+		},
+		$content
+	);
+
+	if ( 'html' === $ext ) {
+		$v       = rawurlencode( mc_data_version() );
+		$home    = home_url( '/' );
+		$content = preg_replace_callback(
+			'~\b(src|href|poster)="([^"]+)"~i',
+			function ( $m ) use ( $base, $home, $v, $is_relative ) {
+				$url = $m[2];
+				if ( ! $is_relative( $url ) || preg_match( '~\.html?($|[?#])~i', $url ) ) {
+					return $m[0];
+				}
+				$file = strtok( $url, '?#' );
+				if ( preg_match( '~^[A-Za-z0-9._-]+\.(js|css)$~', $file ) ) {
+					return $m[1] . '="' . esc_attr( $home . '?mc_asset=' . $file . '&v=' . $v ) . '"';
+				}
+				if ( preg_match( '~\.[a-z0-9]{2,5}$~i', $file ) ) {
+					return $m[1] . '="' . esc_attr( $base . ltrim( $url, './' ) ) . '"';
+				}
+				return $m[0];
+			},
+			$content
+		);
+	}
+	return $content;
+}
