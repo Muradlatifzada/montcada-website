@@ -214,7 +214,9 @@ window.MONTCADA_TRANSLATIONS = {
       "projectsPageDescription": "Decking ilə həyata keçirdiyimiz teras, bağ və açıq məkan layihələri.",
       "projectsEmpty": "Layihələr tezliklə əlavə olunacaq",
       "prevProject": "Əvvəlki layihə",
-      "nextProject": "Növbəti layihə"
+      "nextProject": "Növbəti layihə",
+      "height": "Hündürlük",
+      "width": "En"
     },
     "wallPanels": {
       "title": "MONTCADA | Divar panelləri",
@@ -436,6 +438,30 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "laminatSeriesNav": {
       "navTitle": "LAMİNAT MODELLƏRİ"
+    },
+    "products": {
+      "empty": "Məhsullar tezliklə əlavə olunacaq",
+      "notFound": "Məhsul tapılmadı",
+      "info": "Məhsul məlumatı",
+      "material": "Material",
+      "height": "Hündürlük",
+      "width": "En",
+      "length": "Uzunluq",
+      "color": "Rəng",
+      "notes": "Əlavə qeyd",
+      "cm": "sm",
+      "discount": "endirim",
+      "askPrice": "Qiymət üçün bizə yazın",
+      "write": "Bizə yazın",
+      "whatsappMessage": "Salam, bu məhsul barədə məlumat almaq istəyirəm:"
+    },
+    "footer": {
+      "tagline": "PREMIUM OUTDOOR & INTERIOR",
+      "description": "İnteryer və eksteryer üçün seçilmiş premium materiallar və mebel həlləri.",
+      "products": "Məhsullarımız",
+      "contact": "Əlaqə",
+      "map": "Bakı, Azərbaycan — Xəritədə",
+      "rights": "© MONTCADA — Bütün hüquqlar qorunur."
     }
   },
   "ru": {
@@ -652,7 +678,9 @@ window.MONTCADA_TRANSLATIONS = {
       "projectsPageDescription": "Наши проекты террас, садов и открытых пространств с декингом.",
       "projectsEmpty": "Проекты скоро появятся",
       "prevProject": "Предыдущий проект",
-      "nextProject": "Следующий проект"
+      "nextProject": "Следующий проект",
+      "height": "Высота",
+      "width": "Ширина"
     },
     "wallPanels": {
       "title": "MONTCADA | Стеновые панели",
@@ -874,6 +902,30 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "laminatSeriesNav": {
       "navTitle": "МОДЕЛИ ЛАМИНАТА"
+    },
+    "products": {
+      "empty": "Товары скоро появятся",
+      "notFound": "Товар не найден",
+      "info": "Информация о товаре",
+      "material": "Материал",
+      "height": "Высота",
+      "width": "Ширина",
+      "length": "Длина",
+      "color": "Цвет",
+      "notes": "Дополнительно",
+      "cm": "см",
+      "discount": "скидка",
+      "askPrice": "Узнать цену",
+      "write": "Написать нам",
+      "whatsappMessage": "Здравствуйте, хочу узнать об этом товаре:"
+    },
+    "footer": {
+      "tagline": "PREMIUM OUTDOOR & INTERIOR",
+      "description": "Премиальные материалы и мебель для интерьера и экстерьера.",
+      "products": "Наша продукция",
+      "contact": "Контакты",
+      "map": "Баку, Азербайджан — на карте",
+      "rights": "© MONTCADA — Все права защищены."
     }
   },
   "en": {
@@ -1090,7 +1142,9 @@ window.MONTCADA_TRANSLATIONS = {
       "projectsPageDescription": "Terrace, garden and outdoor projects we have completed with decking.",
       "projectsEmpty": "Projects are coming soon",
       "prevProject": "Previous project",
-      "nextProject": "Next project"
+      "nextProject": "Next project",
+      "height": "Height",
+      "width": "Width"
     },
     "wallPanels": {
       "title": "MONTCADA | Wall Panels",
@@ -1312,6 +1366,30 @@ window.MONTCADA_TRANSLATIONS = {
     },
     "laminatSeriesNav": {
       "navTitle": "LAMINATE MODELS"
+    },
+    "products": {
+      "empty": "Products are coming soon",
+      "notFound": "Product not found",
+      "info": "Product details",
+      "material": "Material",
+      "height": "Height",
+      "width": "Width",
+      "length": "Length",
+      "color": "Colour",
+      "notes": "Notes",
+      "cm": "cm",
+      "discount": "off",
+      "askPrice": "Ask for price",
+      "write": "Contact us",
+      "whatsappMessage": "Hello, I would like to know more about this product:"
+    },
+    "footer": {
+      "tagline": "PREMIUM OUTDOOR & INTERIOR",
+      "description": "Selected premium materials and furniture for interiors and exteriors.",
+      "products": "Our products",
+      "contact": "Contact",
+      "map": "Baku, Azerbaijan — on the map",
+      "rights": "© MONTCADA — All rights reserved."
     }
   }
 };

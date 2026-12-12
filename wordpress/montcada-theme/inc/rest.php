@@ -1,0 +1,189 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_action( 'rest_api_init', 'mc_register_routes' );
+function mc_register_routes() {
+	$ns    = 'montcada/v1';
+	$admin = function () {
+		return current_user_can( 'edit_pages' );
+	};
+	$route = function ( $path, $methods, $cb ) use ( $ns, $admin ) {
+		register_rest_route(
+			$ns,
+			$path,
+			array(
+				'methods'             => $methods,
+				'callback'            => $cb,
+				'permission_callback' => $admin,
+			)
+		);
+	};
+
+	$route( '/bootstrap', 'GET', 'mc_rest_bootstrap' );
+	$route( '/products', 'POST', 'mc_rest_save_product' );
+	$route( '/products/(?P<id>\d+)', 'DELETE', 'mc_rest_delete_product' );
+	$route( '/order', 'POST', 'mc_rest_order' );
+	$route( '/texts', 'POST', 'mc_rest_texts' );
+	$route( '/images', 'POST', 'mc_rest_images' );
+	$route( '/projects', 'POST', 'mc_rest_projects' );
+	$route( '/colors', 'POST', 'mc_rest_colors' );
+	$route( '/settings', 'POST', 'mc_rest_settings' );
+	$route( '/translate-test', 'POST', 'mc_rest_translate_test' );
+}
+
+function mc_public_settings() {
+	$s              = mc_settings();
+	$s['deepl_set'] = '' !== trim( $s['deepl_key'] );
+	$s['deepl_key'] = $s['deepl_set'] ? str_repeat( '•', 8 ) . substr( $s['deepl_key'], -4 ) : '';
+	return $s;
+}
+
+function mc_projects_for_admin() {
+	$p = get_option( 'mc_projects' );
+	if ( is_array( $p ) ) {
+		return array_values( $p );
+	}
+	// İlk dəfə: saytdakı nümunə layihələr.
+	$src = (string) @file_get_contents( MC_SITE_DIR . '/decking-projects.js' );
+	$pos = strpos( $src, 'window.MONTCADA_DECKING_PROJECTS' );
+	$src = false === $pos ? '' : substr( $src, $pos );
+	$out = array();
+	if ( preg_match_all( '~type:\s*"(image|video)",\s*src:\s*"([^"]+)"(?:,\s*poster:\s*"([^"]*)")?,\s*title:\s*"([^"]*)"~', $src, $m, PREG_SET_ORDER ) ) {
+		foreach ( $m as $row ) {
+			$out[] = array(
+				'type'   => $row[1],
+				'src'    => $row[2],
+				'poster' => $row[3] ?? '',
+				'title'  => array( 'az' => $row[4], 'ru' => $row[4], 'en' => $row[4] ),
+			);
+		}
+	}
+	return $out;
+}
+
+function mc_rest_bootstrap() {
+	$cfg = mc_base_config();
+	return array(
+		'sections'  => $cfg['sections'],
+		'colors'    => mc_colors(),
+		'products'  => mc_get_products(),
+		'orderAuto' => mc_order_auto(),
+		'texts'     => mc_texts_for_admin(),
+		'images'    => mc_scan_images(),
+		'projects'  => mc_projects_for_admin(),
+		'settings'  => mc_public_settings(),
+		'siteUrl'   => home_url( '/' ),
+	);
+}
+
+function mc_rest_error( $e ) {
+	return new WP_REST_Response( array( 'message' => $e->get_error_message() ), (int) ( $e->get_error_data() ?: 400 ) );
+}
+
+function mc_rest_save_product( WP_REST_Request $r ) {
+	$res = mc_save_product( (array) $r->get_json_params() );
+	if ( is_wp_error( $res ) ) {
+		return mc_rest_error( $res );
+	}
+	$res['products'] = mc_get_products();
+	return $res;
+}
+
+function mc_rest_delete_product( WP_REST_Request $r ) {
+	$id = (int) $r['id'];
+	if ( 'mc_product' !== get_post_type( $id ) ) {
+		return new WP_REST_Response( array( 'message' => 'Məhsul tapılmadı.' ), 404 );
+	}
+	wp_delete_post( $id, true );
+	mc_bump_version();
+	return array( 'products' => mc_get_products() );
+}
+
+function mc_rest_order( WP_REST_Request $r ) {
+	$p = (array) $r->get_json_params();
+	mc_save_order( ! empty( $p['auto'] ), isset( $p['ids'] ) && is_array( $p['ids'] ) ? $p['ids'] : null );
+	return array( 'orderAuto' => mc_order_auto(), 'products' => mc_get_products() );
+}
+
+function mc_rest_texts( WP_REST_Request $r ) {
+	$p = (array) $r->get_json_params();
+	return mc_save_texts( isset( $p['changes'] ) && is_array( $p['changes'] ) ? $p['changes'] : array() );
+}
+
+function mc_rest_images( WP_REST_Request $r ) {
+	$p   = (array) $r->get_json_params();
+	$key = (string) ( $p['key'] ?? '' );
+	if ( false === strpos( $key, '|' ) ) {
+		return new WP_REST_Response( array( 'message' => 'Səhv şəkil.' ), 400 );
+	}
+	mc_save_image_override( $key, (string) ( $p['url'] ?? '' ) );
+	return array( 'images' => mc_scan_images() );
+}
+
+function mc_rest_projects( WP_REST_Request $r ) {
+	$p     = (array) $r->get_json_params();
+	$items = array();
+	foreach ( (array) ( $p['items'] ?? array() ) as $it ) {
+		$src = esc_url_raw( $it['src'] ?? '' );
+		if ( ! $src ) {
+			continue;
+		}
+		$items[] = array(
+			'type'   => ( 'video' === ( $it['type'] ?? '' ) ) ? 'video' : 'image',
+			'src'    => $src,
+			'poster' => esc_url_raw( $it['poster'] ?? '' ),
+			'title'  => mc_clean_i18n( $it['title'] ?? array() ),
+		);
+	}
+	update_option( 'mc_projects', $items, false );
+	mc_bump_version();
+	return array( 'projects' => $items );
+}
+
+function mc_rest_colors( WP_REST_Request $r ) {
+	$p    = (array) $r->get_json_params();
+	$base = wp_list_pluck( mc_base_config()['colors'], 'id' );
+	$out  = array();
+	foreach ( (array) ( $p['colors'] ?? array() ) as $c ) {
+		$id  = sanitize_key( $c['id'] ?? '' );
+		$hex = sanitize_hex_color( $c['hex'] ?? '' );
+		if ( ! $id || ! $hex || in_array( $id, $base, true ) ) {
+			continue;
+		}
+		$out[] = array( 'id' => $id, 'hex' => $hex, 'label' => mc_clean_i18n( $c['label'] ?? array() ) );
+	}
+	update_option( 'mc_colors', $out, false );
+	mc_bump_version();
+	return array( 'colors' => mc_colors() );
+}
+
+function mc_rest_settings( WP_REST_Request $r ) {
+	$p     = (array) $r->get_json_params();
+	$saved = get_option( 'mc_settings', array() );
+	$saved = is_array( $saved ) ? $saved : array();
+	foreach ( array( 'whatsapp', 'phone1', 'phone2', 'email' ) as $k ) {
+		if ( isset( $p[ $k ] ) ) {
+			$saved[ $k ] = sanitize_text_field( $p[ $k ] );
+		}
+	}
+	if ( isset( $p['map_url'] ) ) {
+		$saved['map_url'] = esc_url_raw( $p['map_url'] );
+	}
+	// Açar yalnız yeni yazılıbsa dəyişir (gizli göstərilən dəyər geri gəlirsə toxunma).
+	if ( isset( $p['deepl_key'] ) && false === strpos( $p['deepl_key'], '•' ) ) {
+		$saved['deepl_key'] = sanitize_text_field( $p['deepl_key'] );
+	}
+	update_option( 'mc_settings', $saved, false );
+	mc_bump_version();
+	return array( 'settings' => mc_public_settings() );
+}
+
+function mc_rest_translate_test() {
+	$res = mc_translate( array( 'Premium divar panelləri' ), 'ru' );
+	if ( is_wp_error( $res ) ) {
+		return new WP_REST_Response( array( 'message' => $res->get_error_message() ), 400 );
+	}
+	return array( 'ok' => true, 'sample' => $res[0] );
+}

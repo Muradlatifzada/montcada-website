@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="az">
+<head>
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("montcada-language");
+    if (saved === "az" || saved === "ru" || saved === "en") {
+      document.documentElement.lang = saved;
+    }
+  } catch (error) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07140f">
+<title>MONTCADA | Məhsul</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mc-product-page">
+<div id="siteHeader"></div>
+<main class="mc-product-wrap" id="mcProduct" aria-live="polite"></main>
+<div id="siteFooter"></div>
+<script src="mc-config.js"></script>
+<script src="products-data.js"></script>
+<script src="mc-products.js"></script>
+<script src="translations.js"></script>
+<script src="contacts.js"></script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<script src="languages.js"></script>
+</body>
+</html>

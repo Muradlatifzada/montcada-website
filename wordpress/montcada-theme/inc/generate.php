@@ -1,0 +1,96 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function mc_js_json( $data ) {
+	return wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT );
+}
+
+/**
+ * Admin paneldən idarə olunan faylın məzmunu. null = faylın özü verilsin.
+ */
+function mc_generated_content( $file ) {
+	$head = "/* MONTCADA admin paneldən avtomatik yaradılıb. */\n";
+	switch ( $file ) {
+		case 'translations.js':
+			return $head . 'window.MONTCADA_TRANSLATIONS = ' . mc_js_json( mc_texts() ) . ";\n";
+
+		case 'mc-config.js':
+			$cfg             = mc_base_config();
+			$s               = mc_settings();
+			$cfg['whatsapp'] = preg_replace( '/\D/', '', $s['whatsapp'] );
+			$cfg['colors']   = mc_colors();
+			return $head . 'window.MONTCADA_CONFIG = ' . mc_js_json( $cfg ) . ";\n";
+
+		case 'products-data.js':
+			return $head . 'window.MONTCADA_PRODUCTS = ' . mc_js_json( mc_products_for_site() ) . ";\n";
+
+		case 'decking-products.js':
+			$list = mc_color_slider_products( 'decking/' );
+			return null === $list ? null : $head . 'window.MONTCADA_DECKING_PRODUCTS = ' . mc_js_json( $list ) . ";\n";
+
+		case 'wall-panels-products.js':
+			$list = mc_color_slider_products( 'divar-panelleri/' );
+			return null === $list ? null : $head . 'window.MONTCADA_WALL_PRODUCTS = ' . mc_js_json( $list ) . ";\n";
+
+		case 'decking-projects.js':
+			$projects = get_option( 'mc_projects' );
+			if ( ! is_array( $projects ) ) {
+				return null;
+			}
+			return $head . 'window.MONTCADA_DECKING_PROJECTS = ' . mc_js_json( array_values( $projects ) ) . ";\n";
+
+		case 'contacts.js':
+			$src = file_get_contents( MC_SITE_DIR . '/contacts.js' );
+			$s   = mc_settings();
+			$obj = array(
+				'phone1'  => array( 'href' => 'tel:' . preg_replace( '/[^\d+]/', '', $s['phone1'] ), 'text' => '☎ ' . $s['phone1'] ),
+				'phone2'  => array( 'href' => 'tel:' . preg_replace( '/[^\d+]/', '', $s['phone2'] ), 'text' => '☎ ' . $s['phone2'] ),
+				'email'   => array( 'href' => 'mailto:' . $s['email'], 'text' => '✉ ' . $s['email'] ),
+				'address' => array( 'href' => $s['map_url'], 'text' => '📍 BAKI, AZƏRBAYCAN' ),
+			);
+			$end = strpos( $src, "};\n" );
+			if ( false === $end ) {
+				return null;
+			}
+			return $head . 'window.MONTCADA_CONTACTS = ' . mc_js_json( $obj ) . ";\n" . substr( $src, $end + 3 );
+	}
+	return null;
+}
+
+/**
+ * Rəng seçimi slayderi üçün məhsullar. Bu bölmədə rəngi olan məhsul yoxdursa null
+ * (o zaman saytdakı nümunə fayl göstərilir).
+ */
+function mc_color_slider_products( $prefix ) {
+	$texts = mc_texts();
+	$list  = array();
+	foreach ( mc_products_for_site() as $p ) {
+		if ( 0 !== strpos( $p['category'], $prefix ) || '' === $p['color'] ) {
+			continue;
+		}
+		$params = array();
+		if ( implode( '', $p['material'] ) !== '' ) {
+			$params['material'] = $p['material'];
+		}
+		foreach ( array( 'height', 'width', 'length' ) as $f ) {
+			if ( '' !== $p[ $f ] && null !== $p[ $f ] ) {
+				$v = array();
+				foreach ( mc_langs() as $l ) {
+					$unit    = $texts[ $l ]['products']['cm'] ?? 'sm';
+					$v[ $l ] = $p[ $f ] . ' ' . $unit;
+				}
+				$params[ $f ] = $v;
+			}
+		}
+		$list[] = array(
+			'color'  => $p['color'],
+			'name'   => $p['name'],
+			'image'  => $p['images'] ? $p['images'][0]['url'] : '',
+			'params' => $params,
+			'link'   => 'mehsul.html?p=' . rawurlencode( $p['slug'] ),
+		);
+	}
+	return $list ? $list : null;
+}

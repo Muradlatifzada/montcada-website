@@ -97,9 +97,9 @@
     slider.querySelector(".deck-caption").hidden = false;
     sliderImg.classList.remove("show");
     sliderImg.src = p.image;
-    sliderImg.alt = p.name || "";
+    sliderImg.alt = val(p.name);
     requestAnimationFrame(function () { sliderImg.classList.add("show"); });
-    caption.textContent = p.name || "";
+    caption.textContent = val(p.name);
     counter.textContent = showNav ? (index + 1) + " / " + list.length : "";
     dots.innerHTML = showNav ? list.map(function (_, i) {
       return '<button type="button" class="' + (i === index ? "on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>';

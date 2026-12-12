@@ -30,7 +30,15 @@ window.applyMontcadaContacts = function (root = document) {
       element.setAttribute("href", contact.href);
     }
 
-    element.textContent = contact.text;
+    // data-contact-plain: ikonsuz yazılır (məs. footer-də)
+    element.textContent = element.hasAttribute("data-contact-plain")
+      ? String(contact.text).replace(/^[^0-9A-Za-z+\u00C0-\u024F\u0400-\u04FF]+/, "")
+      : contact.text;
+  });
+
+  root.querySelectorAll("[data-contact-href]").forEach(element => {
+    const contact = contacts[element.dataset.contactHref];
+    if (contact && contact.href) element.setAttribute("href", contact.href);
   });
 
   root.querySelectorAll("[data-contact-text]").forEach(element => {

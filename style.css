@@ -3186,3 +3186,55 @@ height:100%;
 .page-wall-panels .wall-product-block .features{display:block;padding:0;margin:0;border:0;background:none;width:auto}
 .page-wall-panels .wall-product-block .features li{display:list-item;padding:0;border:0;text-align:left}
 .page-wall-panels .wall-product-block .section:first-child{padding-bottom:10px}
+
+/* =====================================
+   MƏHSULLAR (admin paneldən gələn)
+===================================== */
+.mc-empty{margin:60px 5.5%;padding:50px 20px;text-align:center;border:1px dashed #c5a36a66;border-radius:8px;color:#d6c4a4}
+.mc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:34px 5.5% 60px}
+.mc-card{display:flex;flex-direction:column;border:1px solid #c5a36a55;border-radius:8px;overflow:hidden;text-decoration:none;color:var(--cream);background:#0c1d16;transition:border-color .2s}
+.mc-card:hover{border-color:var(--gold)}
+.mc-card img,.mc-card .mc-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#16291f}
+.mc-card-body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.mc-card-body strong{font:500 17px "Playfair Display",serif}
+.mc-card-price{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.mc-price-now{color:var(--gold)}
+.mc-price-old{color:#b8ae9b;text-decoration:line-through}
+.mc-product-wrap{max-width:1240px;margin:0 auto;padding:28px 5% 70px;min-height:60vh}
+.mc-crumbs{font-size:12px;color:#b8ae9b;margin-bottom:24px}
+.mc-crumbs a{color:var(--gold);text-decoration:none}
+.mc-product{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.mc-main{position:relative;border:1px solid #c5a36a55;border-radius:12px;overflow:hidden;background:#16291f}
+.mc-main img,.mc-main .mc-noimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mc-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(5,15,11,.8);color:var(--gold);font-size:24px;cursor:pointer}
+.mc-arrow.prev{left:14px}.mc-arrow.next{right:14px}
+.mc-count{position:absolute;right:14px;bottom:12px;font-size:12px;color:var(--gold);background:rgba(5,15,11,.8);padding:4px 10px;border-radius:20px}
+.mc-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.mc-thumbs button{padding:0;border:2px solid #c5a36a33;border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.mc-thumbs button.on{border-color:var(--gold)}
+.mc-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.mc-info{display:flex;flex-direction:column;gap:20px}
+.mc-eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.mc-info h1{margin:-8px 0 0;font:500 clamp(30px,3.4vw,40px)/1.15 "Playfair Display",serif}
+.mc-desc{margin:0;color:#d6c4a4;line-height:1.7;font-size:15px}
+.mc-specs{border:1px solid #c5a36a44;border-radius:12px;padding:18px 20px}
+.mc-specs h2{margin:0 0 6px;font:500 20px "Playfair Display",serif}
+.mc-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff15;font-size:14px}
+.mc-row span:first-child{color:#b8ae9b}
+.mc-row span:last-child{text-align:right}
+.mc-color{display:inline-flex;align-items:center;gap:8px}
+.mc-color i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.mc-notes{padding-top:12px;font-size:14px}
+.mc-notes span{color:#b8ae9b}
+.mc-notes p{margin:6px 0 0;line-height:1.6}
+.mc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.mc-price .mc-price-now{font:500 34px "Playfair Display",serif}
+.mc-price .mc-price-old{font-size:18px}
+.mc-price-ask{color:var(--gold);font-size:16px}
+.mc-badge{font-size:13px;font-weight:700;color:#07140f;background:var(--gold);padding:4px 10px;border-radius:20px}
+.mc-write{display:flex;justify-content:center;padding:16px 24px;border-radius:10px;background:var(--gold);color:#07140f;text-decoration:none;font-weight:700;font-size:16px}
+.mc-write:hover{filter:brightness(1.08)}
+.mc-notfound{text-align:center;padding:80px 0}
+@media(max-width:1000px){.mc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.mc-product{grid-template-columns:1fr;gap:26px}.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:24px 5% 45px}}
+@media(max-width:520px){.mc-grid{grid-template-columns:1fr}.mc-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}

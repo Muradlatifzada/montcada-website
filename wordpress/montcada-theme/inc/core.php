@@ -1,0 +1,97 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Saytın dilləri. Birinci dil əsasdır (tərcümə ondan edilir). */
+function mc_langs() {
+	return array( 'az', 'ru', 'en' );
+}
+
+/**
+ * site/ qovluğundakı "window.X = {...};" formalı JSON faylını oxuyur.
+ */
+function mc_read_json_js( $file ) {
+	$path = MC_SITE_DIR . '/' . $file;
+	if ( ! is_file( $path ) ) {
+		return null;
+	}
+	$src   = file_get_contents( $path );
+	$start = strpos( $src, '{' );
+	$end   = strrpos( $src, '}' );
+	if ( false === $start || false === $end ) {
+		return null;
+	}
+	$data = json_decode( substr( $src, $start, $end - $start + 1 ), true );
+	return is_array( $data ) ? $data : null;
+}
+
+/** Saytın əsas quruluşu (bölmələr, kateqoriyalar, rənglər) — mc-config.js-dən. */
+function mc_base_config() {
+	static $cfg = null;
+	if ( null === $cfg ) {
+		$cfg = mc_read_json_js( 'mc-config.js' );
+		if ( ! $cfg ) {
+			$cfg = array( 'whatsapp' => '', 'currency' => '₼', 'sections' => array(), 'colors' => array() );
+		}
+	}
+	return $cfg;
+}
+
+/** Parametrlər (WhatsApp, DeepL açarı, əlaqə məlumatları). */
+function mc_settings() {
+	$base     = mc_base_config();
+	$defaults = array(
+		'whatsapp'   => isset( $base['whatsapp'] ) ? $base['whatsapp'] : '',
+		'deepl_key'  => '',
+		'phone1'     => '+994 70 364 03 09',
+		'phone2'     => '+994 55 204 65 98',
+		'email'      => 'info@montcada.az',
+		'map_url'    => 'https://maps.app.goo.gl/SySj16duXYWXhycb8',
+	);
+	$saved = get_option( 'mc_settings', array() );
+	return array_merge( $defaults, is_array( $saved ) ? $saved : array() );
+}
+
+/** Bütün rənglər: əsas rənglər + admin paneldə əlavə olunanlar. */
+function mc_colors() {
+	$base   = mc_base_config();
+	$colors = isset( $base['colors'] ) ? $base['colors'] : array();
+	$extra  = get_option( 'mc_colors', array() );
+	if ( is_array( $extra ) ) {
+		foreach ( $extra as $c ) {
+			$colors[] = $c;
+		}
+	}
+	return $colors;
+}
+
+/** Bütün kateqoriya id-ləri. */
+function mc_category_ids() {
+	$ids = array();
+	foreach ( mc_base_config()['sections'] as $section ) {
+		foreach ( $section['categories'] as $cat ) {
+			$ids[] = $cat['id'];
+		}
+	}
+	return $ids;
+}
+
+/** Dəyişiklik versiyası: sayt fayllarının keşini yeniləmək üçün. */
+function mc_bump_version() {
+	update_option( 'mc_data_version', time(), false );
+}
+
+function mc_data_version() {
+	return (string) get_option( 'mc_data_version', '1' );
+}
+
+/** {az,ru,en} formalı obyekti təmizləyir. */
+function mc_clean_i18n( $value, $multiline = false ) {
+	$out = array();
+	foreach ( mc_langs() as $l ) {
+		$v         = is_array( $value ) && isset( $value[ $l ] ) ? (string) $value[ $l ] : '';
+		$out[ $l ] = $multiline ? sanitize_textarea_field( $v ) : sanitize_text_field( $v );
+	}
+	return $out;
+}
