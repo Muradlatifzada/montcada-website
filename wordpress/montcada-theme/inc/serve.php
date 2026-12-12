@@ -93,15 +93,7 @@ function mc_send_file( $path, $real ) {
 		return;
 	}
 
-	$content = ( dirname( $path ) === '.' ) ? mc_generated_content( $name ) : null;
-	if ( null === $content ) {
-		$content = file_get_contents( $real );
-		$content = mc_apply_image_overrides( $name, $content );
-	}
-	if ( 'mehsul.html' === $name ) {
-		$content = mc_product_page_meta( $content );
-	}
-	$content = mc_rewrite_urls( $ext, $content );
+	$content = mc_process_text( $path, $real );
 
 	$etag = '"' . md5( $content ) . '"';
 	header( 'Cache-Control: no-cache' );
@@ -111,6 +103,60 @@ function mc_send_file( $path, $real ) {
 		return;
 	}
 	echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- saytın öz faylı
+}
+
+/** Mətn faylını (html/js/css) admin paneldəki məlumatlarla hazırlayır. */
+function mc_process_text( $path, $real ) {
+	$name    = basename( $path );
+	$ext     = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+	$content = ( dirname( $path ) === '.' ) ? mc_generated_content( $name ) : null;
+	if ( null === $content ) {
+		$content = file_get_contents( $real );
+		$content = mc_apply_image_overrides( $name, $content );
+	}
+	if ( 'mehsul.html' === $name ) {
+		$content = mc_product_page_meta( $content );
+	}
+	return mc_rewrite_urls( $ext, $content );
+}
+
+/**
+ * JS/CSS faylının hazır nüsxəsini uploads/montcada-cache/ qovluğuna yazır və ünvanını qaytarır.
+ * Hostinqin nginx-i bu faylları birbaşa (WordPress-i işə salmadan) verir — sayt sürətli açılır.
+ * Admin paneldə nə isə dəyişəndə versiya dəyişir və yeni nüsxə yaranır.
+ */
+function mc_cached_asset_url( $name ) {
+	$real = MC_SITE_DIR . '/' . $name;
+	if ( ! is_file( $real ) ) {
+		return null;
+	}
+	$upload = wp_upload_dir( null, false );
+	if ( ! empty( $upload['error'] ) ) {
+		return null;
+	}
+	$dir  = trailingslashit( $upload['basedir'] ) . 'montcada-cache';
+	$hash = substr( md5( mc_data_version() . '|' . filemtime( $real ) . '|' . filemtime( __FILE__ ) . '|' . home_url() ), 0, 10 );
+	$dot  = strrpos( $name, '.' );
+	$file = substr( $name, 0, $dot ) . '-' . $hash . substr( $name, $dot );
+	$path = $dir . '/' . $file;
+	if ( ! is_file( $path ) ) {
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return null;
+		}
+		$content = mc_process_text( $name, $real );
+		$tmp     = $path . '.' . wp_generate_password( 6, false ) . '.tmp';
+		if ( false === file_put_contents( $tmp, $content ) || ! rename( $tmp, $path ) ) {
+			@unlink( $tmp );
+			return null;
+		}
+		// Bu faylın köhnə nüsxələrini sil.
+		foreach ( (array) glob( $dir . '/' . substr( $name, 0, $dot ) . '-*' . substr( $name, $dot ) ) as $old ) {
+			if ( $old !== $path && preg_match( '~-[0-9a-f]{10}\.(js|css)$~', $old ) ) {
+				@unlink( $old );
+			}
+		}
+	}
+	return trailingslashit( $upload['baseurl'] ) . 'montcada-cache/' . $file;
 }
 
 /** Məhsul linki paylaşılanda (WhatsApp) şəkil və ad görünsün: og: teqləri. */
@@ -181,7 +227,8 @@ function mc_rewrite_urls( $ext, $content ) {
 				}
 				$file = strtok( $url, '?#' );
 				if ( preg_match( '~^[A-Za-z0-9._-]+\.(js|css)$~', $file ) ) {
-					return $m[1] . '="' . esc_attr( $home . '?mc_asset=' . $file . '&v=' . $v ) . '"';
+					$cached = mc_cached_asset_url( $file );
+					return $m[1] . '="' . esc_attr( $cached ? $cached : $home . '?mc_asset=' . $file . '&v=' . $v ) . '"';
 				}
 				if ( preg_match( '~\.[a-z0-9]{2,5}$~i', $file ) ) {
 					return $m[1] . '="' . esc_attr( $base . ltrim( $url, './' ) ) . '"';

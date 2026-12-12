@@ -9,7 +9,8 @@ import os, shutil, zipfile, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 THEME = os.path.join(HERE, "montcada-theme")
-SKIP = {".git", ".github", "wordpress", "locales", "README.md", ".gitignore"}
+SKIP = {".git", ".github", "wordpress", "locales", "README.md", ".gitignore",
+        "a_refined_high_end_logo_banner_dark_forest_green.png"}  # istifadə olunmur
 
 
 def build(dest_theme_dir):
@@ -27,6 +28,39 @@ def build(dest_theme_dir):
             shutil.copy2(src, os.path.join(site, name))
 
 
+def optimize_images(site):
+    """Böyük şəkilləri sıxır (keyfiyyət gözlə seçilmir, ölçü 4-5 dəfə kiçilir).
+    GitHub-dakı orijinallara toxunmur — yalnız mövzunun içindəki nüsxələr."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("Pillow yoxdur, şəkillər sıxılmadı")
+        return
+    saved = 0
+    for base, _, files in os.walk(site):
+        for f in files:
+            path = os.path.join(base, f)
+            ext = f.lower().rsplit(".", 1)[-1]
+            if ext not in ("webp", "jpg", "jpeg") or os.path.getsize(path) < 350_000:
+                continue
+            im = Image.open(path)
+            im.load()
+            if max(im.size) > 2000:
+                im.thumbnail((2000, 2000))
+            tmp = path + ".tmp"
+            if ext == "webp":
+                im.convert("RGB").save(tmp, "WEBP", quality=80, method=4)
+            else:
+                im.convert("RGB").save(tmp, "JPEG", quality=82, optimize=True, progressive=True)
+            before, after = os.path.getsize(path), os.path.getsize(tmp)
+            if after < before:
+                os.replace(tmp, path)
+                saved += before - after
+            else:
+                os.remove(tmp)
+    print("Şəkillər sıxıldı: %.1f MB qənaət" % (saved / 1e6))
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else None
     tmp = os.path.join(HERE, "_build", "montcada")
@@ -34,6 +68,7 @@ def main():
         shutil.rmtree(os.path.dirname(tmp))
     shutil.copytree(THEME, tmp, ignore=shutil.ignore_patterns("site"))
     build(tmp)
+    optimize_images(os.path.join(tmp, "site"))
     zpath = os.path.join(HERE, "montcada-theme.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for base, _, files in os.walk(tmp):
