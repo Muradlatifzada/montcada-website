@@ -93,6 +93,20 @@ function mc_send_file( $path, $real ) {
 		return;
 	}
 
+	if ( 'html' === $ext ) {
+		// Səhifələr server/plagin keşinə düşməsin: hər ziyarətçi ən son CSS/JS ünvanlarını alsın.
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+		header( 'X-Accel-Expires: 0' );
+		header( 'Cache-Control: no-cache, no-store, must-revalidate, max-age=0' );
+		header( 'Pragma: no-cache' );
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header_remove( 'Last-Modified' );
+		echo mc_process_text( $path, $real ); // phpcs:ignore WordPress.Security.EscapeOutput -- saytın öz faylı
+		return;
+	}
+
 	$content = mc_process_text( $path, $real );
 
 	$etag = '"' . md5( $content ) . '"';
@@ -149,14 +163,24 @@ function mc_cached_asset_url( $name ) {
 			@unlink( $tmp );
 			return null;
 		}
-		// Bu faylın köhnə nüsxələrini sil.
+		// Köhnə nüsxələri dərhal silmirik: keşlənmiş köhnə səhifələr hələ onlara istinad edə bilər
+		// (yoxsa ziyarətçilər dizaynsız səhifə görür). Yalnız 7 gündən köhnələri silinir.
 		foreach ( (array) glob( $dir . '/' . substr( $name, 0, $dot ) . '-*' . substr( $name, $dot ) ) as $old ) {
-			if ( $old !== $path && preg_match( '~-[0-9a-f]{10}\.(js|css)$~', $old ) ) {
+			if ( $old !== $path && preg_match( '~-[0-9a-f]{10}\.(js|css)$~', $old ) && filemtime( $old ) < time() - 7 * DAY_IN_SECONDS ) {
 				@unlink( $old );
 			}
 		}
 	}
-	return trailingslashit( $upload['baseurl'] ) . 'montcada-cache/' . $file;
+	return mc_relative_url( trailingslashit( $upload['baseurl'] ) . 'montcada-cache/' . $file );
+}
+
+/**
+ * Ünvandan http(s)://domen hissəsini atır (/wp-content/...). Beləcə fayllar səhifə hansı
+ * protokolla (http və ya https) açılıbsa, onunla yüklənir — SSL problemi dizaynı pozmur.
+ */
+function mc_relative_url( $url ) {
+	$rel = wp_make_link_relative( $url );
+	return '' !== $rel ? $rel : $url;
 }
 
 /** Məhsul linki paylaşılanda (WhatsApp) şəkil və ad görünsün: og: teqləri. */
@@ -200,7 +224,7 @@ add_filter(
  * - .js və .css → /?mc_asset=fayl (PHP verir, admin paneldəki dəyişikliklərlə).
  */
 function mc_rewrite_urls( $ext, $content ) {
-	$base = trailingslashit( get_template_directory_uri() ) . 'site/';
+	$base = mc_relative_url( trailingslashit( get_template_directory_uri() ) . 'site/' );
 	$is_relative = function ( $u ) {
 		return '' !== $u && ! preg_match( '~^([a-z][a-z0-9+.-]*:|//|/|#|\$\{)~i', $u );
 	};
@@ -223,7 +247,7 @@ function mc_rewrite_urls( $ext, $content ) {
 
 	if ( 'html' === $ext ) {
 		$v       = rawurlencode( mc_data_version() );
-		$home    = home_url( '/' );
+		$home    = mc_relative_url( home_url( '/' ) );
 		$content = preg_replace_callback(
 			'~\b(src|href|poster)="([^"]+)"~i',
 			function ( $m ) use ( $base, $home, $v, $is_relative ) {
