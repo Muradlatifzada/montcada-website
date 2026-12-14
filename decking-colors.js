@@ -41,6 +41,7 @@
     slider.innerHTML =
       '<img class="detail-image deck-slide-img" alt="">' +
       '<span class="mc-new" hidden></span>' +
+      '<span class="mc-stock" hidden></span>' +
       '<button type="button" class="deck-arrow prev">‹</button>' +
       '<button type="button" class="deck-arrow next">›</button>' +
       '<div class="deck-caption"><strong></strong><span></span></div>' +
@@ -104,6 +105,10 @@
     var nb = slider.querySelector(".mc-new");
     nb.hidden = !p.isNew;
     nb.textContent = t("products.new", "Yeni");
+    var sb = slider.querySelector(".mc-stock");
+    sb.hidden = p.stock !== "low" && p.stock !== "out";
+    sb.className = "mc-stock " + (p.stock || "");
+    sb.textContent = p.stock === "low" ? t("products.stockLow", "Az qalıb") : t("products.stockOut", "Stokda yoxdur");
     counter.textContent = showNav ? (index + 1) + " / " + list.length : "";
     dots.innerHTML = showNav ? list.map(function (_, i) {
       return '<button type="button" class="' + (i === index ? "on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>';
@@ -143,9 +148,48 @@
     render();
   }
 
+  // Admin paneldən gələn məhsullara görə rəng düymələrini qurur: yalnız məhsulu olan
+  // rənglər görünür, yeni əlavə olunan rənglər də daxil. Rəngin bütün məhsulları
+  // bitibsə "Stokda yoxdur", azdırsa "Az qalıb" yazılır.
+  function colorStock(id) {
+    var items = PRODUCTS.filter(function (p) { return p.color === id; });
+    if (!items.length) return "";
+    if (items.every(function (p) { return p.stock === "out"; })) return "out";
+    if (!items.some(function (p) { return !p.stock || p.stock === "in"; })) return "low";
+    return "";
+  }
+
+  function buildColorButtons(box) {
+    var withData = PRODUCTS.some(function (p) { return p.colorHex; });
+    if (!withData) return;      // statik sayt (admin panelsiz): HTML-dəki düymələr qalır
+    var seen = {}, html = "";
+    PRODUCTS.forEach(function (p) {
+      if (!p.color || seen[p.color]) return;
+      seen[p.color] = true;
+      var st = colorStock(p.color);
+      html += '<button class="color-option' + (st === "out" ? " is-out" : "") + '" type="button" data-color="' + esc(p.color) + '">' +
+        '<span class="color-swatch" style="background:' + esc(p.colorHex || "#777") + '"></span>' +
+        '<span class="color-name">' + esc(val(p.colorLabel) || p.color) + "</span>" +
+        (st ? '<span class="color-stock ' + st + '">' + esc(st === "out" ? t("products.stockOut", "Stokda yoxdur") : t("products.stockLow", "Az qalıb")) + "</span>" : "") +
+        "</button>";
+    });
+    if (html) box.innerHTML = html;
+  }
+
+  function relabelColors() {
+    if (!buttons) return;
+    buttons.forEach(function (b) {
+      var p = PRODUCTS.filter(function (x) { return x.color === b.dataset.color; })[0];
+      var n = b.querySelector(".color-name"), s = b.querySelector(".color-stock");
+      if (p && n) n.textContent = val(p.colorLabel) || p.color;
+      if (s) s.textContent = s.classList.contains("out") ? t("products.stockOut", "Stokda yoxdur") : t("products.stockLow", "Az qalıb");
+    });
+  }
+
   function init() {
     var box = document.querySelector(".colors");
     PRODUCTS = window[(box && box.dataset.products) || "MONTCADA_DECKING_PRODUCTS"] || [];
+    if (box) buildColorButtons(box);
     buttons = Array.prototype.slice.call(document.querySelectorAll(".color-option[data-color]"));
     image = document.querySelector(".details .detail-image");
     specs = document.querySelector(".details .specs");
@@ -162,6 +206,7 @@
 
     // Dil dəyişəndə məhsul göstəricilərini yeni dildə yenidən yaz
     document.addEventListener("siteLanguageChanged", function () {
+      relabelColors();
       if (currentColor) render();
     });
   }

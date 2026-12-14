@@ -3253,3 +3253,19 @@ height:100%;
 .mc-code-line b{color:var(--gold,#c5a36a);font-weight:600}
 .mc-card-material{flex-basis:100%}
 .mc-card-code{flex-basis:100%}
+
+/* Stok nişanları */
+.mc-stock{position:absolute;right:12px;top:12px;z-index:3;font:700 12px/1 "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:4px;box-shadow:0 4px 14px #0006;pointer-events:none}
+.mc-stock.low{background:#e0913a;color:#1a0f05}
+.mc-stock.out{background:#3b3b3b;color:#f2f2f2}
+.mc-stock[hidden]{display:none}
+.mc-stock-line{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;font-size:14px;font-weight:600}
+.mc-stock-line i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mc-stock-line.in{color:#7cc49a}.mc-stock-line.in i{background:#4caf7a}
+.mc-stock-line.low{color:#f0a656}.mc-stock-line.low i{background:#e0913a}
+.mc-stock-line.out{color:#bdbdbd}.mc-stock-line.out i{background:#8a8a8a}
+.color-option{position:relative}
+.color-stock{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.color-stock.low{color:#f0a656}.color-stock.out{color:#a9a9a9}
+.color-option.is-out .color-swatch{opacity:.45}
+.page-decking .colors{align-items:flex-start}

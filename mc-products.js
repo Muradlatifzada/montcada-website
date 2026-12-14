@@ -51,7 +51,18 @@
 
   // "Yeni" nişanı (admin paneldə işarələnən məhsullar).
   function newBadge(p) {
-    return p.isNew ? '<span class="mc-new">' + esc(t("products.new", "Yeni")) + "</span>" : "";
+    return (p.isNew ? '<span class="mc-new">' + esc(t("products.new", "Yeni")) + "</span>" : "") + stockBadge(p);
+  }
+  // Stok nişanı: az qalıb / bitib.
+  function stockBadge(p) {
+    if (p.stock === "low") return '<span class="mc-stock low">' + esc(t("products.stockLow", "Az qalıb")) + "</span>";
+    if (p.stock === "out") return '<span class="mc-stock out">' + esc(t("products.stockOut", "Stokda yoxdur")) + "</span>";
+    return "";
+  }
+  function stockLine(p) {
+    var st = p.stock === "low" ? "low" : p.stock === "out" ? "out" : "in";
+    var txt = st === "low" ? t("products.stockLow", "Az qalıb") : st === "out" ? t("products.stockSoon", "Stokda yoxdur — tezliklə gələcək") : t("products.stockIn", "Stokda var");
+    return '<div class="mc-stock-line ' + st + '"><i></i>' + esc(txt) + "</div>";
   }
 
   // Kartda rəng və məhsul kodu (məhsulları bir-birindən ayırmaq üçün).
@@ -131,6 +142,7 @@
         '<div class="mc-info">' +
           (cat ? '<div class="mc-eyebrow">' + esc(t(cat.category.labelKey, "")) + "</div>" : "") +
           "<h1>" + esc(name) + "</h1>" +
+          stockLine(p) +
           (p.code ? '<div class="mc-code-line">' + esc(t("products.code", "Məhsul kodu")) + ": <b>" + esc(p.code) + "</b></div>" : "") +
           (txt(p.desc) ? '<p class="mc-desc">' + esc(txt(p.desc)) + "</p>" : "") +
           (rows.length || notes ? '<div class="mc-specs"><h2>' + esc(t("products.info", "Məhsul məlumatı")) + "</h2>" + rows.join("") +

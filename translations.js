@@ -458,7 +458,11 @@ window.MONTCADA_TRANSLATIONS = {
       "mm": "mm",
       "m": "m",
       "new": "Yeni",
-      "code": "Məhsul kodu"
+      "code": "Məhsul kodu",
+      "stockIn": "Stokda var",
+      "stockLow": "Az qalıb",
+      "stockOut": "Stokda yoxdur",
+      "stockSoon": "Stokda yoxdur — tezliklə gələcək"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1043,7 +1047,11 @@ window.MONTCADA_TRANSLATIONS = {
       "mm": "мм",
       "m": "м",
       "new": "Новинка",
-      "code": "Артикул"
+      "code": "Артикул",
+      "stockIn": "В наличии",
+      "stockLow": "Осталось мало",
+      "stockOut": "Нет в наличии",
+      "stockSoon": "Нет в наличии — скоро поступит"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1628,7 +1636,11 @@ window.MONTCADA_TRANSLATIONS = {
       "mm": "mm",
       "m": "m",
       "new": "New",
-      "code": "Product code"
+      "code": "Product code",
+      "stockIn": "In stock",
+      "stockLow": "Low stock",
+      "stockOut": "Out of stock",
+      "stockSoon": "Out of stock — coming soon"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",

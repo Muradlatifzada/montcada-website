@@ -66,6 +66,19 @@ function mc_generated_content( $file ) {
 function mc_color_slider_products( $prefix ) {
 	$texts = mc_texts();
 	$list  = array();
+	// Rənglər: kod → {hex, label{az,ru,en}} (sayt səhifəsində yeni rəng düymələri üçün).
+	$colors = array();
+	foreach ( mc_colors() as $c ) {
+		$label = array();
+		foreach ( mc_langs() as $l ) {
+			if ( ! empty( $c['labelKey'] ) ) {
+				$label[ $l ] = (string) ( mc_flatten( $texts[ $l ] ?? array() )[ $c['labelKey'] ] ?? $c['id'] );
+			} else {
+				$label[ $l ] = (string) ( $c['label'][ $l ] ?? '' ) ?: (string) ( $c['label']['az'] ?? $c['id'] );
+			}
+		}
+		$colors[ $c['id'] ] = array( 'hex' => $c['hex'], 'label' => $label );
+	}
 	foreach ( mc_products_for_site() as $p ) {
 		if ( 0 !== strpos( $p['category'], $prefix ) || '' === $p['color'] ) {
 			continue;
@@ -93,6 +106,9 @@ function mc_color_slider_products( $prefix ) {
 			'link'   => 'mehsul.html?p=' . rawurlencode( $p['slug'] ),
 			'isNew'  => $p['isNew'],
 			'code'   => $p['code'],
+			'stock'  => $p['stock'],
+			'colorHex'   => $colors[ $p['color'] ]['hex'] ?? '',
+			'colorLabel' => $colors[ $p['color'] ]['label'] ?? null,
 		);
 	}
 	return $list ? $list : null;

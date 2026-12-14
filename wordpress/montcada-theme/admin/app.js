@@ -153,7 +153,8 @@
           '<button type="button" class="mc-icon" data-move="1" aria-label="Aşağı">↓</button></td>' : "") +
         '<th scope="row"><button type="button" class="mc-prod" data-edit="' + p.id + '">' +
           (img ? '<img src="' + esc(img.thumb) + '" alt="">' : '<span class="mc-noimg"></span>') +
-          "<span>" + esc(p.name.az) + (p.code ? ' <small class="mc-code">' + esc(p.code) + "</small>" : "") + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") + "</span></button></th>" +
+          "<span>" + esc(p.name.az) + (p.code ? ' <small class="mc-code">' + esc(p.code) + "</small>" : "") + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") +
+            (p.stock === "low" ? ' <span class="mc-stock-tag low">AZ QALIB</span>' : p.stock === "out" ? ' <span class="mc-stock-tag out">BİTİB</span>' : "") + "</span></button></th>" +
         "<td>" + esc(catLabel(p.category)) + "</td>" +
         "<td>" + (c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c)) : "—") + "</td>" +
         '<td class="num">' + money(p.price) + "</td>" +
@@ -206,7 +207,7 @@
   // ========== MƏHSUL FORMASI ==========
   function newProduct() {
     var p = {
-      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm", is_new: false, code: "",
+      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm", is_new: false, code: "", stock: "in",
       price: "", sale_price: "", images: []
     };
     I18N_FIELDS.forEach(function (f) { p[f] = emptyI18n(); p[f + "_auto"] = true; });
@@ -309,6 +310,10 @@
           '<section class="mc-card"><h2>Status</h2>' +
             '<label class="mc-radio"><input type="radio" name="mc-status" value="publish"' + (p.status === "publish" ? " checked" : "") + "> Saytda görünür</label>" +
             '<label class="mc-radio"><input type="radio" name="mc-status" value="draft"' + (p.status === "draft" ? " checked" : "") + "> Qaralama (gizli)</label>" +
+            '<label class="mc-label" for="mc-stock" style="margin-top:14px">Stok vəziyyəti</label><select id="mc-stock" class="mc-input" data-prop="stock">' +
+              [["in", "Stokda var"], ["low", "Az qalıb"], ["out", "Bitib (stokda yoxdur)"]].map(function (o) {
+                return '<option value="' + o[0] + '"' + ((p.stock || "in") === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+              }).join("") + "</select>" +
             '<label class="mc-radio mc-newcheck"><input type="checkbox" data-check="is_new"' + (p.is_new ? " checked" : "") + '> <span class="mc-new-tag">YENİ</span> nişanı göstər</label>' +
             '<p class="mc-hint">Saytda məhsulun şəklinin üstündə “Yeni” nişanı görünür. Lazım olmayanda işarəni götürün.</p>' +
           "</section>" +

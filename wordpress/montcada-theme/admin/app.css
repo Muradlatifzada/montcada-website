@@ -179,3 +179,4 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 .mc-new-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#07140f;background:#c5a36a;padding:2px 7px;border-radius:4px;vertical-align:middle}
 .mc-newcheck{margin-top:10px}
 .mc-code{color:#c5a36a;font-size:12px;font-weight:600;margin-left:4px}
+.mc-stock-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:4px;vertical-align:middle}.mc-stock-tag.low{background:#e0913a;color:#1a0f05}.mc-stock-tag.out{background:#6b6b6b;color:#fff}
