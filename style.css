@@ -3267,7 +3267,8 @@ height:100%;
 .color-option{position:relative}
 .color-stock{display:block;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:.04em}
 .color-stock.low{color:#f0a656}.color-stock.out{color:#a9a9a9}
-.color-option.is-out .color-swatch{opacity:.45}
+.color-option.is-out .color-swatch{position:relative;overflow:hidden}
+.color-option.is-out .color-swatch::after{content:"";position:absolute;left:-10%;right:-10%;top:50%;height:2px;background:rgba(255,255,255,.75);transform:rotate(-18deg)}
 .page-decking .colors{align-items:flex-start}
 
 /* Slayderdə seriya linki */
