@@ -526,9 +526,9 @@
           f("phone2", "Telefon 2", s.phone2) +
           f("map_url", "Xəritə linki", s.map_url, "", "span2") +
         "</div></section>" +
-        '<section class="mc-card"><h2>Avtomatik tərcümə (DeepL)</h2>' +
-          '<p class="mc-hint">Avtomatik tərcümə üçün DeepL açarı lazımdır. Pulsuz planı ayda 500 000 simvola qədər tərcüməyə imkan verir. deepl.com saytında “DeepL API Free” hesabı aç, “API Keys” bölməsindən açarı köçür və bura yaz.</p>' +
-          f("deepl_key", "DeepL API açarı", s.deepl_key, ' autocomplete="off" placeholder="xxxxxxxx-xxxx-…:fx"') +
+        '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +
+          '<p class="mc-hint">Avtomatik tərcümə üçün Google Translate (AIza… ilə başlayan açar) və ya DeepL açarı yazın. Sistem açarın növünü özü tanıyır. Qeyd: DeepL Rusiyadakı serverlərdə işləmir.</p>' +
+          f("deepl_key", "Tərcümə açarı (Google və ya DeepL)", s.deepl_key, ' autocomplete="off" placeholder="AIza… və ya xxxxxxxx-xxxx-…:fx"') +
           '<div class="mc-row-btns"><button type="button" class="mc-btn" data-test-deepl>Tərcüməni yoxla</button>' +
           '<span class="mc-hint">' + (s.deepl_set ? "Açar yazılıb." : "Açar hələ yazılmayıb — avtomatik tərcümə işləmir.") + "</span></div>" +
         "</section>" +

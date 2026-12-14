@@ -13,11 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 function mc_translate( array $texts, $target ) {
 	$key = trim( mc_settings()['deepl_key'] );
 	if ( '' === $key ) {
-		return new WP_Error( 'mc_no_key', 'DeepL açarı yazılmayıb (Parametrlər bölməsi).' );
+		return new WP_Error( 'mc_no_key', 'Tərcümə açarı yazılmayıb (Parametrlər bölməsi).' );
 	}
 	$texts = array_values( $texts );
 	if ( ! $texts ) {
 		return array();
+	}
+	// Google Cloud açarları "AIza" ilə başlayır — onda Google Translate işlədilir.
+	if ( 0 === strpos( $key, 'AIza' ) ) {
+		return mc_google_translate( $texts, $target, $key );
 	}
 	$endpoint = ( ':fx' === substr( $key, -3 ) ) ? 'https://api-free.deepl.com/v2/translate' : 'https://api.deepl.com/v2/translate';
 	$target   = ( 'en' === $target ) ? 'EN-US' : strtoupper( $target );
@@ -47,6 +51,48 @@ function mc_translate( array $texts, $target ) {
 	return $result;
 }
 
+/**
+ * Google Cloud Translation (Basic, v2).
+ */
+function mc_google_translate( array $texts, $target, $key ) {
+	$result = array();
+	foreach ( array_chunk( $texts, 40 ) as $chunk ) {
+		$res = wp_remote_post(
+			'https://translation.googleapis.com/language/translate/v2?key=' . rawurlencode( $key ),
+			array(
+				'timeout' => 30,
+				'headers' => array( 'Content-Type' => 'application/json' ),
+				'body'    => wp_json_encode(
+					array(
+						'q'      => $chunk,
+						'source' => 'az',
+						'target' => $target,
+						'format' => 'text',
+					)
+				),
+			)
+		);
+		if ( is_wp_error( $res ) ) {
+			return new WP_Error( 'mc_google', 'Google-a qoşulmaq olmadı: ' . $res->get_error_message() );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $res );
+		$data = json_decode( wp_remote_retrieve_body( $res ), true );
+		if ( 200 !== $code || ! isset( $data['data']['translations'] ) ) {
+			$msg = isset( $data['error']['message'] ) ? $data['error']['message'] : 'HTTP ' . $code;
+			if ( 400 === $code && false !== stripos( $msg, 'API key not valid' ) ) {
+				$msg = 'Google açarı səhvdir.';
+			} elseif ( 403 === $code ) {
+				$msg = 'Google icazə vermədi: ' . $msg . ' (Cloud Translation API aktiv edilib? Billing qoşulub?)';
+			}
+			return new WP_Error( 'mc_google', 'Tərcümə alınmadı: ' . $msg, $code );
+		}
+		foreach ( $data['data']['translations'] as $tr ) {
+			$result[] = html_entity_decode( (string) $tr['translatedText'], ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	return $result;
+}
+
 function mc_deepl_request( $endpoint, $key, $body ) {
 	$res = wp_remote_post(
 		$endpoint,
@@ -65,8 +111,10 @@ function mc_deepl_request( $endpoint, $key, $body ) {
 	$code = (int) wp_remote_retrieve_response_code( $res );
 	$data = json_decode( wp_remote_retrieve_body( $res ), true );
 	if ( 200 !== $code || ! isset( $data['translations'] ) ) {
-		$msg = isset( $data['message'] ) ? $data['message'] : wp_remote_retrieve_body( $res );
-		if ( 403 === $code ) {
+		$msg = isset( $data['message'] ) ? $data['message'] : 'HTTP ' . $code;
+		if ( false !== stripos( wp_remote_retrieve_body( $res ), 'Unavailable in your region' ) ) {
+			$msg = 'DeepL bu serverin ölkəsində işləmir. Google Translate açarı yazın.';
+		} elseif ( 403 === $code ) {
 			$msg = 'DeepL açarı səhvdir.';
 		} elseif ( 456 === $code ) {
 			$msg = 'DeepL-in aylıq pulsuz limiti bitib.';
