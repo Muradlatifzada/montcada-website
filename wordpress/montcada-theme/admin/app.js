@@ -462,26 +462,43 @@
     files.sort(function (a, b) { return rank(a) - rank(b) || (a < b ? -1 : 1); });
     if (!S.imageFile || files.indexOf(S.imageFile) < 0) S.imageFile = files[0];
     var shown = imgs.filter(function (i) { return (i.page || i.file) === S.imageFile; });
-    // Səhifənin yuxarısındakı böyük fon şəkli (style.css-dən) birinci görünsün.
-    shown.sort(function (a, b) { return (a.file === b.file ? 0 : a.file.slice(-4) === ".css" ? -1 : 1); });
+    var ROLES = [
+      ["bg", "Yuxarıdakı böyük fon şəkli", "Səhifə açılan kimi ən yuxarıda görünən şəkil."],
+      ["slide", "Slayd şəkilləri", "Yuxarıda növbə ilə dəyişən şəkillər."],
+      ["card", "Kart şəkilləri", "Bölmələrə / seriyalara aparan kartlar."],
+      ["detail", "Əsas şəkil (Üstünlüklər bölməsi)", "Rəng seçilməyəndə ortada görünən şəkil."],
+      ["about", "Məlumat bölməsinin şəkli", "Haqqımızda / məlumat hissəsindəki şəkil."],
+      ["project", "Layihə şəkilləri", "Səhifədəki layihə kartları."],
+      ["logo", "Loqo", "Saytın yuxarısındakı loqo."],
+      ["other", "Digər şəkillər", ""]
+    ];
+    var card = function (i, n, title) {
+      var src = i.override || i.preview;
+      return '<div class="mc-imgcard">' +
+        '<div class="mc-imgbox"><img loading="lazy" src="' + esc(src) + '" alt=""></div>' +
+        '<div class="mc-imgmeta"><span title="' + esc(i.original) + '"><b>' + esc(title) + " " + n + "</b>" + (i.alt ? " · " + esc(i.alt) : "") + "</span>" +
+          (i.override ? '<span class="mc-status publish">dəyişdirilib</span>' : "") + "</div>" +
+        '<div class="mc-imgbtns"><button type="button" class="mc-btn small gold" data-replace="' + esc(i.key) + '">Şəkli dəyiş</button>' +
+          (i.override ? '<button type="button" class="mc-btn small" data-restore="' + esc(i.key) + '">Əvvəlkinə qaytar</button>' : "") + "</div>" +
+        "</div>";
+    };
+    var SHORT = { bg: "Fon", slide: "Slayd", card: "Kart", detail: "Əsas şəkil", about: "Şəkil", project: "Layihə", logo: "Loqo", other: "Şəkil" };
+    var groupsHtml = ROLES.map(function (r) {
+      var list = shown.filter(function (i) { return (i.role || "other") === r[0]; });
+      if (!list.length) return "";
+      return '<section class="mc-card mc-imggroup"><div class="mc-card-head"><h2>' + esc(r[1]) + " (" + list.length + ")</h2>" +
+        (r[2] ? '<span class="mc-hint">' + esc(r[2]) + "</span>" : "") + "</div>" +
+        '<div class="mc-imgs">' + list.map(function (i, n) { return card(i, list.length > 1 ? n + 1 : "", SHORT[r[0]]); }).join("") + "</div></section>";
+    }).join("");
     return '<div class="mc-head"><div><div class="mc-crumb">Şəkillər və kartlar</div><h1>' + esc(fileName(S.imageFile || "")) + "</h1></div></div>" +
       '<div class="mc-cols texts">' +
         '<nav class="mc-groups" aria-label="Səhifələr">' + files.map(function (f) {
           return '<button type="button" data-ifile="' + esc(f) + '" class="' + (f === S.imageFile ? "on" : "") + '">' + esc(fileName(f)) + "</button>";
         }).join("") + "</nav>" +
-        '<section class="mc-card">' +
-          '<p class="mc-hint">Bu səhifədəki bütün şəkillər (kartlar, slaydlar, fonlar). “Şəkli dəyiş” bas və yeni şəkli yüklə — dərhal saytda görünür. Məhsul və layihə şəkilləri öz bölmələrindədir.</p>' +
-          '<div class="mc-imgs">' + shown.map(function (i) {
-            var src = i.override || i.preview;
-            return '<div class="mc-imgcard">' +
-              '<div class="mc-imgbox"><img loading="lazy" src="' + esc(src) + '" alt=""></div>' +
-              '<div class="mc-imgmeta"><span title="' + esc(i.original) + '">' + (i.file.slice(-4) === ".css" ? "<b>Yuxarıdakı böyük fon şəkli</b> · " : "") + esc(i.original.split("/").pop().split("?")[0]) + "</span>" +
-                (i.override ? '<span class="mc-status publish">dəyişdirilib</span>' : "") + "</div>" +
-              '<div class="mc-imgbtns"><button type="button" class="mc-btn small gold" data-replace="' + esc(i.key) + '">Şəkli dəyiş</button>' +
-                (i.override ? '<button type="button" class="mc-btn small" data-restore="' + esc(i.key) + '">Əvvəlkinə qaytar</button>' : "") + "</div>" +
-              "</div>";
-          }).join("") + "</div>" +
-        "</section>" +
+        '<div class="mc-imggroups">' +
+          '<p class="mc-hint">“Şəkli dəyiş” bas və yeni şəkli yüklə — dərhal saytda görünür. Məhsul və layihə şəkilləri öz bölmələrindədir.</p>' +
+          groupsHtml +
+        "</div>" +
       "</div>";
   }
 

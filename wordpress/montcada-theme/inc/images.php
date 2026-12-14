@@ -55,12 +55,23 @@ function mc_scan_images() {
 				$selector = substr( $before, (int) strrpos( $before, '}' ) );
 				if ( preg_match( '~\.page-([a-z0-9-]+)~', $selector, $pm ) && is_file( MC_SITE_DIR . '/' . $pm[1] . '.html' ) ) {
 					$page = $pm[1] . '.html';
+				} elseif ( preg_match( '~\.([a-z][a-z0-9-]*)~', $selector, $cm ) ) {
+					// Məs. ".about-image": bu klassı işlədən səhifəni tap.
+					foreach ( (array) glob( MC_SITE_DIR . '/*.html' ) as $html ) {
+						if ( preg_match( '~class="[^"]*\b' . preg_quote( $cm[1], '~' ) . '\b~', (string) file_get_contents( $html ) ) ) {
+							$page = basename( $html );
+							break;
+						}
+					}
 				}
 			}
 			$key   = $file . '|' . $original;
+			$role  = mc_image_role( $file, $src, $offset );
 			$out[] = array(
 				'key'      => $key,
 				'page'     => $page,
+				'role'     => $role['role'],
+				'alt'      => $role['alt'],
 				'file'     => $file,
 				'original' => $original,
 				'preview'  => mc_image_preview_url( $original ),
@@ -69,6 +80,57 @@ function mc_scan_images() {
 		}
 	}
 	return $out;
+}
+
+/**
+ * Şəklin səhifədə nə olduğunu təyin edir (admin paneldə qruplaşdırmaq üçün):
+ * bg (yuxarı fon), slide, card, detail, project, about, logo, other.
+ */
+function mc_image_role( $file, $src, $offset ) {
+	$before = substr( $src, 0, $offset );
+	$alt    = '';
+	$lt     = strrpos( $before, '<' );
+	if ( false !== $lt ) {
+		$end = strpos( $src, '>', $offset );
+		$tag = substr( $src, $lt, ( false === $end ? $offset : $end ) - $lt );
+		if ( preg_match( '~\balt="([^"]*)"~', $tag, $am ) ) {
+			$alt = html_entity_decode( $am[1], ENT_QUOTES, 'UTF-8' );
+		}
+	}
+	if ( 'css' === pathinfo( $file, PATHINFO_EXTENSION ) ) {
+		$selector = substr( $before, (int) strrpos( $before, '}' ) );
+		if ( false !== strpos( $selector, 'hero' ) ) {
+			return array( 'role' => 'bg', 'alt' => '' );
+		}
+		return array( 'role' => false !== strpos( $selector, 'about' ) ? 'about' : 'other', 'alt' => '' );
+	}
+	if ( 'header.js' === $file ) {
+		return array( 'role' => 'logo', 'alt' => $alt );
+	}
+	// <script> içindədirsə (məs. ana səhifənin slayd siyahısı) — slayd.
+	if ( strrpos( $before, '<script' ) > strrpos( $before, '</script>' ) && 'html' === pathinfo( $file, PATHINFO_EXTENSION ) ) {
+		return array( 'role' => 'slide', 'alt' => $alt );
+	}
+	$map = array(
+		'project'     => 'project',
+		'detail-image'=> 'detail',
+		'about'       => 'about',
+		'origin'      => 'about',
+		'hero'        => 'slide',
+		'slide'       => 'slide',
+		'card'        => 'card',
+		'category'    => 'card',
+	);
+	if ( preg_match_all( '~class="([^"]*)"~', $before, $cm ) ) {
+		for ( $i = count( $cm[1] ) - 1; $i >= 0; $i-- ) {
+			foreach ( $map as $needle => $role ) {
+				if ( false !== strpos( $cm[1][ $i ], $needle ) ) {
+					return array( 'role' => $role, 'alt' => $alt );
+				}
+			}
+		}
+	}
+	return array( 'role' => 'other', 'alt' => $alt );
 }
 
 function mc_image_preview_url( $original ) {
