@@ -456,12 +456,14 @@
   function viewImages() {
     var imgs = S.data.images;
     var files = [];
-    imgs.forEach(function (i) { if (files.indexOf(i.file) < 0) files.push(i.file); });
+    imgs.forEach(function (i) { var f = i.page || i.file; if (files.indexOf(f) < 0) files.push(f); });
     var ORDER = ["index.html", "header.js", "mebel.html", "decking.html", "decking-layiheler.html", "divar-panelleri.html", "parket.html", "laminat.html", "spc.html", "style.css"];
     var rank = function (f) { var i = ORDER.indexOf(f); return i < 0 ? 100 : i; };
     files.sort(function (a, b) { return rank(a) - rank(b) || (a < b ? -1 : 1); });
     if (!S.imageFile || files.indexOf(S.imageFile) < 0) S.imageFile = files[0];
-    var shown = imgs.filter(function (i) { return i.file === S.imageFile; });
+    var shown = imgs.filter(function (i) { return (i.page || i.file) === S.imageFile; });
+    // Səhifənin yuxarısındakı böyük fon şəkli (style.css-dən) birinci görünsün.
+    shown.sort(function (a, b) { return (a.file === b.file ? 0 : a.file.slice(-4) === ".css" ? -1 : 1); });
     return '<div class="mc-head"><div><div class="mc-crumb">Şəkillər və kartlar</div><h1>' + esc(fileName(S.imageFile || "")) + "</h1></div></div>" +
       '<div class="mc-cols texts">' +
         '<nav class="mc-groups" aria-label="Səhifələr">' + files.map(function (f) {
@@ -473,7 +475,7 @@
             var src = i.override || i.preview;
             return '<div class="mc-imgcard">' +
               '<div class="mc-imgbox"><img loading="lazy" src="' + esc(src) + '" alt=""></div>' +
-              '<div class="mc-imgmeta"><span title="' + esc(i.original) + '">' + esc(i.original.split("/").pop().split("?")[0]) + "</span>" +
+              '<div class="mc-imgmeta"><span title="' + esc(i.original) + '">' + (i.file.slice(-4) === ".css" ? "<b>Yuxarıdakı böyük fon şəkli</b> · " : "") + esc(i.original.split("/").pop().split("?")[0]) + "</span>" +
                 (i.override ? '<span class="mc-status publish">dəyişdirilib</span>' : "") + "</div>" +
               '<div class="mc-imgbtns"><button type="button" class="mc-btn small gold" data-replace="' + esc(i.key) + '">Şəkli dəyiş</button>' +
                 (i.override ? '<button type="button" class="mc-btn small" data-restore="' + esc(i.key) + '">Əvvəlkinə qaytar</button>' : "") + "</div>" +

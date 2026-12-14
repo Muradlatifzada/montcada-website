@@ -38,13 +38,29 @@ function mc_scan_images() {
 	$out       = array();
 	foreach ( mc_site_text_files() as $file ) {
 		$src = file_get_contents( MC_SITE_DIR . '/' . $file );
-		if ( ! preg_match_all( mc_image_regex(), $src, $m ) ) {
+		if ( ! preg_match_all( mc_image_regex(), $src, $m, PREG_OFFSET_CAPTURE ) ) {
 			continue;
 		}
-		foreach ( array_unique( $m[1] ) as $original ) {
+		$seen = array();
+		foreach ( $m[1] as $match ) {
+			list( $original, $offset ) = $match;
+			if ( isset( $seen[ $original ] ) ) {
+				continue;
+			}
+			$seen[ $original ] = true;
+			// style.css-dəki fon şəkilləri (məs. ".page-decking .hero") öz səhifəsinin siyahısında görünsün.
+			$page = $file;
+			if ( 'css' === pathinfo( $file, PATHINFO_EXTENSION ) ) {
+				$before   = substr( $src, 0, $offset );
+				$selector = substr( $before, (int) strrpos( $before, '}' ) );
+				if ( preg_match( '~\.page-([a-z0-9-]+)~', $selector, $pm ) && is_file( MC_SITE_DIR . '/' . $pm[1] . '.html' ) ) {
+					$page = $pm[1] . '.html';
+				}
+			}
 			$key   = $file . '|' . $original;
 			$out[] = array(
 				'key'      => $key,
+				'page'     => $page,
 				'file'     => $file,
 				'original' => $original,
 				'preview'  => mc_image_preview_url( $original ),
