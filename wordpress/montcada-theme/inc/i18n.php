@@ -149,7 +149,10 @@ function mc_localize_html( $html, $name, $lang, $query = '' ) {
 	$html = preg_replace( '~<head>~i', "<head>\n" . $head, $html, 1 );
 	$html = preg_replace( '~</head>~i', $links . '</head>', $html, 1 );
 
-	// 6) Ana səhifə linkləri cari dilin kökünə getsin.
+	// 6) Sürət: yuxarıdakı slaydların yalnız birincisi dərhal yüklənsin, qalanları səhifə açılandan sonra.
+	$html = mc_defer_hero_images( $html );
+
+	// 7) Ana səhifə linkləri cari dilin kökünə getsin.
 	if ( '' !== mc_lang_prefix( $lang ) ) {
 		$root = mc_root_path();
 		$html = preg_replace( '~(href=["\'])' . preg_quote( $root, '~' ) . '(["\'#])~', '$1' . $root . mc_lang_prefix( $lang ) . '$2', $html );
@@ -198,4 +201,48 @@ function mc_maybe_write_sitemap() {
 	if ( ! file_exists( ABSPATH . 'robots.txt' ) ) {
 		@file_put_contents( ABSPATH . 'robots.txt', "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: " . home_url( '/sitemap.xml' ) . "\n" );
 	}
+}
+
+/**
+ * Slayd şəkillərini (aktiv olmayanları) səhifə tam açılandan sonra yükləyir.
+ * Əvvəl bütün slaydlar (8-9 böyük şəkil) eyni anda yüklənirdi və ilk açılışı ləngidirdi.
+ */
+function mc_defer_hero_images( $html ) {
+	$count = 0;
+	// <img> slaydlar: .hero-images / .hero-slides bloku içində, "active" olmayanlar.
+	$html = preg_replace_callback(
+		'~(<div class="hero-(?:images|slides)"[^>]*>)(.*?)(</div>)~s',
+		function ( $m ) use ( &$count ) {
+			$inner = preg_replace_callback(
+				'~<img\b([^>]*)>~',
+				function ( $t ) use ( &$count ) {
+					if ( preg_match( '~class="[^"]*\bactive\b~', $t[1] ) || false === strpos( $t[1], ' src="' ) ) {
+						return $t[0];
+					}
+					$count++;
+					return '<img' . str_replace( ' src="', ' data-src="', $t[1] ) . '>';
+				},
+				$m[2]
+			);
+			return $m[1] . $inner . $m[3];
+		},
+		$html
+	);
+	// Fon şəkilli slaydlar: <div class="slide"> və <div class="hero-img"> (aktiv olmayanlar).
+	$html = preg_replace_callback(
+		'~<div class="(slide|hero-img)" style="background-image:\s*(url\([^)]*\))[^"]*"~',
+		function ( $m ) use ( &$count ) {
+			$count++;
+			return '<div class="' . $m[1] . '" data-bg="' . esc_attr( $m[2] ) . '"';
+		},
+		$html
+	);
+	if ( ! $count ) {
+		return $html;
+	}
+	$js = '<script>window.addEventListener("load",function(){setTimeout(function(){'
+		. 'document.querySelectorAll("img[data-src]").forEach(function(i){i.src=i.getAttribute("data-src");i.removeAttribute("data-src");});'
+		. 'document.querySelectorAll("[data-bg]").forEach(function(d){d.style.backgroundImage=d.getAttribute("data-bg");d.removeAttribute("data-bg");});'
+		. '},600);});</script>' . "\n";
+	return preg_replace( '~</body>~i', $js . '</body>', $html, 1 );
 }

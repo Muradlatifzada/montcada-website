@@ -440,9 +440,16 @@ bgA.style.backgroundImage=`url("${heroItems[0].image}")`;
 
 /* QALAN ŞƏKİLLƏRİ ƏVVƏLCƏDƏN YÜKLƏ */
 
-heroItems.slice(1).forEach(item=>{
- const image=new Image();
- image.src=item.image;
+/* Səhifə tam açılandan sonra, bir-bir — ilk açılışı ləngitməsin */
+window.addEventListener("load",()=>{
+ let i=1;
+ const next=()=>{
+  if(i>=heroItems.length)return;
+  const image=new Image();
+  image.onload=image.onerror=()=>setTimeout(next,300);
+  image.src=heroItems[i++].image;
+ };
+ setTimeout(next,1500);
 });
 
 /* SLAYDI BAŞLAT */
