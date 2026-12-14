@@ -3330,3 +3330,14 @@ height:100%;
   .qv-info{padding:6px 18px 24px}.qv-info h2{font-size:25px}
   .qv-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Məhsulda: istifadə olunduğu layihələr */
+.mc-used{margin:4px 0 14px;padding:10px 12px;border:1px dashed #c5a36a77;border-radius:8px;background:#0c1d16}
+.mc-used-head{display:block;color:var(--gold,#c5a36a);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:8px}
+.mc-used-head:hover{text-decoration:underline}
+.mc-used-list{display:flex;gap:8px;flex-wrap:wrap}
+.mc-used-list a{display:block;width:64px;height:48px;border-radius:5px;overflow:hidden;border:1px solid #c5a36a55}
+.mc-used-list a:hover{border-color:var(--gold,#c5a36a)}
+.mc-used-list img,.mc-used-list span{display:block;width:100%;height:100%;object-fit:cover;background:#16291f}
+.pg-item{scroll-margin:120px}
+.pg-item.pg-hit img,.pg-item.pg-hit video{outline:3px solid var(--gold,#c5a36a);outline-offset:3px;transition:outline-color .3s}

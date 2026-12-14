@@ -467,7 +467,8 @@ window.MONTCADA_TRANSLATIONS = {
       "seeSeries": "Seriyanın bütün məhsulları",
       "usedInProject": "İstifadə olunan material",
       "close": "Bağla",
-      "fullPage": "Ətraflı səhifə"
+      "fullPage": "Ətraflı səhifə",
+      "seenInProjects": "Bu məhsulu layihələrimizdə görün"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1061,7 +1062,8 @@ window.MONTCADA_TRANSLATIONS = {
       "seeSeries": "Все товары серии",
       "usedInProject": "Использованный материал",
       "close": "Закрыть",
-      "fullPage": "Подробнее"
+      "fullPage": "Подробнее",
+      "seenInProjects": "Посмотрите этот товар в наших проектах"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1655,7 +1657,8 @@ window.MONTCADA_TRANSLATIONS = {
       "seeSeries": "All products in this series",
       "usedInProject": "Material used",
       "close": "Close",
-      "fullPage": "Full details"
+      "fullPage": "Full details",
+      "seenInProjects": "See this product in our projects"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",

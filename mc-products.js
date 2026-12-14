@@ -59,6 +59,18 @@
     if (p.stock === "out") return '<span class="mc-stock out">' + esc(t("products.stockOut", "Bitib")) + "</span>";
     return "";
   }
+  // Bu məhsulun istifadə olunduğu layihələr: kiçik şəkillər, basanda layihələr səhifəsində həmin layihə açılır.
+  function projectsBlock(p) {
+    var list = p.projects || [];
+    if (!list.length) return "";
+    return '<div class="mc-used"><a class="mc-used-head" href="decking-layiheler.html#layihe-' + list[0].n + '">' +
+        esc(t("products.seenInProjects", "Bu məhsulu layihələrimizdə görün")) + " (" + list.length + ") →</a>" +
+      '<div class="mc-used-list">' + list.slice(0, 6).map(function (pr) {
+        return '<a href="decking-layiheler.html#layihe-' + pr.n + '" title="' + esc(txt(pr.title)) + '">' +
+          (pr.thumb ? '<img loading="lazy" src="' + esc(pr.thumb) + '" alt="' + esc(txt(pr.title)) + '">' : "<span></span>") + "</a>";
+      }).join("") + "</div></div>";
+  }
+
   function stockLine(p) {
     var st = p.stock === "low" ? "low" : p.stock === "out" ? "out" : "in";
     var txt = st === "low" ? t("products.stockLow", "Az qalıb") : st === "out" ? t("products.stockSoon", "Bitib — tezliklə gələcək") : t("products.stockIn", "Stokda var");
@@ -146,6 +158,7 @@
           "<h1>" + esc(name) + "</h1>" +
           stockLine(p) +
           (p.code ? '<div class="mc-code-line">' + esc(t("products.code", "Məhsul kodu")) + ": <b>" + esc(p.code) + "</b></div>" : "") +
+          projectsBlock(p) +
           (txt(p.desc) ? '<p class="mc-desc">' + esc(txt(p.desc)) + "</p>" : "") +
           (rows.length || notes ? '<div class="mc-specs"><h2>' + esc(t("products.info", "Məhsul məlumatı")) + "</h2>" + rows.join("") +
             (notes ? '<div class="mc-notes"><span>' + esc(t("products.notes", "Əlavə qeyd")) + "</span><p>" + esc(notes) + "</p></div>" : "") + "</div>" : "") +
@@ -225,6 +238,7 @@
         "<h2>" + esc(txt(p.name)) + "</h2>" +
         (p.code ? '<div class="mc-code-line">' + esc(t("products.code", "Məhsul kodu")) + ": <b>" + esc(p.code) + "</b></div>" : "") +
         stockLine(p) +
+        projectsBlock(p) +
         (txt(p.desc) ? '<p class="qv-desc">' + esc(txt(p.desc)) + "</p>" : "") +
         (specRows(p) ? '<div class="qv-specs">' + specRows(p) + "</div>" : "") +
         (notes ? '<div class="qv-notes"><span>' + esc(t("products.notes", "Əlavə qeyd")) + "</span><p>" + esc(notes) + "</p></div>" : "") +

@@ -87,16 +87,27 @@
     function render() {
       if (!ITEMS.length) { box.innerHTML = ""; if (empty) empty.hidden = false; return; }
       if (empty) empty.hidden = true;
-      box.innerHTML = ITEMS.map(function (item) {
+      box.innerHTML = ITEMS.map(function (item, idx) {
         var title = txt(item.title);
         var media = item.type === "video"
           ? '<video controls preload="metadata"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : "") + ' src="' + esc(item.src) + '"></video>'
           : '<img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(title) + '">';
-        return '<figure class="pg-item">' + media + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + productLinks(item) + "</figure>";
+        return '<figure class="pg-item" id="layihe-' + (idx + 1) + '">' + media + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + productLinks(item) + "</figure>";
       }).join("");
     }
     render();
     document.addEventListener("siteLanguageChanged", render);
+    // Məhsul pəncərəsindən gələndə (#layihe-3): həmin layihəyə keç və qısa müddət vurğula.
+    function focusHash() {
+      var m = /^#layihe-(\d+)$/.exec(location.hash);
+      var el = m && document.getElementById("layihe-" + m[1]);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("pg-hit");
+      setTimeout(function () { el.classList.remove("pg-hit"); }, 2600);
+    }
+    setTimeout(focusHash, 150);
+    window.addEventListener("hashchange", focusHash);
   }
 
   function init() {

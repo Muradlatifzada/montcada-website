@@ -24,7 +24,7 @@ function mc_generated_content( $file ) {
 			return $head . 'window.MONTCADA_CONFIG = ' . mc_js_json( $cfg ) . ";\n";
 
 		case 'products-data.js':
-			return $head . 'window.MONTCADA_PRODUCTS = ' . mc_js_json( mc_products_for_site() ) . ";\n";
+			return $head . 'window.MONTCADA_PRODUCTS = ' . mc_js_json( mc_products_with_projects( mc_products_for_site() ) ) . ";\n";
 
 		case 'decking-products.js':
 			$list = mc_color_slider_products( 'decking/' );
@@ -163,4 +163,32 @@ function mc_projects_with_products( $projects ) {
 		$out[]          = $it;
 	}
 	return $out;
+}
+
+/**
+ * Hər məhsula onun istifadə olunduğu layihələri əlavə edir
+ * (məhsul pəncərəsində "Bu məhsul layihələrdə" bölməsi üçün).
+ */
+function mc_products_with_projects( $products ) {
+	$projects = get_option( 'mc_projects' );
+	if ( ! is_array( $projects ) ) {
+		return $products;
+	}
+	$used = array();
+	foreach ( array_values( $projects ) as $i => $it ) {
+		foreach ( (array) ( $it['products'] ?? array() ) as $id ) {
+			$used[ (int) $id ][] = array(
+				'n'     => $i + 1,
+				'title' => $it['title'] ?? null,
+				'thumb' => 'video' === ( $it['type'] ?? '' ) ? ( $it['poster'] ?? '' ) : ( $it['src'] ?? '' ),
+			);
+		}
+	}
+	foreach ( $products as &$p ) {
+		if ( ! empty( $used[ (int) $p['id'] ] ) ) {
+			$p['projects'] = $used[ (int) $p['id'] ];
+		}
+	}
+	unset( $p );
+	return $products;
 }
