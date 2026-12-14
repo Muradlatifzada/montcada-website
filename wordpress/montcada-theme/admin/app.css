@@ -188,3 +188,7 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 .mc-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:1px solid #c5a36a88;border-radius:20px;font-size:13px}
 .mc-chip button{border:0;background:#c5a36a33;color:inherit;width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1}
 .mc-chip-add{width:auto;min-width:230px;padding:7px 10px}
+.mc-colorrows{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mc-colorrow{display:grid;grid-template-columns:44px repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:center}
+.mc-colorpick{width:44px;height:40px;padding:0;border:1px solid #c5a36a66;border-radius:8px;background:none;cursor:pointer}
+@media(max-width:900px){.mc-colorrow{grid-template-columns:44px 1fr}.mc-colorrow .mc-input{grid-column:2}}

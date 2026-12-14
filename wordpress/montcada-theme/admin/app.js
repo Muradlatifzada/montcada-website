@@ -564,6 +564,28 @@
   }
 
   // ========== PARAMETRLƏR ==========
+  // Rənglər: saytda görünən rəng dairəsi/düyməsi və adı (3 dildə).
+  function colorsCard() {
+    var rows = (S.data.colors || []).map(function (c) {
+      var name = c.labelKey ? { az: label(c.labelKey) || c.id, ru: labelLang(c.labelKey, "ru"), en: labelLang(c.labelKey, "en") } : (c.label || {});
+      return '<div class="mc-colorrow" data-cid="' + esc(c.id) + '"' + (c.labelKey ? ' data-base="1"' : "") + ">" +
+        '<input type="color" class="mc-colorpick" data-cf="hex" value="' + esc(c.hex) + '" aria-label="Rəng">' +
+        ["az", "ru", "en"].map(function (l) {
+          return '<input class="mc-input" data-cf="' + l + '" placeholder="Ad ' + l.toUpperCase() + '" value="' + esc(name[l] || "") + '">';
+        }).join("") +
+        '<button type="button" class="mc-link danger" data-cdel="' + esc(c.id) + '"' + (c.labelKey || c.base ? " hidden" : "") + ">Sil</button>" +
+        "</div>";
+    }).join("");
+    return '<section class="mc-card"><div class="mc-card-head"><h2>Rənglər</h2>' +
+        '<button type="button" class="mc-btn small gold" data-save-colors>Rəngləri yadda saxla</button></div>' +
+      '<p class="mc-hint">Rəngin dairəsinə basıb çaları dəyişin, adlarını düzəldin və “Rəngləri yadda saxla” basın. Saytdakı rəng düymələri və məhsul kartları dərhal yenilənir. Yeni rəng məhsul formasında əlavə olunur.</p>' +
+      '<div class="mc-colorrows">' + rows + "</div></section>";
+  }
+  function labelLang(key, l) {
+    var all = (S.data.texts || []).filter(function (r) { return r.key === key; })[0];
+    return all ? all[l] : "";
+  }
+
   function viewSettings() {
     var s = S.data.settings;
     var f = function (id, title, val, extra, cls) {
@@ -578,6 +600,7 @@
           f("phone2", "Telefon 2", s.phone2) +
           f("map_url", "Xəritə linki", s.map_url, "", "span2") +
         "</div></section>" +
+        colorsCard() +
         '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +
           '<p class="mc-hint">Sahə boş qalsa, pulsuz tərcümə (MyMemory) işləyir: açar lazım deyil, gündə təxminən 50 000 simvol. Daha keyfiyyətli tərcümə üçün Google (AIza…) və ya DeepL açarı yaza bilərsiniz. Qeyd: DeepL Rusiyadakı serverlərdə işləmir.</p>' +
           f("deepl_key", "Tərcümə açarı (Google və ya DeepL)", s.deepl_key, ' autocomplete="off" placeholder="AIza… və ya xxxxxxxx-xxxx-…:fx"') +
@@ -775,6 +798,21 @@
       return;
     }
     // Parametrlər
+    if (t.hasAttribute("data-save-colors") || d.cdel !== undefined) {
+      var list = [];
+      root.querySelectorAll("[data-cid]").forEach(function (row) {
+        if (d.cdel !== undefined && row.dataset.cid === d.cdel) return;
+        var v = {};
+        row.querySelectorAll("[data-cf]").forEach(function (el) { v[el.dataset.cf] = el.value.trim(); });
+        list.push({ id: row.dataset.cid, hex: v.hex, label: { az: v.az, ru: v.ru || v.az, en: v.en || v.az } });
+      });
+      if (d.cdel !== undefined && !confirm("Bu rəng silinsin? Bu rəngdə olan məhsulların rəngi boş qalacaq.")) return;
+      busy(true);
+      api("colors", "POST", { colors: list }).then(function (r) {
+        busy(false); S.data.colors = r.colors; render(); toast(d.cdel !== undefined ? "Rəng silindi" : "Rənglər yadda saxlandı");
+      }).catch(function (er) { busy(false); toast(er.message, "err"); });
+      return;
+    }
     if (t.hasAttribute("data-save-settings")) {
       var body = {};
       root.querySelectorAll("[data-set]").forEach(function (el) { body[el.dataset.set] = el.value; });

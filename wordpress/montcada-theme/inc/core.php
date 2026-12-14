@@ -57,6 +57,24 @@ function mc_settings() {
 function mc_colors() {
 	$base   = mc_base_config();
 	$colors = isset( $base['colors'] ) ? $base['colors'] : array();
+	// Əsas rənglərin admin paneldə dəyişdirilmiş rəngi / adı.
+	$over = get_option( 'mc_color_overrides', array() );
+	foreach ( $colors as &$c ) {
+		$c['base'] = true; // əsas rəng: silinmir
+	}
+	unset( $c );
+	if ( is_array( $over ) ) {
+		foreach ( $colors as &$c ) {
+			if ( isset( $over[ $c['id'] ] ) ) {
+				$c['hex'] = $over[ $c['id'] ]['hex'] ?: $c['hex'];
+				if ( ! empty( $over[ $c['id'] ]['label']['az'] ) ) {
+					$c['label'] = $over[ $c['id'] ]['label'];
+					unset( $c['labelKey'] );
+				}
+			}
+		}
+		unset( $c );
+	}
 	$extra  = get_option( 'mc_colors', array() );
 	if ( is_array( $extra ) ) {
 		foreach ( $extra as $c ) {

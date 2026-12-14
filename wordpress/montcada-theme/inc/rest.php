@@ -148,15 +148,22 @@ function mc_rest_colors( WP_REST_Request $r ) {
 	$p    = (array) $r->get_json_params();
 	$base = wp_list_pluck( mc_base_config()['colors'], 'id' );
 	$out  = array();
+	$over = array();
 	foreach ( (array) ( $p['colors'] ?? array() ) as $c ) {
 		$id  = sanitize_key( $c['id'] ?? '' );
 		$hex = sanitize_hex_color( $c['hex'] ?? '' );
-		if ( ! $id || ! $hex || in_array( $id, $base, true ) ) {
+		if ( ! $id || ! $hex ) {
+			continue;
+		}
+		if ( in_array( $id, $base, true ) ) {
+			// Əsas rəng: yalnız rəngi və adı dəyişdirilir.
+			$over[ $id ] = array( 'hex' => $hex, 'label' => mc_clean_i18n( $c['label'] ?? array() ) );
 			continue;
 		}
 		$out[] = array( 'id' => $id, 'hex' => $hex, 'label' => mc_clean_i18n( $c['label'] ?? array() ) );
 	}
 	update_option( 'mc_colors', $out, false );
+	update_option( 'mc_color_overrides', $over, false );
 	mc_bump_version();
 	return array( 'colors' => mc_colors() );
 }
