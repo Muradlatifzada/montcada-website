@@ -11,13 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]|WP_Error Eyni sırada tərcümələr.
  */
 function mc_translate( array $texts, $target ) {
-	$key = trim( mc_settings()['deepl_key'] );
-	if ( '' === $key ) {
-		return new WP_Error( 'mc_no_key', 'Tərcümə açarı yazılmayıb (Parametrlər bölməsi).' );
-	}
+	$key   = trim( mc_settings()['deepl_key'] );
 	$texts = array_values( $texts );
 	if ( ! $texts ) {
 		return array();
+	}
+	// Açar yoxdursa: pulsuz MyMemory (qeydiyyatsız, gündə ~50 000 simvol).
+	if ( '' === $key ) {
+		return mc_mymemory_translate( $texts, $target );
 	}
 	// Google Cloud açarları "AIza" ilə başlayır — onda Google Translate işlədilir.
 	if ( 0 === strpos( $key, 'AIza' ) ) {
@@ -47,6 +48,64 @@ function mc_translate( array $texts, $target ) {
 		foreach ( $response['translations'] as $tr ) {
 			$result[] = (string) $tr['text'];
 		}
+	}
+	return $result;
+}
+
+/**
+ * Pulsuz MyMemory tərcüməsi (açar tələb etmir). Bir sorğuda ən çox ~500 simvol olduğu
+ * üçün uzun mətnlər cümlələrə bölünür.
+ */
+function mc_mymemory_translate( array $texts, $target ) {
+	$email  = sanitize_email( mc_settings()['email'] ?? '' );
+	$result = array();
+	foreach ( $texts as $text ) {
+		$text = (string) $text;
+		if ( '' === trim( $text ) ) {
+			$result[] = $text;
+			continue;
+		}
+		$parts = array();
+		$buf   = '';
+		foreach ( preg_split( '~(?<=[.!?\n])\s+~u', $text ) as $sentence ) {
+			if ( '' !== $buf && mb_strlen( $buf . ' ' . $sentence ) > 450 ) {
+				$parts[] = $buf;
+				$buf     = '';
+			}
+			$buf = '' === $buf ? $sentence : $buf . ' ' . $sentence;
+			while ( mb_strlen( $buf ) > 450 ) {
+				$parts[] = mb_substr( $buf, 0, 450 );
+				$buf     = mb_substr( $buf, 450 );
+			}
+		}
+		if ( '' !== $buf ) {
+			$parts[] = $buf;
+		}
+		$out = array();
+		foreach ( $parts as $part ) {
+			$args = array(
+				'q'        => $part,
+				'langpair' => 'az|' . $target,
+			);
+			if ( $email ) {
+				$args['de'] = $email;
+			}
+			$res = wp_remote_get( add_query_arg( array_map( 'rawurlencode', $args ), 'https://api.mymemory.translated.net/get' ), array( 'timeout' => 20 ) );
+			if ( is_wp_error( $res ) ) {
+				return new WP_Error( 'mc_mymemory', 'Pulsuz tərcümə xidmətinə qoşulmaq olmadı: ' . $res->get_error_message() );
+			}
+			$data   = json_decode( wp_remote_retrieve_body( $res ), true );
+			$status = (int) ( $data['responseStatus'] ?? 0 );
+			if ( 200 !== $status || ! isset( $data['responseData']['translatedText'] ) ) {
+				$msg = (string) ( $data['responseDetails'] ?? ( 'HTTP ' . wp_remote_retrieve_response_code( $res ) ) );
+				if ( 429 === $status || false !== stripos( $msg, 'LIMIT' ) ) {
+					$msg = 'Bugünkü pulsuz tərcümə limiti bitib, sabah yenidən cəhd edin.';
+				}
+				return new WP_Error( 'mc_mymemory', 'Tərcümə alınmadı: ' . $msg );
+			}
+			$out[] = html_entity_decode( (string) $data['responseData']['translatedText'], ENT_QUOTES, 'UTF-8' );
+		}
+		$result[] = implode( ' ', $out );
 	}
 	return $result;
 }
