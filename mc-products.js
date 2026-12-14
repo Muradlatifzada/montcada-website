@@ -49,6 +49,11 @@
     return '<span class="mc-price-now">' + esc(money(p.price)) + "</span>";
   }
 
+  // "Yeni" nişanı (admin paneldə işarələnən məhsullar).
+  function newBadge(p) {
+    return p.isNew ? '<span class="mc-new">' + esc(t("products.new", "Yeni")) + "</span>" : "";
+  }
+
   // ---------- Kateqoriya səhifəsi: məhsul kartları ----------
   function renderCategory(main) {
     var list = products().filter(function (p) { return p.category === main.dataset.mcCategory; });
@@ -58,7 +63,7 @@
     }
     main.innerHTML = '<div class="mc-grid">' + list.map(function (p) {
       var img = p.images && p.images[0];
-      return '<a class="mc-card" href="' + productUrl(p) + '">' +
+      return '<a class="mc-card" href="' + productUrl(p) + '">' + newBadge(p) +
         (img ? '<img loading="lazy" src="' + esc(img.thumb || img.url) + '" alt="' + esc(txt(p.name)) + '">' : '<span class="mc-noimg"></span>') +
         '<span class="mc-card-body"><strong>' + esc(txt(p.name)) + '</strong><span class="mc-card-price">' + priceHtml(p, false) + "</span></span></a>";
     }).join("") + "</div>";
@@ -103,7 +108,7 @@
       '<div class="mc-crumbs">' + crumbs + esc(name) + "</div>" +
       '<div class="mc-product">' +
         '<div class="mc-gallery">' +
-          '<div class="mc-main">' +
+          '<div class="mc-main">' + newBadge(p) +
             (current ? '<img src="' + esc(current.url) + '" alt="' + esc(name) + '">' : '<span class="mc-noimg"></span>') +
             (imgs.length > 1 ? '<button type="button" class="mc-arrow prev" aria-label="' + esc(t("decking.prevProduct", "Əvvəlki")) + '">‹</button>' +
               '<button type="button" class="mc-arrow next" aria-label="' + esc(t("decking.nextProduct", "Növbəti")) + '">›</button>' +

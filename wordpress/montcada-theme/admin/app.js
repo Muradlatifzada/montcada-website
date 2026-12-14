@@ -153,7 +153,7 @@
           '<button type="button" class="mc-icon" data-move="1" aria-label="Aşağı">↓</button></td>' : "") +
         '<th scope="row"><button type="button" class="mc-prod" data-edit="' + p.id + '">' +
           (img ? '<img src="' + esc(img.thumb) + '" alt="">' : '<span class="mc-noimg"></span>') +
-          "<span>" + esc(p.name.az) + "</span></button></th>" +
+          "<span>" + esc(p.name.az) + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") + "</span></button></th>" +
         "<td>" + esc(catLabel(p.category)) + "</td>" +
         "<td>" + (c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c)) : "—") + "</td>" +
         '<td class="num">' + money(p.price) + "</td>" +
@@ -206,7 +206,7 @@
   // ========== MƏHSUL FORMASI ==========
   function newProduct() {
     var p = {
-      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm",
+      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm", is_new: false,
       price: "", sale_price: "", images: []
     };
     I18N_FIELDS.forEach(function (f) { p[f] = emptyI18n(); p[f + "_auto"] = true; });
@@ -308,6 +308,8 @@
           '<section class="mc-card"><h2>Status</h2>' +
             '<label class="mc-radio"><input type="radio" name="mc-status" value="publish"' + (p.status === "publish" ? " checked" : "") + "> Saytda görünür</label>" +
             '<label class="mc-radio"><input type="radio" name="mc-status" value="draft"' + (p.status === "draft" ? " checked" : "") + "> Qaralama (gizli)</label>" +
+            '<label class="mc-radio mc-newcheck"><input type="checkbox" data-check="is_new"' + (p.is_new ? " checked" : "") + '> <span class="mc-new-tag">YENİ</span> nişanı göstər</label>' +
+            '<p class="mc-hint">Saytda məhsulun şəklinin üstündə “Yeni” nişanı görünür. Lazım olmayanda işarəni götürün.</p>' +
           "</section>" +
           '<section class="mc-card"><h2>“Bizə yazın”</h2>' +
             '<p class="mc-hint">Müştəri basanda WhatsApp (' + esc(S.data.settings.whatsapp) + ") açılır və bu mesaj hazır gedir:</p>" +
@@ -333,6 +335,7 @@
       if (!el.disabled) p[el.dataset.field][el.dataset.lang] = el.value;
     });
     root.querySelectorAll("[data-prop]").forEach(function (el) { p[el.dataset.prop] = el.value; });
+    root.querySelectorAll("[data-check]").forEach(function (el) { p[el.dataset.check] = el.checked; });
     var st = root.querySelector('input[name="mc-status"]:checked');
     if (st) p.status = st.value;
   }

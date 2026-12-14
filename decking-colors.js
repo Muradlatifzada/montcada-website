@@ -40,6 +40,7 @@
     slider.hidden = true;
     slider.innerHTML =
       '<img class="detail-image deck-slide-img" alt="">' +
+      '<span class="mc-new" hidden></span>' +
       '<button type="button" class="deck-arrow prev">‹</button>' +
       '<button type="button" class="deck-arrow next">›</button>' +
       '<div class="deck-caption"><strong></strong><span></span></div>' +
@@ -100,6 +101,9 @@
     sliderImg.alt = val(p.name);
     requestAnimationFrame(function () { sliderImg.classList.add("show"); });
     caption.textContent = val(p.name);
+    var nb = slider.querySelector(".mc-new");
+    nb.hidden = !p.isNew;
+    nb.textContent = t("products.new", "Yeni");
     counter.textContent = showNav ? (index + 1) + " / " + list.length : "";
     dots.innerHTML = showNav ? list.map(function (_, i) {
       return '<button type="button" class="' + (i === index ? "on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>';

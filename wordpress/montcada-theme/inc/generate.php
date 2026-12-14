@@ -91,6 +91,7 @@ function mc_color_slider_products( $prefix ) {
 			'image'  => $p['images'] ? $p['images'][0]['url'] : '',
 			'params' => $params,
 			'link'   => 'mehsul.html?p=' . rawurlencode( $p['slug'] ),
+			'isNew'  => $p['isNew'],
 		);
 	}
 	return $list ? $list : null;
