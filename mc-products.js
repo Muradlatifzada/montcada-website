@@ -58,6 +58,7 @@
   function cardMeta(p) {
     var c = colorOf(p.color), parts = [];
     if (c) parts.push('<span class="mc-card-color"><i style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)) + "</span>");
+    if (txt(p.material)) parts.push('<span class="mc-card-material">' + esc(t("products.material", "Material")) + ": " + esc(txt(p.material)) + "</span>");
     if (p.code) parts.push('<span class="mc-card-code">' + esc(t("products.code", "Məhsul kodu")) + ": " + esc(p.code) + "</span>");
     return parts.length ? '<span class="mc-card-meta">' + parts.join("") + "</span>" : "";
   }

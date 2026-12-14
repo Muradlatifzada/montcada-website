@@ -3251,3 +3251,5 @@ height:100%;
 .mc-card-code{color:var(--gold,#c5a36a);letter-spacing:.02em}
 .mc-code-line{margin:-4px 0 14px;font-size:14px;color:#e9dcc3cc;letter-spacing:.02em}
 .mc-code-line b{color:var(--gold,#c5a36a);font-weight:600}
+.mc-card-material{flex-basis:100%}
+.mc-card-code{flex-basis:100%}
