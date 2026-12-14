@@ -39,7 +39,7 @@ function mc_generated_content( $file ) {
 			if ( ! is_array( $projects ) ) {
 				return null;
 			}
-			return $head . 'window.MONTCADA_DECKING_PROJECTS = ' . mc_js_json( array_values( $projects ) ) . ";\n";
+			return $head . 'window.MONTCADA_DECKING_PROJECTS = ' . mc_js_json( mc_projects_with_products( $projects ) ) . ";\n";
 
 		case 'contacts.js':
 			$src = file_get_contents( MC_SITE_DIR . '/contacts.js' );
@@ -125,4 +125,42 @@ function mc_color_slider_products( $prefix ) {
 		);
 	}
 	return $list ? $list : null;
+}
+
+/**
+ * Layihələrə istifadə olunan məhsulların linklərini əlavə edir.
+ * Məhsul stokdadırsa — məhsul səhifəsinə, bitibsə — onun bölməsinə (kateqoriya səhifəsinə) aparır.
+ */
+function mc_projects_with_products( $projects ) {
+	$by_id = array();
+	foreach ( mc_products_for_site() as $p ) {
+		$by_id[ $p['id'] ] = $p;
+	}
+	$pages = array();
+	foreach ( mc_base_config()['sections'] as $section ) {
+		foreach ( $section['categories'] as $cat ) {
+			$pages[ $cat['id'] ] = $cat['page'];
+		}
+	}
+	$out = array();
+	foreach ( array_values( $projects ) as $it ) {
+		$links = array();
+		foreach ( (array) ( $it['products'] ?? array() ) as $id ) {
+			if ( ! isset( $by_id[ $id ] ) ) {
+				continue; // silinib və ya gizlədilib
+			}
+			$p   = $by_id[ $id ];
+			$out_of_stock = 'out' === $p['stock'];
+			$links[] = array(
+				'name'  => $p['name'],
+				'code'  => $p['code'],
+				'out'   => $out_of_stock,
+				'url'   => $out_of_stock && isset( $pages[ $p['category'] ] ) ? $pages[ $p['category'] ] : 'mehsul.html?p=' . rawurlencode( $p['slug'] ),
+			);
+		}
+		unset( $it['products'] );
+		$it['products'] = $links;
+		$out[]          = $it;
+	}
+	return $out;
 }

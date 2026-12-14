@@ -521,6 +521,7 @@
           '<div class="mc-grid3">' + LANGS.map(function (l) {
             return '<div><span class="mc-label">Ad ' + l.toUpperCase() + '</span><input class="mc-input" data-ptitle="' + i + '" data-plang="' + l + '" value="' + esc(it.title[l] || "") + '"></div>';
           }).join("") + "</div>" +
+          projProducts(it, i) +
           '<div class="mc-proj-actions">' +
             '<button type="button" class="mc-icon" data-pmove="' + i + ':-1" aria-label="Yuxarı">↑</button>' +
             '<button type="button" class="mc-icon" data-pmove="' + i + ':1" aria-label="Aşağı">↓</button>' +
@@ -534,6 +535,26 @@
         '<div class="mc-proj-add"><button type="button" class="mc-btn" data-padd="image">+ Şəkil əlavə et</button><button type="button" class="mc-btn" data-padd="video">+ Video əlavə et</button></div>' +
         (items || '<div class="mc-empty">Hələ layihə yoxdur.</div>') +
       "</section>";
+  }
+
+  // Layihədə istifadə olunan məhsullar: seçilmişlər (×) + əlavə etmək üçün siyahı.
+  function projProducts(it, i) {
+    var ids = it.products || [];
+    var all = S.data.products || [];
+    var label = function (p) { return (p.name.az || "—") + (p.code ? " · " + p.code : ""); };
+    var chips = ids.map(function (id) {
+      var p = all.filter(function (x) { return x.id === id; })[0];
+      if (!p) return "";
+      return '<span class="mc-chip">' + esc(label(p)) + (p.stock === "out" ? ' <span class="mc-stock-tag out">BİTİB</span>' : "") +
+        '<button type="button" data-pprm="' + i + ":" + id + '" aria-label="Götür">×</button></span>';
+    }).join("");
+    var opts = all.filter(function (p) { return ids.indexOf(p.id) < 0; }).map(function (p) {
+      return '<option value="' + p.id + '">' + esc(label(p)) + "</option>";
+    }).join("");
+    return '<div class="mc-proj-prods"><span class="mc-label">Bu layihədə istifadə olunan məhsul(lar)</span>' +
+      '<div class="mc-chips">' + chips +
+        '<select class="mc-input mc-chip-add" data-ppadd="' + i + '"><option value="">+ Məhsul əlavə et…</option>' + opts + "</select>" +
+      "</div></div>";
   }
 
   function readProjects() {
@@ -585,6 +606,16 @@
     bindProductDrag();
     bindImageDrag();
   }
+
+  root.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.ppadd !== undefined && el.value) {
+      readProjects();
+      var it = S.projects[Number(el.dataset.ppadd)];
+      it.products = (it.products || []).concat([Number(el.value)]);
+      render();
+    }
+  });
 
   root.addEventListener("input", function (e) {
     var el = e.target;
@@ -726,6 +757,13 @@
     if (d.poster !== undefined) {
       readProjects();
       media({ title: "Videonun örtük şəkli" }, function (sel) { if (sel[0]) { S.projects[Number(d.poster)].poster = sel[0].url; render(); } });
+      return;
+    }
+    if (d.pprm !== undefined) {
+      readProjects();
+      var pp = d.pprm.split(":"), pi = S.projects[Number(pp[0])];
+      pi.products = (pi.products || []).filter(function (x) { return x !== Number(pp[1]); });
+      render();
       return;
     }
     if (t.hasAttribute("data-save-projects")) {

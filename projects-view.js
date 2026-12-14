@@ -25,6 +25,20 @@
   }
   function thumb(item) { return item.type === "video" ? (item.poster || "") : item.src; }
 
+  // Layihədə istifadə olunan məhsulların linkləri (məhsula, bitibsə bölməsinə).
+  function productLinks(item) {
+    var list = item.products || [];
+    if (!list.length) return "";
+    return '<div class="proj-products"><span class="proj-products-label">' + esc(t("products.usedInProject", "İstifadə olunan material")) + ":</span>" +
+      list.map(function (p) {
+        var name = txt(p.name);
+        return '<a class="proj-product' + (p.out ? " out" : "") + '" href="' + esc(p.url) + '">' +
+          "<b>" + esc(name) + "</b>" + (p.code ? " · " + esc(p.code) : "") +
+          (p.out ? ' <em>' + esc(t("products.stockOut", "Bitib")) + " · " + esc(t("products.seeSeries", "Seriyanın bütün məhsulları")) + " →</em>" : " →") +
+          "</a>";
+      }).join("") + "</div>";
+  }
+
   // ---- Decking səhifəsi: slayder ----
   function initCarousel(box) {
     var track = box.querySelector(".pc-track");
@@ -32,13 +46,18 @@
     var next = box.querySelector(".pc-arrow.next");
     var list = ITEMS.filter(function (i) { return thumb(i); });
 
-    track.innerHTML = list.map(function (item) {
-      return '<a class="pc-item" href="' + PAGE + '"><img loading="lazy" src="' + esc(thumb(item)) +
-        '" alt="' + esc(txt(item.title)) + '">' + (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + "</a>";
-    }).join("");
+    function draw() {
+      track.innerHTML = list.map(function (item) {
+        return '<div class="pc-cell"><a class="pc-item" href="' + PAGE + '"><img loading="lazy" src="' + esc(thumb(item)) +
+          '" alt="' + esc(txt(item.title)) + '">' + (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + "</a>" +
+          productLinks(item) + "</div>";
+      }).join("");
+    }
+    draw();
+    document.addEventListener("siteLanguageChanged", draw);
 
     function step() {
-      var first = track.querySelector(".pc-item");
+      var first = track.querySelector(".pc-cell");
       if (!first) return track.clientWidth;
       var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       return first.getBoundingClientRect().width + gap;
@@ -73,7 +92,7 @@
         var media = item.type === "video"
           ? '<video controls preload="metadata"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : "") + ' src="' + esc(item.src) + '"></video>'
           : '<img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(title) + '">';
-        return '<figure class="pg-item">' + media + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + "</figure>";
+        return '<figure class="pg-item">' + media + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + productLinks(item) + "</figure>";
       }).join("");
     }
     render();

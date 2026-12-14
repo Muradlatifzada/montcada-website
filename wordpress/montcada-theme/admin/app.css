@@ -183,3 +183,8 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 .mc-imggroups{display:flex;flex-direction:column;gap:18px;min-width:0}
 .mc-imggroup .mc-card-head{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}
 .mc-imggroup h2{margin:0}
+.mc-proj-prods{margin:12px 0 4px}
+.mc-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.mc-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:1px solid #c5a36a88;border-radius:20px;font-size:13px}
+.mc-chip button{border:0;background:#c5a36a33;color:inherit;width:22px;height:22px;border-radius:50%;cursor:pointer;line-height:1}
+.mc-chip-add{width:auto;min-width:230px;padding:7px 10px}

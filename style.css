@@ -3278,3 +3278,13 @@ height:100%;
 .deck-series b{color:var(--gold,#c5a36a);font:600 16px "Playfair Display",serif}
 .deck-series i{font-style:normal;margin-left:auto;font-size:13px;color:var(--gold,#c5a36a)}
 .deck-media{min-width:0}
+
+/* Layihələrdə istifadə olunan məhsullar */
+.page-decking .pc-cell{scroll-snap-align:start;min-width:0}
+.page-decking .pc-cell .pc-item{scroll-snap-align:none}
+.proj-products{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.proj-products-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e9dcc399}
+.proj-product{display:block;padding:8px 11px;border:1px solid #c5a36a55;border-radius:6px;background:#0c1d16;color:var(--cream,#efe6d6);text-decoration:none;font-size:13px;line-height:1.35;transition:border-color .2s,background .2s}
+.proj-product:hover{border-color:var(--gold,#c5a36a);background:#10261c}
+.proj-product b{font-weight:600;color:var(--gold,#c5a36a)}
+.proj-product em{display:block;font-style:normal;font-size:12px;color:#bdbdbd;margin-top:2px}

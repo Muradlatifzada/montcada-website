@@ -135,6 +135,8 @@ function mc_rest_projects( WP_REST_Request $r ) {
 			'src'    => $src,
 			'poster' => esc_url_raw( $it['poster'] ?? '' ),
 			'title'  => mc_clean_i18n( $it['title'] ?? array() ),
+			// Bu layihədə istifadə olunan məhsullar (ID-lər).
+			'products' => array_values( array_unique( array_filter( array_map( 'intval', (array) ( $it['products'] ?? array() ) ) ) ) ),
 		);
 	}
 	update_option( 'mc_projects', $items, false );
