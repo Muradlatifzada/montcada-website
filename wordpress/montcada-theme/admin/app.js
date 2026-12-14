@@ -514,6 +514,7 @@
     if (!S.projects) S.projects = JSON.parse(JSON.stringify(S.data.projects));
     var items = S.projects.map(function (it, i) {
       var thumb = it.type === "video" ? it.poster : it.src;
+      var gal = it.gallery || [];
       return '<div class="mc-proj">' +
         '<div class="mc-proj-media">' + (thumb ? '<img src="' + esc(thumb) + '" alt="">' : '<span class="mc-noimg"></span>') +
           (it.type === "video" ? '<span class="mc-play">▶</span>' : "") + "</div>" +
@@ -521,18 +522,24 @@
           '<div class="mc-grid3">' + LANGS.map(function (l) {
             return '<div><span class="mc-label">Ad ' + l.toUpperCase() + '</span><input class="mc-input" data-ptitle="' + i + '" data-plang="' + l + '" value="' + esc(it.title[l] || "") + '"></div>';
           }).join("") + "</div>" +
+          '<div class="mc-proj-gal"><span class="mc-label">Bu layihənin şəkilləri (' + (gal.length + 1) + ")</span>" +
+            '<div class="mc-proj-thumbs">' + gal.map(function (u, j) {
+              return '<span class="mc-proj-th"><img src="' + esc(u) + '" alt=""><button type="button" data-pgrm="' + i + ":" + j + '" aria-label="Sil">×</button></span>';
+            }).join("") +
+            '<button type="button" class="mc-btn small" data-pgadd="' + i + '">+ Bu layihəyə şəkil əlavə et</button></div></div>' +
           projProducts(it, i) +
           '<div class="mc-proj-actions">' +
             '<button type="button" class="mc-icon" data-pmove="' + i + ':-1" aria-label="Yuxarı">↑</button>' +
             '<button type="button" class="mc-icon" data-pmove="' + i + ':1" aria-label="Aşağı">↓</button>' +
             (it.type === "video" ? '<button type="button" class="mc-btn small" data-poster="' + i + '">Örtük şəkli</button>' : "") +
+            (i > 0 ? '<button type="button" class="mc-btn small" data-pmerge="' + i + '" title="Bu layihənin şəkillərini yuxarıdakı layihəyə köçür">↑ Yuxarıdakı layihəyə birləşdir</button>' : "") +
             '<button type="button" class="mc-link danger" data-prm="' + i + '">Sil</button>' +
           "</div></div></div>";
     }).join("");
     return '<div class="mc-head"><div><div class="mc-crumb">Layihələr</div><h1>Decking layihələri</h1></div>' +
         '<button type="button" class="mc-btn gold" data-save-projects>Yadda saxla</button></div>' +
       '<section class="mc-card"><p class="mc-hint">Bu şəkil və videolar Decking səhifəsindəki “Həyata keçirdiyimiz layihələr” slayderində və layihələr səhifəsində görünür. Sıranı oxlarla dəyiş.</p>' +
-        '<div class="mc-proj-add"><button type="button" class="mc-btn" data-padd="image">+ Şəkil əlavə et</button><button type="button" class="mc-btn" data-padd="video">+ Video əlavə et</button></div>' +
+        '<div class="mc-proj-add"><button type="button" class="mc-btn" data-padd="image">+ Yeni layihə (şəkillər)</button><button type="button" class="mc-btn" data-padd="video">+ Video əlavə et</button></div>' +
         (items || '<div class="mc-empty">Hələ layihə yoxdur.</div>') +
       "</section>";
   }
@@ -759,9 +766,16 @@
     if (d.padd) {
       readProjects();
       media({ title: d.padd === "video" ? "Video seç" : "Şəkil seç", multiple: true, type: d.padd }, function (sel) {
-        sel.forEach(function (a) {
-          S.projects.push({ type: d.padd, src: a.url, poster: "", title: { az: a.title || "", ru: a.title || "", en: a.title || "" } });
-        });
+        if (d.padd === "image" && sel.length) {
+          // Seçilən bütün şəkillər bir layihədə: birincisi örtük, qalanları albom.
+          var first = sel[0];
+          S.projects.push({ type: "image", src: first.url, poster: "", gallery: sel.slice(1).map(function (a) { return a.url; }),
+            title: { az: "", ru: "", en: "" }, products: [] });
+        } else {
+          sel.forEach(function (a) {
+            S.projects.push({ type: d.padd, src: a.url, poster: "", title: { az: a.title || "", ru: a.title || "", en: a.title || "" } });
+          });
+        }
         render();
       });
       return;
@@ -780,6 +794,33 @@
     if (d.poster !== undefined) {
       readProjects();
       media({ title: "Videonun örtük şəkli" }, function (sel) { if (sel[0]) { S.projects[Number(d.poster)].poster = sel[0].url; render(); } });
+      return;
+    }
+    if (d.pgadd !== undefined) {
+      readProjects();
+      var gp = S.projects[Number(d.pgadd)];
+      media({ title: "Layihənin şəkilləri", multiple: true }, function (sel) {
+        gp.gallery = (gp.gallery || []).concat(sel.map(function (a) { return a.url; }));
+        render();
+      });
+      return;
+    }
+    if (d.pgrm !== undefined) {
+      readProjects();
+      var gr = d.pgrm.split(":"), gpr = S.projects[Number(gr[0])];
+      gpr.gallery.splice(Number(gr[1]), 1);
+      render();
+      return;
+    }
+    if (d.pmerge !== undefined) {
+      readProjects();
+      var mi = Number(d.pmerge), from = S.projects[mi], to = S.projects[mi - 1];
+      if (from.type === "video" || to.type === "video") { toast("Videonu birləşdirmək olmur.", "err"); return; }
+      to.gallery = (to.gallery || []).concat([from.src], from.gallery || []);
+      to.products = (to.products || []).concat((from.products || []).filter(function (x) { return (to.products || []).indexOf(x) < 0; }));
+      S.projects.splice(mi, 1);
+      render();
+      toast("Birləşdirildi — “Yadda saxla” basmağı unutmayın");
       return;
     }
     if (d.pprm !== undefined) {

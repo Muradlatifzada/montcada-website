@@ -137,6 +137,8 @@ function mc_rest_projects( WP_REST_Request $r ) {
 			'title'  => mc_clean_i18n( $it['title'] ?? array() ),
 			// Bu layihədə istifadə olunan məhsullar (ID-lər).
 			'products' => array_values( array_unique( array_filter( array_map( 'intval', (array) ( $it['products'] ?? array() ) ) ) ) ),
+			// Layihənin əlavə şəkilləri (albom): örtük şəkli + bunlar.
+			'gallery'  => array_values( array_filter( array_map( 'esc_url_raw', (array) ( $it['gallery'] ?? array() ) ) ) ),
 		);
 	}
 	update_option( 'mc_projects', $items, false );

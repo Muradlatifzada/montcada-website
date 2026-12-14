@@ -39,6 +39,96 @@
       }).join("") + "</div>";
   }
 
+  // Layihənin bütün şəkilləri: örtük + albom.
+  function shots(item) {
+    var list = [{ type: item.type, src: item.src, poster: item.poster }];
+    (item.gallery || []).forEach(function (u) { list.push({ type: "image", src: u }); });
+    return list;
+  }
+  function countBadge(item) {
+    var n = shots(item).length;
+    return n > 1 ? '<span class="pg-count">▣ ' + n + "</span>" : "";
+  }
+
+  // ---- Şəkil baxışı (lightbox): böyük şəkil, oxlar, sürüşdürmə ----
+  var lb = null, lbItem = null, lbIdx = 0;
+  function lbRender() {
+    var list = shots(lbItem), cur = list[lbIdx], many = list.length > 1;
+    var media = cur.type === "video"
+      ? '<video controls autoplay playsinline' + (cur.poster ? ' poster="' + esc(cur.poster) + '"' : "") + ' src="' + esc(cur.src) + '"></video>'
+      : '<img src="' + esc(cur.src) + '" alt="' + esc(txt(lbItem.title)) + '">';
+    lb.querySelector(".lb-box").innerHTML =
+      '<button type="button" class="lb-close" aria-label="' + esc(t("products.close", "Bağla")) + '">×</button>' +
+      '<div class="lb-stage">' + media +
+        (many ? '<button type="button" class="lb-arrow prev" aria-label="‹">‹</button><button type="button" class="lb-arrow next" aria-label="›">›</button>' +
+          '<span class="lb-count">' + (lbIdx + 1) + " / " + list.length + "</span>" : "") + "</div>" +
+      (many ? '<div class="lb-thumbs">' + list.map(function (x, i) {
+        var src = x.type === "video" ? (x.poster || "") : x.src;
+        return '<button type="button" data-li="' + i + '" class="' + (i === lbIdx ? "on" : "") + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : "▶") + "</button>";
+      }).join("") + "</div>" : "") +
+      '<div class="lb-foot">' + (txt(lbItem.title) ? "<strong>" + esc(txt(lbItem.title)) + "</strong>" : "") + productLinks(lbItem) + "</div>";
+    var on = lb.querySelector(".lb-thumbs .on");
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+  function lbGo(i) {
+    var n = shots(lbItem).length;
+    if (n < 2) return;
+    lbIdx = (i + n) % n;
+    lbRender();
+  }
+  function lbOpen(item) {
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.className = "lb-back";
+      lb.innerHTML = '<div class="lb-box" role="dialog" aria-modal="true"></div>';
+      document.body.appendChild(lb);
+      lb.addEventListener("click", function (e) {
+        if (e.target === lb || e.target.closest(".lb-close")) return lbClose(true);
+        if (e.target.closest(".lb-arrow.prev")) return lbGo(lbIdx - 1);
+        if (e.target.closest(".lb-arrow.next")) return lbGo(lbIdx + 1);
+        var th = e.target.closest("[data-li]");
+        if (th) { lbIdx = Number(th.dataset.li); lbRender(); }
+      });
+      var sx = null;
+      lb.addEventListener("touchstart", function (e) { if (e.target.closest(".lb-stage")) sx = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) lbGo(lbIdx + (dx < 0 ? 1 : -1));
+        sx = null;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (lb.hidden) return;
+        if (e.key === "Escape") lbClose(true);
+        else if (e.key === "ArrowLeft") lbGo(lbIdx - 1);
+        else if (e.key === "ArrowRight") lbGo(lbIdx + 1);
+      });
+      window.addEventListener("popstate", function () { if (!lb.hidden) lbClose(false); });
+      document.addEventListener("siteLanguageChanged", function () { if (!lb.hidden) lbRender(); });
+    }
+    lbItem = item; lbIdx = 0;
+    lbRender();
+    lb.hidden = false;
+    document.documentElement.classList.add("qv-lock");
+    try { history.pushState({ mclb: 1 }, ""); } catch (e) {}
+  }
+  function lbClose(fromUser) {
+    if (!lb || lb.hidden) return;
+    var v = lb.querySelector("video"); if (v) v.pause();
+    lb.hidden = true;
+    document.documentElement.classList.remove("qv-lock");
+    if (fromUser && history.state && history.state.mclb) { try { history.back(); } catch (e) {} }
+  }
+  // Layihəyə basanda: yeni səhifə yox, şəkil baxışı açılır.
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-lb]");
+    if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var item = ITEMS[Number(el.dataset.lb)];
+    if (!item) return;
+    e.preventDefault();
+    lbOpen(item);
+  });
+
   // ---- Decking səhifəsi: slayder ----
   function initCarousel(box) {
     var track = box.querySelector(".pc-track");
@@ -48,8 +138,8 @@
 
     function draw() {
       track.innerHTML = list.map(function (item) {
-        return '<div class="pc-cell"><a class="pc-item" href="' + PAGE + '"><img loading="lazy" src="' + esc(thumb(item)) +
-          '" alt="' + esc(txt(item.title)) + '">' + (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + "</a>" +
+        return '<div class="pc-cell"><a class="pc-item" data-lb="' + ITEMS.indexOf(item) + '" href="' + PAGE + '#layihe-' + (ITEMS.indexOf(item) + 1) + '"><img loading="lazy" src="' + esc(thumb(item)) +
+          '" alt="' + esc(txt(item.title)) + '">' + (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + countBadge(item) + "</a>" +
           productLinks(item) + "</div>";
       }).join("");
     }
@@ -89,9 +179,9 @@
       if (empty) empty.hidden = true;
       box.innerHTML = ITEMS.map(function (item, idx) {
         var title = txt(item.title);
-        var media = item.type === "video"
-          ? '<video controls preload="metadata"' + (item.poster ? ' poster="' + esc(item.poster) + '"' : "") + ' src="' + esc(item.src) + '"></video>'
-          : '<img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(title) + '">';
+        var media = '<button type="button" class="pg-open" data-lb="' + idx + '" aria-label="' + esc(title || t("decking.projectsTitle", "Layihə")) + '">' +
+          '<img loading="lazy" src="' + esc(thumb(item) || item.src) + '" alt="' + esc(title) + '">' +
+          (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + countBadge(item) + "</button>";
         return '<figure class="pg-item" id="layihe-' + (idx + 1) + '">' + media + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + productLinks(item) + "</figure>";
       }).join("");
     }
@@ -105,6 +195,8 @@
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       el.classList.add("pg-hit");
       setTimeout(function () { el.classList.remove("pg-hit"); }, 2600);
+      // Məhsuldan gələn müştəriyə layihənin şəkillərini dərhal göstər.
+      setTimeout(function () { if (ITEMS[Number(m[1]) - 1]) lbOpen(ITEMS[Number(m[1]) - 1]); }, 700);
     }
     setTimeout(focusHash, 150);
     window.addEventListener("hashchange", focusHash);
