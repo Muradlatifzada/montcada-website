@@ -108,7 +108,7 @@
     var sb = slider.querySelector(".mc-stock");
     sb.hidden = p.stock !== "low" && p.stock !== "out";
     sb.className = "mc-stock " + (p.stock || "");
-    sb.textContent = p.stock === "low" ? t("products.stockLow", "Az qalıb") : t("products.stockOut", "Stokda yoxdur");
+    sb.textContent = p.stock === "low" ? t("products.stockLow", "Az qalıb") : t("products.stockOut", "Bitib");
     counter.textContent = showNav ? (index + 1) + " / " + list.length : "";
     dots.innerHTML = showNav ? list.map(function (_, i) {
       return '<button type="button" class="' + (i === index ? "on" : "") + '" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>';
@@ -170,7 +170,7 @@
       html += '<button class="color-option' + (st === "out" ? " is-out" : "") + '" type="button" data-color="' + esc(p.color) + '">' +
         '<span class="color-swatch" style="background:' + esc(p.colorHex || "#777") + '"></span>' +
         '<span class="color-name">' + esc(val(p.colorLabel) || p.color) + "</span>" +
-        (st ? '<span class="color-stock ' + st + '">' + esc(st === "out" ? t("products.stockOut", "Stokda yoxdur") : t("products.stockLow", "Az qalıb")) + "</span>" : "") +
+        (st ? '<span class="color-stock ' + st + '">' + esc(st === "out" ? t("products.stockOut", "Bitib") : t("products.stockLow", "Az qalıb")) + "</span>" : "") +
         "</button>";
     });
     if (html) box.innerHTML = html;
@@ -182,7 +182,7 @@
       var p = PRODUCTS.filter(function (x) { return x.color === b.dataset.color; })[0];
       var n = b.querySelector(".color-name"), s = b.querySelector(".color-stock");
       if (p && n) n.textContent = val(p.colorLabel) || p.color;
-      if (s) s.textContent = s.classList.contains("out") ? t("products.stockOut", "Stokda yoxdur") : t("products.stockLow", "Az qalıb");
+      if (s) s.textContent = s.classList.contains("out") ? t("products.stockOut", "Bitib") : t("products.stockLow", "Az qalıb");
     });
   }
 

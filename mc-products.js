@@ -56,12 +56,12 @@
   // Stok nişanı: az qalıb / bitib.
   function stockBadge(p) {
     if (p.stock === "low") return '<span class="mc-stock low">' + esc(t("products.stockLow", "Az qalıb")) + "</span>";
-    if (p.stock === "out") return '<span class="mc-stock out">' + esc(t("products.stockOut", "Stokda yoxdur")) + "</span>";
+    if (p.stock === "out") return '<span class="mc-stock out">' + esc(t("products.stockOut", "Bitib")) + "</span>";
     return "";
   }
   function stockLine(p) {
     var st = p.stock === "low" ? "low" : p.stock === "out" ? "out" : "in";
-    var txt = st === "low" ? t("products.stockLow", "Az qalıb") : st === "out" ? t("products.stockSoon", "Stokda yoxdur — tezliklə gələcək") : t("products.stockIn", "Stokda var");
+    var txt = st === "low" ? t("products.stockLow", "Az qalıb") : st === "out" ? t("products.stockSoon", "Bitib — tezliklə gələcək") : t("products.stockIn", "Stokda var");
     return '<div class="mc-stock-line ' + st + '"><i></i>' + esc(txt) + "</div>";
   }
 

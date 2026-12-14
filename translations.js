@@ -461,8 +461,8 @@ window.MONTCADA_TRANSLATIONS = {
       "code": "Məhsul kodu",
       "stockIn": "Stokda var",
       "stockLow": "Az qalıb",
-      "stockOut": "Stokda yoxdur",
-      "stockSoon": "Stokda yoxdur — tezliklə gələcək"
+      "stockOut": "Bitib",
+      "stockSoon": "Bitib — tezliklə gələcək"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
