@@ -171,12 +171,137 @@
     });
   }
 
-  function whatsappLink(p) {
+  function whatsappLink(p, url) {
     var price = p.salePrice && Number(p.salePrice) < Number(p.price) ? money(p.salePrice) : money(p.price);
     var msg = t("products.whatsappMessage", "Salam, bu məhsul barədə məlumat almaq istəyirəm:") + "\n" +
-      txt(p.name) + (p.code ? " (" + t("products.code", "Məhsul kodu") + ": " + p.code + ")" : "") + (price ? " — " + price : "") + "\n" + location.href;
+      txt(p.name) + (p.code ? " (" + t("products.code", "Məhsul kodu") + ": " + p.code + ")" : "") + (price ? " — " + price : "") + "\n" + (url || location.href);
     return "https://wa.me/" + String(config().whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
   }
+
+  // ---------- Sürətli baxış: kartlara basanda məhsul pəncərəsi ----------
+  var qv = null, qvProduct = null, qvSlide = 0;
+
+  function specRows(p) {
+    var rows = [];
+    function row(labelKey, fallback, value) {
+      if (value === "" || value == null) return;
+      rows.push("<div><span>" + esc(t(labelKey, fallback)) + "</span><span>" + value + "</span></div>");
+    }
+    var c = colorOf(p.color);
+    if (c) row("products.color", "Rəng", '<i class="qv-dot" style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)));
+    row("products.material", "Material", esc(txt(p.material)));
+    var unitKey = p.unit === "mm" ? "mm" : p.unit === "m" ? "m" : "cm";
+    var unit = t("products." + unitKey, { cm: "sm", mm: "mm", m: "m" }[unitKey]);
+    row("products.height", "Hündürlük", p.height ? esc(p.height) + " " + esc(unit) : "");
+    row("products.width", "En", p.width ? esc(p.width) + " " + esc(unit) : "");
+    row("products.length", "Uzunluq", p.length ? esc(p.length) + " " + esc(unit) : "");
+    return rows.join("");
+  }
+
+  function qvRender() {
+    var p = qvProduct;
+    if (!p) return;
+    var imgs = p.images || [];
+    if (qvSlide >= imgs.length) qvSlide = 0;
+    var cur = imgs[qvSlide];
+    var cat = findCategory(p.category);
+    var eyebrow = cat ? esc(t(cat.section.labelKey, cat.section.id)) + (cat.category.page !== cat.section.page ? " · " + esc(t(cat.category.labelKey, "")) : "") : "";
+    var notes = txt(p.notes);
+    var full = new URL(productUrl(p), location.href).href;
+    var many = imgs.length > 1;
+    qv.querySelector(".qv").innerHTML =
+      '<button type="button" class="qv-close" aria-label="' + esc(t("products.close", "Bağla")) + '">×</button>' +
+      '<div class="qv-gal"><div class="qv-main">' +
+        (cur ? '<img src="' + esc(cur.url) + '" alt="' + esc(txt(p.name)) + '">' : '<span class="mc-noimg"></span>') + newBadge(p) +
+        (many ? '<button type="button" class="qv-arrow prev" aria-label="' + esc(t("decking.prevProduct", "Əvvəlki")) + '">‹</button>' +
+          '<button type="button" class="qv-arrow next" aria-label="' + esc(t("decking.nextProduct", "Növbəti")) + '">›</button>' +
+          '<span class="qv-count">' + (qvSlide + 1) + " / " + imgs.length + "</span>" : "") +
+      "</div>" +
+      (many ? '<div class="qv-thumbs">' + imgs.map(function (im, i) {
+        return '<button type="button" data-qi="' + i + '" class="' + (i === qvSlide ? "on" : "") + '" aria-label="' + (i + 1) + '"><img src="' + esc(im.thumb || im.url) + '" alt=""></button>';
+      }).join("") + "</div>" : "") + "</div>" +
+      '<div class="qv-info">' +
+        (eyebrow ? '<div class="qv-eyebrow">' + eyebrow + "</div>" : "") +
+        "<h2>" + esc(txt(p.name)) + "</h2>" +
+        (p.code ? '<div class="mc-code-line">' + esc(t("products.code", "Məhsul kodu")) + ": <b>" + esc(p.code) + "</b></div>" : "") +
+        stockLine(p) +
+        (txt(p.desc) ? '<p class="qv-desc">' + esc(txt(p.desc)) + "</p>" : "") +
+        (specRows(p) ? '<div class="qv-specs">' + specRows(p) + "</div>" : "") +
+        (notes ? '<div class="qv-notes"><span>' + esc(t("products.notes", "Əlavə qeyd")) + "</span><p>" + esc(notes) + "</p></div>" : "") +
+        (p.price ? '<div class="mc-price">' + priceHtml(p, true) + "</div>" : "") +
+        '<div class="qv-btns"><a class="qv-wa" target="_blank" rel="noopener" href="' + esc(whatsappLink(p, full)) + '">' + esc(t("products.write", "Bizə yazın")) + "</a>" +
+          '<a class="qv-full" href="' + esc(productUrl(p)) + '">' + esc(t("products.fullPage", "Ətraflı səhifə")) + " →</a></div>" +
+      "</div>";
+  }
+
+  function qvGo(i) {
+    var n = (qvProduct.images || []).length;
+    if (n < 2) return;
+    qvSlide = (i + n) % n;
+    qvRender();
+  }
+
+  function qvBuild() {
+    qv = document.createElement("div");
+    qv.className = "qv-back";
+    qv.hidden = true;
+    qv.innerHTML = '<div class="qv" role="dialog" aria-modal="true"></div>';
+    document.body.appendChild(qv);
+    qv.addEventListener("click", function (e) {
+      if (e.target === qv || e.target.closest(".qv-close")) return qvClose(true);
+      if (e.target.closest(".qv-arrow.prev")) return qvGo(qvSlide - 1);
+      if (e.target.closest(".qv-arrow.next")) return qvGo(qvSlide + 1);
+      var th = e.target.closest("[data-qi]");
+      if (th) { qvSlide = Number(th.dataset.qi); qvRender(); }
+    });
+    // Telefonda barmaqla sürüşdürmə
+    var sx = null;
+    qv.addEventListener("touchstart", function (e) { if (e.target.closest(".qv-main")) sx = e.touches[0].clientX; }, { passive: true });
+    qv.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) qvGo(qvSlide + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (qv.hidden) return;
+      if (e.key === "Escape") qvClose(true);
+      else if (e.key === "ArrowLeft") qvGo(qvSlide - 1);
+      else if (e.key === "ArrowRight") qvGo(qvSlide + 1);
+    });
+    window.addEventListener("popstate", function () { if (!qv.hidden) qvClose(false); });
+  }
+
+  function qvOpen(p) {
+    if (!qv) qvBuild();
+    qvProduct = p; qvSlide = 0;
+    qvRender();
+    qv.hidden = false;
+    document.documentElement.classList.add("qv-lock");
+    // "Geri" düyməsi pəncərəni bağlasın (telefonda vacibdir)
+    try { history.pushState({ mcqv: p.slug }, "", "#" + encodeURIComponent(p.slug)); } catch (e) {}
+    var close = qv.querySelector(".qv-close");
+    if (close) close.focus();
+  }
+
+  function qvClose(fromUser) {
+    if (!qv || qv.hidden) return;
+    qv.hidden = true;
+    qvProduct = null;
+    document.documentElement.classList.remove("qv-lock");
+    if (fromUser && history.state && history.state.mcqv) { try { history.back(); } catch (e) {} }
+  }
+
+  // Kateqoriya kartına basanda: yeni səhifə yox, pəncərə açılır (Ctrl/yeni tab ilə basanda adi link işləyir).
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest && e.target.closest("a.mc-card");
+    if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    var slug = new URL(card.href, location.href).searchParams.get("p");
+    var p = products().filter(function (x) { return x.slug === slug; })[0];
+    if (!p) return;
+    e.preventDefault();
+    qvOpen(p);
+  });
 
   function renderAll() {
     document.querySelectorAll("[data-mc-category]").forEach(renderCategory);
@@ -185,5 +310,5 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderAll);
   else renderAll();
-  document.addEventListener("siteLanguageChanged", renderAll);
+  document.addEventListener("siteLanguageChanged", function () { renderAll(); if (qv && !qv.hidden) qvRender(); });
 })();

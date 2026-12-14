@@ -465,7 +465,9 @@ window.MONTCADA_TRANSLATIONS = {
       "stockSoon": "Bitib — tezliklə gələcək",
       "series": "Seriya",
       "seeSeries": "Seriyanın bütün məhsulları",
-      "usedInProject": "İstifadə olunan material"
+      "usedInProject": "İstifadə olunan material",
+      "close": "Bağla",
+      "fullPage": "Ətraflı səhifə"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1057,7 +1059,9 @@ window.MONTCADA_TRANSLATIONS = {
       "stockSoon": "Нет в наличии — скоро поступит",
       "series": "Серия",
       "seeSeries": "Все товары серии",
-      "usedInProject": "Использованный материал"
+      "usedInProject": "Использованный материал",
+      "close": "Закрыть",
+      "fullPage": "Подробнее"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1649,7 +1653,9 @@ window.MONTCADA_TRANSLATIONS = {
       "stockSoon": "Out of stock — coming soon",
       "series": "Series",
       "seeSeries": "All products in this series",
-      "usedInProject": "Material used"
+      "usedInProject": "Material used",
+      "close": "Close",
+      "fullPage": "Full details"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
