@@ -462,7 +462,9 @@ window.MONTCADA_TRANSLATIONS = {
       "stockIn": "Stokda var",
       "stockLow": "Az qalıb",
       "stockOut": "Bitib",
-      "stockSoon": "Bitib — tezliklə gələcək"
+      "stockSoon": "Bitib — tezliklə gələcək",
+      "series": "Seriya",
+      "seeSeries": "Seriyanın bütün məhsulları"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1051,7 +1053,9 @@ window.MONTCADA_TRANSLATIONS = {
       "stockIn": "В наличии",
       "stockLow": "Осталось мало",
       "stockOut": "Нет в наличии",
-      "stockSoon": "Нет в наличии — скоро поступит"
+      "stockSoon": "Нет в наличии — скоро поступит",
+      "series": "Серия",
+      "seeSeries": "Все товары серии"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1640,7 +1644,9 @@ window.MONTCADA_TRANSLATIONS = {
       "stockIn": "In stock",
       "stockLow": "Low stock",
       "stockOut": "Out of stock",
-      "stockSoon": "Out of stock — coming soon"
+      "stockSoon": "Out of stock — coming soon",
+      "series": "Series",
+      "seeSeries": "All products in this series"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",

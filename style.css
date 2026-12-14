@@ -3269,3 +3269,12 @@ height:100%;
 .color-stock.low{color:#f0a656}.color-stock.out{color:#a9a9a9}
 .color-option.is-out .color-swatch{opacity:.45}
 .page-decking .colors{align-items:flex-start}
+
+/* Slayderdə seriya linki */
+.deck-series{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:10px;padding:12px 14px;border:1px solid #c5a36a55;border-radius:7px;background:#0c1d16;color:var(--cream,#efe6d6);text-decoration:none;font-size:14px;transition:border-color .2s,background .2s}
+.deck-series:hover{border-color:var(--gold,#c5a36a);background:#10261c}
+.deck-series[hidden]{display:none}
+.deck-series span{color:#e9dcc3aa}
+.deck-series b{color:var(--gold,#c5a36a);font:600 16px "Playfair Display",serif}
+.deck-series i{font-style:normal;margin-left:auto;font-size:13px;color:var(--gold,#c5a36a)}
+.deck-media{min-width:0}

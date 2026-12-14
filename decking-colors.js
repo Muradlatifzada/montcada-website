@@ -8,7 +8,7 @@
    .colors elementinə data-products="MONTCADA_WALL_PRODUCTS" yazılır. */
 (function () {
   var PRODUCTS = [];
-  var buttons, image, specs, defaultSpecs, slider, sliderImg, caption, counter, dots;
+  var buttons, image, specs, defaultSpecs, slider, sliderImg, caption, counter, dots, series;
   var currentColor = null, list = [], index = 0;
 
   function lang() {
@@ -47,7 +47,16 @@
       '<div class="deck-caption"><strong></strong><span></span></div>' +
       '<div class="deck-dots"></div>' +
       '<p class="deck-empty" hidden></p>';
-    image.parentNode.insertBefore(slider, image.nextSibling);
+    // Şəkil, slayder və seriya linki bir sütunda (grid xanasında) qalsın.
+    var media = document.createElement("div");
+    media.className = "deck-media";
+    image.parentNode.insertBefore(media, image);
+    media.appendChild(image);
+    media.appendChild(slider);
+    series = document.createElement("a");
+    series.className = "deck-series";
+    series.hidden = true;
+    media.appendChild(series);
     sliderImg = slider.querySelector(".deck-slide-img");
     caption = slider.querySelector(".deck-caption strong");
     counter = slider.querySelector(".deck-caption span");
@@ -89,6 +98,7 @@
       dots.innerHTML = "";
       empty.hidden = false;
       empty.textContent = t("decking.noProducts", "Bu rəngdə məhsul tezliklə əlavə olunacaq");
+      series.hidden = true;
       specs.innerHTML = defaultSpecs;
       return;
     }
@@ -105,6 +115,14 @@
     var nb = slider.querySelector(".mc-new");
     nb.hidden = !p.isNew;
     nb.textContent = t("products.new", "Yeni");
+    // Məhsulun aid olduğu seriya (Classic / Natural / Elite) — basanda o səhifə açılır.
+    var ser = series;
+    ser.hidden = !p.categoryPage;
+    if (p.categoryPage) {
+      ser.href = p.categoryPage;
+      ser.innerHTML = '<span>' + esc(t("products.series", "Seriya")) + ':</span> <b>' + esc(val(p.categoryLabel)) + '</b> <i>' +
+        esc(t("products.seeSeries", "Seriyanın bütün məhsulları")) + ' →</i>';
+    }
     var sb = slider.querySelector(".mc-stock");
     sb.hidden = p.stock !== "low" && p.stock !== "out";
     sb.className = "mc-stock " + (p.stock || "");
@@ -135,6 +153,7 @@
 
     if (!color) {               // ilkin görünüş
       slider.hidden = true;
+      series.hidden = true;
       image.hidden = false;
       specs.innerHTML = defaultSpecs;
       if (window.applySiteLanguage) window.applySiteLanguage(lang());

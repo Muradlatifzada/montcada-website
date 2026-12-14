@@ -79,6 +79,17 @@ function mc_color_slider_products( $prefix ) {
 		}
 		$colors[ $c['id'] ] = array( 'hex' => $c['hex'], 'label' => $label );
 	}
+	// Kateqoriyalar: id → {səhifə, ad{az,ru,en}} (slayderdə "Elite seriyası" linki üçün).
+	$cats = array();
+	foreach ( mc_base_config()['sections'] as $section ) {
+		foreach ( $section['categories'] as $cat ) {
+			$label = array();
+			foreach ( mc_langs() as $l ) {
+				$label[ $l ] = (string) ( mc_flatten( $texts[ $l ] ?? array() )[ $cat['labelKey'] ] ?? $cat['id'] );
+			}
+			$cats[ $cat['id'] ] = array( 'page' => $cat['page'], 'label' => $label );
+		}
+	}
 	foreach ( mc_products_for_site() as $p ) {
 		if ( 0 !== strpos( $p['category'], $prefix ) || '' === $p['color'] ) {
 			continue;
@@ -109,6 +120,8 @@ function mc_color_slider_products( $prefix ) {
 			'stock'  => $p['stock'],
 			'colorHex'   => $colors[ $p['color'] ]['hex'] ?? '',
 			'colorLabel' => $colors[ $p['color'] ]['label'] ?? null,
+			'categoryPage'  => $cats[ $p['category'] ]['page'] ?? '',
+			'categoryLabel' => $cats[ $p['category'] ]['label'] ?? null,
 		);
 	}
 	return $list ? $list : null;
