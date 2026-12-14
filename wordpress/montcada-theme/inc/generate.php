@@ -78,7 +78,8 @@ function mc_color_slider_products( $prefix ) {
 			if ( '' !== $p[ $f ] && null !== $p[ $f ] ) {
 				$v = array();
 				foreach ( mc_langs() as $l ) {
-					$unit    = $texts[ $l ]['products']['cm'] ?? 'sm';
+					$ukey    = 'sm' === $p['unit'] ? 'cm' : $p['unit'];
+					$unit    = $texts[ $l ]['products'][ $ukey ] ?? $p['unit'];
 					$v[ $l ] = $p[ $f ] . ' ' . $unit;
 				}
 				$params[ $f ] = $v;

@@ -206,7 +206,7 @@
   // ========== MƏHSUL FORMASI ==========
   function newProduct() {
     var p = {
-      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "",
+      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm",
       price: "", sale_price: "", images: []
     };
     I18N_FIELDS.forEach(function (f) { p[f] = emptyI18n(); p[f + "_auto"] = true; });
@@ -272,10 +272,13 @@
           '<section class="mc-card"><h2>Parametrlər</h2>' +
             '<div class="mc-grid4">' +
               '<div class="span4"><label class="mc-label" for="mc-cat">Kateqoriya</label><select id="mc-cat" class="mc-input" data-prop="category"><option value="">— seç —</option>' + cats + "</select></div>" +
-              '<div><label class="mc-label" for="mc-h">Hündürlük (sm)</label><input id="mc-h" class="mc-input" inputmode="decimal" data-prop="height" value="' + esc(p.height) + '"></div>' +
-              '<div><label class="mc-label" for="mc-w">En (sm)</label><input id="mc-w" class="mc-input" inputmode="decimal" data-prop="width" value="' + esc(p.width) + '"></div>' +
-              '<div><label class="mc-label" for="mc-l">Uzunluq (sm)</label><input id="mc-l" class="mc-input" inputmode="decimal" data-prop="length" value="' + esc(p.length) + '"></div>' +
-              "<div></div>" +
+              '<div><label class="mc-label" for="mc-h">Hündürlük</label><input id="mc-h" class="mc-input" inputmode="decimal" data-prop="height" value="' + esc(p.height) + '"></div>' +
+              '<div><label class="mc-label" for="mc-w">En</label><input id="mc-w" class="mc-input" inputmode="decimal" data-prop="width" value="' + esc(p.width) + '"></div>' +
+              '<div><label class="mc-label" for="mc-l">Uzunluq</label><input id="mc-l" class="mc-input" inputmode="decimal" data-prop="length" value="' + esc(p.length) + '"></div>' +
+              '<div><label class="mc-label" for="mc-unit">Ölçü vahidi</label><select id="mc-unit" class="mc-input" data-prop="unit">' +
+                [["sm", "sm (santimetr)"], ["mm", "mm (millimetr)"], ["m", "m (metr)"]].map(function (u) {
+                  return '<option value="' + u[0] + '"' + ((p.unit || "sm") === u[0] ? " selected" : "") + ">" + u[1] + "</option>";
+                }).join("") + "</select></div>" +
               '<div class="span4"><div class="mc-label">Rəng</div><div class="mc-colors">' + colors +
                 '<button type="button" class="mc-color add" data-add-color>+ Rəng əlavə et</button>' +
                 (p.color ? '<button type="button" class="mc-link" data-color="">Rəngi götür</button>' : "") + "</div>" +

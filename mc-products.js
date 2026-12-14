@@ -89,9 +89,11 @@
       rows.push('<div class="mc-row"><span>' + esc(t(labelKey, fallback)) + "</span><span>" + value + "</span></div>");
     }
     row("products.material", "Material", esc(txt(p.material)));
-    row("products.height", "Hündürlük", p.height ? esc(p.height) + " " + esc(t("products.cm", "sm")) : "");
-    row("products.width", "En", p.width ? esc(p.width) + " " + esc(t("products.cm", "sm")) : "");
-    row("products.length", "Uzunluq", p.length ? esc(p.length) + " " + esc(t("products.cm", "sm")) : "");
+    var unitKey = p.unit === "mm" ? "mm" : p.unit === "m" ? "m" : "cm";
+    var unitLabel = t("products." + unitKey, { cm: "sm", mm: "mm", m: "m" }[unitKey]);
+    row("products.height", "Hündürlük", p.height ? esc(p.height) + " " + esc(unitLabel) : "");
+    row("products.width", "En", p.width ? esc(p.width) + " " + esc(unitLabel) : "");
+    row("products.length", "Uzunluq", p.length ? esc(p.length) + " " + esc(unitLabel) : "");
     var c = colorOf(p.color);
     if (c) row("products.color", "Rəng", '<span class="mc-color"><i style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)) + "</span>");
     var notes = txt(p.notes);
