@@ -3289,3 +3289,4 @@ height:100%;
 .proj-product:hover{border-color:var(--gold,#c5a36a);background:#10261c}
 .proj-product b{font-weight:600;color:var(--gold,#c5a36a)}
 .proj-product em{display:block;font-style:normal;font-size:12px;color:#bdbdbd;margin-top:2px}
+.wall-products .mc-grid{padding:12px 0 0}.wall-products .mc-empty{padding:20px 0;color:#e9dcc3aa}

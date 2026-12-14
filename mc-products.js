@@ -76,7 +76,9 @@
 
   // ---------- Kateqoriya səhifəsi: məhsul kartları ----------
   function renderCategory(main) {
-    var list = products().filter(function (p) { return p.category === main.dataset.mcCategory; });
+    // data-mc-prefix olan blok bütün alt kateqoriyaları göstərir (məs. bütün divar panelləri).
+    var want = main.dataset.mcCategory, prefix = main.hasAttribute("data-mc-prefix");
+    var list = products().filter(function (p) { return prefix ? String(p.category).indexOf(want) === 0 : p.category === want; });
     if (!list.length) {
       main.innerHTML = '<p class="mc-empty">' + esc(t("products.empty", "Məhsullar tezliklə əlavə olunacaq")) + "</p>";
       return;
