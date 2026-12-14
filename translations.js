@@ -457,7 +457,8 @@ window.MONTCADA_TRANSLATIONS = {
       "whatsappMessage": "Salam, bu məhsul barədə məlumat almaq istəyirəm:",
       "mm": "mm",
       "m": "m",
-      "new": "Yeni"
+      "new": "Yeni",
+      "code": "Məhsul kodu"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1041,7 +1042,8 @@ window.MONTCADA_TRANSLATIONS = {
       "whatsappMessage": "Здравствуйте, хочу узнать об этом товаре:",
       "mm": "мм",
       "m": "м",
-      "new": "Новинка"
+      "new": "Новинка",
+      "code": "Артикул"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
@@ -1625,7 +1627,8 @@ window.MONTCADA_TRANSLATIONS = {
       "whatsappMessage": "Hello, I would like to know more about this product:",
       "mm": "mm",
       "m": "m",
-      "new": "New"
+      "new": "New",
+      "code": "Product code"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",

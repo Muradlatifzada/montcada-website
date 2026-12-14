@@ -100,7 +100,7 @@
     sliderImg.src = p.image;
     sliderImg.alt = val(p.name);
     requestAnimationFrame(function () { sliderImg.classList.add("show"); });
-    caption.textContent = val(p.name);
+    caption.textContent = val(p.name) + (p.code ? " · " + t("products.code", "Məhsul kodu") + ": " + p.code : "");
     var nb = slider.querySelector(".mc-new");
     nb.hidden = !p.isNew;
     nb.textContent = t("products.new", "Yeni");

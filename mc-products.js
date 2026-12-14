@@ -54,6 +54,14 @@
     return p.isNew ? '<span class="mc-new">' + esc(t("products.new", "Yeni")) + "</span>" : "";
   }
 
+  // Kartda rəng və məhsul kodu (məhsulları bir-birindən ayırmaq üçün).
+  function cardMeta(p) {
+    var c = colorOf(p.color), parts = [];
+    if (c) parts.push('<span class="mc-card-color"><i style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)) + "</span>");
+    if (p.code) parts.push('<span class="mc-card-code">' + esc(t("products.code", "Məhsul kodu")) + ": " + esc(p.code) + "</span>");
+    return parts.length ? '<span class="mc-card-meta">' + parts.join("") + "</span>" : "";
+  }
+
   // ---------- Kateqoriya səhifəsi: məhsul kartları ----------
   function renderCategory(main) {
     var list = products().filter(function (p) { return p.category === main.dataset.mcCategory; });
@@ -65,7 +73,8 @@
       var img = p.images && p.images[0];
       return '<a class="mc-card" href="' + productUrl(p) + '">' + newBadge(p) +
         (img ? '<img loading="lazy" src="' + esc(img.thumb || img.url) + '" alt="' + esc(txt(p.name)) + '">' : '<span class="mc-noimg"></span>') +
-        '<span class="mc-card-body"><strong>' + esc(txt(p.name)) + '</strong><span class="mc-card-price">' + priceHtml(p, false) + "</span></span></a>";
+        '<span class="mc-card-body"><strong>' + esc(txt(p.name)) + "</strong>" + cardMeta(p) +
+        '<span class="mc-card-price">' + priceHtml(p, false) + "</span></span></a>";
     }).join("") + "</div>";
   }
 
@@ -121,6 +130,7 @@
         '<div class="mc-info">' +
           (cat ? '<div class="mc-eyebrow">' + esc(t(cat.category.labelKey, "")) + "</div>" : "") +
           "<h1>" + esc(name) + "</h1>" +
+          (p.code ? '<div class="mc-code-line">' + esc(t("products.code", "Məhsul kodu")) + ": <b>" + esc(p.code) + "</b></div>" : "") +
           (txt(p.desc) ? '<p class="mc-desc">' + esc(txt(p.desc)) + "</p>" : "") +
           (rows.length || notes ? '<div class="mc-specs"><h2>' + esc(t("products.info", "Məhsul məlumatı")) + "</h2>" + rows.join("") +
             (notes ? '<div class="mc-notes"><span>' + esc(t("products.notes", "Əlavə qeyd")) + "</span><p>" + esc(notes) + "</p></div>" : "") + "</div>" : "") +
@@ -149,7 +159,7 @@
   function whatsappLink(p) {
     var price = p.salePrice && Number(p.salePrice) < Number(p.price) ? money(p.salePrice) : money(p.price);
     var msg = t("products.whatsappMessage", "Salam, bu məhsul barədə məlumat almaq istəyirəm:") + "\n" +
-      txt(p.name) + (price ? " — " + price : "") + "\n" + location.href;
+      txt(p.name) + (p.code ? " (" + t("products.code", "Məhsul kodu") + ": " + p.code + ")" : "") + (price ? " — " + price : "") + "\n" + location.href;
     return "https://wa.me/" + String(config().whatsapp || "").replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
   }
 

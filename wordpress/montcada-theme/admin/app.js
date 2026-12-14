@@ -131,7 +131,7 @@
     var q = S.search.trim().toLowerCase();
     return S.data.products.filter(function (p) {
       if (S.filter !== "all" && sectionOf(p.category) !== S.filter) return false;
-      if (q && (p.name.az + " " + p.name.ru + " " + p.name.en).toLowerCase().indexOf(q) < 0) return false;
+      if (q && (p.name.az + " " + p.name.ru + " " + p.name.en + " " + (p.code || "")).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
   }
@@ -153,7 +153,7 @@
           '<button type="button" class="mc-icon" data-move="1" aria-label="Aşağı">↓</button></td>' : "") +
         '<th scope="row"><button type="button" class="mc-prod" data-edit="' + p.id + '">' +
           (img ? '<img src="' + esc(img.thumb) + '" alt="">' : '<span class="mc-noimg"></span>') +
-          "<span>" + esc(p.name.az) + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") + "</span></button></th>" +
+          "<span>" + esc(p.name.az) + (p.code ? ' <small class="mc-code">' + esc(p.code) + "</small>" : "") + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") + "</span></button></th>" +
         "<td>" + esc(catLabel(p.category)) + "</td>" +
         "<td>" + (c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c)) : "—") + "</td>" +
         '<td class="num">' + money(p.price) + "</td>" +
@@ -206,7 +206,7 @@
   // ========== MƏHSUL FORMASI ==========
   function newProduct() {
     var p = {
-      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm", is_new: false,
+      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm", is_new: false, code: "",
       price: "", sale_price: "", images: []
     };
     I18N_FIELDS.forEach(function (f) { p[f] = emptyI18n(); p[f + "_auto"] = true; });
@@ -271,7 +271,8 @@
           i18nField("desc", "Qısa təsvir", true) +
           '<section class="mc-card"><h2>Parametrlər</h2>' +
             '<div class="mc-grid4">' +
-              '<div class="span4"><label class="mc-label" for="mc-cat">Kateqoriya</label><select id="mc-cat" class="mc-input" data-prop="category"><option value="">— seç —</option>' + cats + "</select></div>" +
+              '<div class="span2"><label class="mc-label" for="mc-cat">Kateqoriya</label><select id="mc-cat" class="mc-input" data-prop="category"><option value="">— seç —</option>' + cats + "</select></div>" +
+              '<div class="span2"><label class="mc-label" for="mc-code">Məhsul kodu</label><input id="mc-code" class="mc-input" data-prop="code" maxlength="40" placeholder="məs. DE-ELT-01" value="' + esc(p.code || "") + '"></div>' +
               '<div><label class="mc-label" for="mc-h">Hündürlük</label><input id="mc-h" class="mc-input" inputmode="decimal" data-prop="height" value="' + esc(p.height) + '"></div>' +
               '<div><label class="mc-label" for="mc-w">En</label><input id="mc-w" class="mc-input" inputmode="decimal" data-prop="width" value="' + esc(p.width) + '"></div>' +
               '<div><label class="mc-label" for="mc-l">Uzunluq</label><input id="mc-l" class="mc-input" inputmode="decimal" data-prop="length" value="' + esc(p.length) + '"></div>' +
