@@ -122,11 +122,11 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 .mc-wa { padding: 12px 14px; border-radius: 8px; background: var(--bg); font-size: 13px; line-height: 1.6; margin-top: 10px; }
 
 .mc-cols.texts { align-items: flex-start; }
-.mc-groups { flex: 1 1 210px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; position: sticky; top: 46px; max-height: calc(100vh - 70px); overflow: auto; }
+.mc-groups { flex: 1 1 210px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
 .mc-groups .mc-input { margin-bottom: 8px; }
 .mc-groups button { text-align: left; padding: 9px 12px; border-radius: 8px; border: 0; background: none; color: var(--cream); cursor: pointer; font: inherit; }
 .mc-groups button.on { background: #c5a36a22; color: var(--gold); font-weight: 700; }
-.mc-texts, .mc-cols.texts > .mc-card { flex: 999 1 520px; min-width: 0; }
+.mc-texts, .mc-cols.texts > .mc-card, .mc-cols.texts > .mc-imggroups { flex: 999 1 520px; min-width: 0; }
 .mc-trow { padding: 16px 0; border-top: 1px solid #ffffff12; }
 .mc-trow.dirty { box-shadow: inset 3px 0 0 var(--gold); padding-left: 12px; }
 .mc-trow-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
