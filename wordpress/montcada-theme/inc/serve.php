@@ -148,6 +148,7 @@ function mc_process_text( $path, $real ) {
 		$query   = '' !== $slug ? 'p=' . rawurlencode( $slug ) : '';
 	}
 	$content = mc_rewrite_urls( $ext, $content );
+	$content = mc_strip_own_origin( $ext, $content );
 	if ( 'html' === $ext && dirname( $path ) === '.' ) {
 		$content = mc_localize_html( $content, $name, mc_current_lang(), $query );
 	}
@@ -291,6 +292,28 @@ function mc_rewrite_urls( $ext, $content ) {
 			},
 			$content
 		);
+	}
+	return $content;
+}
+
+/**
+ * Saytın öz faylları (yüklənən şəkillər və s.) üçün "https://domen" / "http://domen" hissəsini atır.
+ * Səbəb: WordPress ünvanı https ilə yazılıb, amma SSL olmayanda ziyarətçilərin brauzeri
+ * həmin şəkilləri bloklayır. Nisbi ünvan (/wp-content/...) səhifə necə açılıbsa, elə yüklənir.
+ */
+function mc_strip_own_origin( $ext, $content ) {
+	$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+	if ( '' === $host ) {
+		return $content;
+	}
+	$q = preg_quote( $host, '~' );
+	if ( 'html' === $ext ) {
+		// Yalnız resurs ünvanlarında (src, data-src, poster, url(...)); canonical/og linklərinə toxunulmur.
+		return preg_replace( '~((?:src|data-src|poster|data-bg)=["\']|url\(\s*["\']?|&quot;)https?://' . $q . '(?=/)~i', '$1', $content );
+	}
+	if ( 'js' === $ext || 'css' === $ext ) {
+		$content = preg_replace( '~https?://' . $q . '(?=/)~i', '', $content );
+		return preg_replace( '~https?:\\\\/\\\\/' . $q . '(?=\\\\/)~i', '', $content );
 	}
 	return $content;
 }
