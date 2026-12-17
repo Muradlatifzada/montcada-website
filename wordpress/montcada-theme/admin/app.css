@@ -159,6 +159,7 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
   .mc-side { max-width: none; flex-direction: row; flex-wrap: wrap; padding: 14px; }
   .mc-brand-sub { display: none; }
   .mc-nav { width: auto; }
+  .mc-nav small, .mc-nav-sec { display: none; }
   .mc-site-link { margin-top: 0; }
   .mc-grid2, .mc-grid3 { grid-template-columns: 1fr; }
   .mc-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -206,3 +207,29 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 @media(max-width:900px){.mc-cardrow-grid{grid-template-columns:1fr}}
 .mc-cardstate{width:auto;padding:5px 8px;font-size:13px}
 .mc-proj-sec{margin:10px 0 4px;max-width:280px}
+
+/* Menyu bölmələri */
+.mc-nav-sec { margin: 16px 12px 4px; font-size: 11px; letter-spacing: .12em; color: #c9a96e; opacity: .8; font-weight: 700; }
+.mc-nav-sec:first-of-type { margin-top: 8px; }
+.mc-nav small { display: block; font-size: 11.5px; opacity: .6; font-weight: 400; margin-top: 2px; }
+.mc-nav.on small { opacity: .75; }
+.mc-groups-sec { margin: 14px 4px 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; font-weight: 700; }
+
+/* Yuxarı slaydlar */
+.mc-slides { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.mc-slide-hint { margin: 0; }
+.mc-slide-row { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.mc-slide-img { position: relative; flex: 0 0 260px; max-width: 100%; }
+.mc-slide-img img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; display: block; background: #0002; }
+.mc-slide-img.empty { aspect-ratio: 16/10; display: grid; place-items: center; border: 1px dashed currentColor; border-radius: 8px; opacity: .5; }
+.mc-slide-img .mc-imgbtns { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+.mc-slide-no { position: absolute; top: 8px; left: 8px; background: #07140fcc; color: #fff; border-radius: 99px; min-width: 26px; height: 26px; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.mc-slide-texts { flex: 1 1 300px; min-width: 0; }
+.mc-slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.mc-slide-grid .mc-slide-img { flex: none; }
+.mc-sfield { margin-bottom: 12px; }
+.mc-sfield textarea { width: 100%; resize: vertical; }
+.mc-sfield .mc-grid2 { margin-top: 8px; }
+textarea.mc-big { font-size: 20px; font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+.mc-speed { display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+.mc-speed .mc-label { margin-top: 4px; }

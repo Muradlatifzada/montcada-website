@@ -90,12 +90,17 @@
   }
 
   // ---------- quruluş ----------
+  // Menyu bölmələrə ayrılıb: [başlıq] və ya [görünüş, ad, qısa izah].
   var NAV = [
-    ["products", "Məhsullar"],
-    ["texts", "Saytın mətnləri"],
-    ["images", "Şəkillər və kartlar"],
-    ["projects", "Layihələr"],
-    ["settings", "Parametrlər"]
+    ["MAĞAZA"],
+    ["products", "Məhsullar", "Məhsul, qiymət, rəng, stok"],
+    ["SƏHİFƏLƏR"],
+    ["slides", "Yuxarı slaydlar", "Slayd yazıları, şəkilləri, sürəti"],
+    ["texts", "Saytın mətnləri", "Bütün yazılar, səhifə-səhifə"],
+    ["images", "Şəkillər və kartlar", "Şəkillər, kartların sırası"],
+    ["projects", "Layihələr", "Layihə şəkilləri və karusel"],
+    ["AYARLAR"],
+    ["settings", "Parametrlər", "Əlaqə, rənglər, tərcümə"]
   ];
 
   function render() {
@@ -106,7 +111,9 @@
         '<nav class="mc-side" aria-label="Admin menyu">' +
           '<div class="mc-brand">MONTCADA</div><div class="mc-brand-sub">ADMİN PANEL</div>' +
           NAV.map(function (n) {
-            return '<button type="button" data-go="' + n[0] + '" class="mc-nav' + (active === n[0] ? " on" : "") + '">' + n[1] + "</button>";
+            if (n.length === 1) return '<div class="mc-nav-sec">' + n[0] + "</div>";
+            return '<button type="button" data-go="' + n[0] + '" class="mc-nav' + (active === n[0] ? " on" : "") + '">' + n[1] +
+              '<small>' + n[2] + "</small></button>";
           }).join("") +
           '<a class="mc-nav mc-site-link" href="' + esc(S.data.siteUrl) + '" target="_blank" rel="noopener">Sayta bax ↗</a>' +
         "</nav>" +
@@ -119,6 +126,7 @@
     switch (S.view) {
       case "edit": return viewEdit();
       case "texts": return viewTexts();
+      case "slides": return viewSlides();
       case "images": return viewImages();
       case "projects": return viewProjects();
       case "settings": return viewSettings();
@@ -375,6 +383,33 @@
   function groupOf(key) { return key.split(".")[0]; }
   function groupName(g) { return GROUPS[g] || g; }
 
+  // Mətn qrupları səhifələrə görə: [səhifə, [[qrup, qısa ad], ...]]
+  var TEXT_PAGES = [
+    ["Ümumi", [["nav", "Menyu (yuxarı)"], ["footer", "Footer (aşağı)"], ["products", "Məhsul pəncərəsi"], ["common", "Digər"], ["seo", "Google başlıqları"]]],
+    ["Ana səhifə", [["home", "Səhifənin mətnləri"], ["hero", "Slaydlar"], ["categories", "Kateqoriyalar"]]],
+    ["Mebel", [["furniture", "Səhifənin mətnləri"], ["furnitureCategoryNav", "Kateqoriya menyusu"]]],
+    ["Decking", [["decking", "Səhifənin mətnləri"], ["deckingSeriesNav", "Seriya menyusu"]]],
+    ["Divar panelləri", [["wallPanels", "Səhifənin mətnləri"], ["wallSeriesNav", "Kateqoriya menyusu"]]],
+    ["Parket", [["parket", "Səhifənin mətnləri"], ["parketSeriesNav", "Model menyusu"]]],
+    ["Laminat", [["laminat", "Səhifənin mətnləri"], ["laminatSeriesNav", "Model menyusu"]]],
+    ["SPC", [["spc", "Səhifənin mətnləri"]]]
+  ];
+  function textNav(groups, q) {
+    var used = {};
+    var btn = function (g, name) {
+      used[g] = 1;
+      return '<button type="button" data-group="' + esc(g) + '" class="' + (!q && g === S.textGroup ? "on" : "") + '">' + esc(name) + "</button>";
+    };
+    var html = TEXT_PAGES.map(function (pg) {
+      var items = pg[1].filter(function (x) { return groups.indexOf(x[0]) >= 0; });
+      if (!items.length) return "";
+      return '<div class="mc-groups-sec">' + esc(pg[0]) + "</div>" + items.map(function (x) { return btn(x[0], x[1]); }).join("");
+    }).join("");
+    var rest = groups.filter(function (g) { return !used[g]; });
+    if (rest.length) html += '<div class="mc-groups-sec">Digər</div>' + rest.map(function (g) { return btn(g, groupName(g)); }).join("");
+    return html;
+  }
+
   function viewTexts() {
     var rows = S.data.texts;
     var groups = [];
@@ -392,14 +427,101 @@
       '<div class="mc-cols texts">' +
         '<nav class="mc-groups" aria-label="Bölmələr">' +
           '<input type="search" class="mc-input mc-text-search" placeholder="Mətn axtar…" aria-label="Mətn axtar" value="' + esc(S.textSearch) + '">' +
-          groups.map(function (g) {
-            return '<button type="button" data-group="' + esc(g) + '" class="' + (!q && g === S.textGroup ? "on" : "") + '">' + esc(groupName(g)) + "</button>";
-          }).join("") +
+          textNav(groups, q) +
         "</nav>" +
         '<section class="mc-card mc-texts">' +
           '<p class="mc-hint">Quş işarəsi olanda AZ mətni yadda saxlayanda avtomatik RU və EN-ə tərcümə olunur. İşarəni götürsən, RU və EN sahələri açılır və özün yaza bilərsən — saytda sənin yazdığın görünür.</p>' +
           (shown.length ? shown.map(textRow).join("") : '<div class="mc-empty">Heç nə tapılmadı.</div>') +
         "</section>" +
+      "</div>";
+  }
+
+  // ========== YUXARI SLAYDLAR ==========
+  // per: hər slaydın öz yazısı var (şəkil dəyişəndə yazı da dəyişir).
+  var SLIDE_PAGES = [
+    { file: "index.html", name: "Ana səhifə", per: true, count: 9, title: function (i) { return "hero.slide" + (i + 1) + ".title"; }, desc: function (i) { return "hero.slide" + (i + 1) + ".description"; } },
+    { file: "mebel.html", name: "Mebel", per: true, count: 9, eyebrow: "furniture.kicker", buttons: ["furniture.heroCta", "furniture.originCta"], title: function (i) { return "furniture.slides." + i + ".title"; }, desc: function (i) { return "furniture.slides." + i + ".description"; } },
+    { file: "decking.html", name: "Decking", eyebrow: "decking.eyebrow", title: "decking.pageTitle", desc: "decking.heroDescription", buttons: ["decking.collectionsCta", "decking.projectsCta"] },
+    { file: "divar-panelleri.html", name: "Divar panelləri", eyebrow: "wallPanels.kicker", title: "wallPanels.heroTitle", desc: "wallPanels.heroDescription", buttons: ["wallPanels.heroPanels", "wallPanels.consultation"] },
+    { file: "parket.html", name: "Parket", eyebrow: "parket.eyebrow", title: "parket.heroTitle", desc: "parket.heroText", buttons: ["parket.modelsCta", "parket.technicalCta"] },
+    { file: "laminat.html", name: "Laminat", eyebrow: "laminat.eyebrow", title: "laminat.heroTitle", desc: "laminat.heroText", buttons: ["laminat.modelsCta", "laminat.technicalCta"] },
+    { file: "spc.html", name: "SPC", eyebrow: "spc.eyebrow", title: "spc.heroTitle", desc: "spc.heroText", buttons: ["spc.collectionsCta", "spc.aboutCta"] }
+  ];
+  function textByKey(key) {
+    return S.textDirty[key] || S.data.texts.filter(function (x) { return x.key === key; })[0] || null;
+  }
+  // Bir yazı sahəsi: AZ + (avtomatik deyilsə) RU / EN. Böyük yazıda Enter = yeni sətir (<br>).
+  function slideField(key, label, big) {
+    var d = textByKey(key);
+    if (!d) return "";
+    var auto = d.auto;
+    var val = function (lang) { return String(d[lang] || "").replace(/<br\s*\/?>/gi, "\n"); };
+    var area = function (lang, disabled) {
+      var v = val(lang);
+      var rows = Math.min(5, Math.max(big ? 2 : 2, v.split("\n").length, Math.ceil(v.length / 40)));
+      return '<textarea class="mc-input' + (big ? " mc-big" : "") + (disabled ? " auto" : "") + '" rows="' + rows + '" data-tkey="' + esc(key) + '" data-tlang="' + lang + '" data-br="1"' +
+        (disabled ? " disabled" : "") + ' aria-label="' + esc(label + " " + lang) + '">' + esc(v) + "</textarea>";
+    };
+    return '<div class="mc-trow mc-sfield' + (S.textDirty[key] ? " dirty" : "") + '">' +
+      '<div class="mc-trow-head"><span class="mc-label">' + esc(label) + "</span>" + checkbox("tauto:" + key, auto, "Avtomatik tərcümə") + "</div>" +
+      area("az", false) +
+      (auto ? "" : '<div class="mc-grid2"><div><span class="mc-label">RU</span>' + area("ru", false) + '</div><div><span class="mc-label">EN</span>' + area("en", false) + "</div></div>") +
+      "</div>";
+  }
+  function slideImages(file) {
+    return (S.data.images || []).filter(function (i) { return (i.page || i.file) === file && i.role === "slide"; });
+  }
+  function slideImg(i, n) {
+    if (!i) return '<div class="mc-slide-img empty">Şəkil yoxdur</div>';
+    return '<div class="mc-slide-img"><img loading="lazy" src="' + esc(i.override || i.preview) + '" alt="">' +
+      '<span class="mc-slide-no">' + n + "</span>" +
+      '<div class="mc-imgbtns"><button type="button" class="mc-btn small gold" data-replace="' + esc(i.key) + '">Şəkli dəyiş</button>' +
+      (i.override ? '<button type="button" class="mc-btn small" data-restore="' + esc(i.key) + '">Əvvəlkinə qaytar</button>' : "") + "</div></div>";
+  }
+  function viewSlides() {
+    if (!S.slidePage) S.slidePage = SLIDE_PAGES[0].file;
+    var pg = SLIDE_PAGES.filter(function (x) { return x.file === S.slidePage; })[0] || SLIDE_PAGES[0];
+    var imgs = slideImages(pg.file);
+    var dirty = Object.keys(S.textDirty).length;
+    var st = S.data.settings || {};
+    var common = (pg.eyebrow ? slideField(pg.eyebrow, "Üstdəki kiçik yazı", false) : "") +
+      (pg.per ? "" : slideField(pg.title, "Böyük yazı (başlıq)", true) + slideField(pg.desc, "Kiçik yazı (izah)", false)) +
+      (pg.buttons || []).map(function (k, n) { return slideField(k, "Düymə " + (n + 1), false); }).join("");
+    var body;
+    if (pg.per) {
+      var n = Math.max(pg.count || 0, imgs.length);
+      var cards = [];
+      for (var i = 0; i < n; i++) {
+        var f = slideField(pg.title(i), "Böyük yazı (başlıq)", true) + slideField(pg.desc(i), "Kiçik yazı (izah)", false);
+        if (!f && !imgs[i]) continue;
+        cards.push('<section class="mc-card mc-slide"><h2>Slayd ' + (i + 1) + "</h2>" +
+          '<div class="mc-slide-row">' + slideImg(imgs[i], i + 1) + '<div class="mc-slide-texts">' + (f || '<p class="mc-hint">Bu slaydın yazısı yoxdur.</p>') + "</div></div></section>");
+      }
+      body = '<p class="mc-hint mc-slide-hint">Bu səhifədə hər şəklin öz yazısı var — şəkil dəyişəndə yazı da dəyişir.</p>' +
+        cards.join("") +
+        (common ? '<section class="mc-card"><h2>Bütün slaydlarda eyni qalan yazılar</h2>' + common + "</section>" : "");
+    } else {
+      body = '<p class="mc-hint mc-slide-hint">Bu səhifədə şəkillər dəyişir, yazı isə hamısında eynidir.</p>' +
+        '<section class="mc-card"><h2>Yazılar</h2>' + common + "</section>" +
+        '<section class="mc-card"><h2>Slayd şəkilləri (' + imgs.length + ")</h2>" +
+          '<div class="mc-slide-grid">' + imgs.map(function (im, k) { return slideImg(im, k + 1); }).join("") + "</div></section>";
+    }
+    return '<div class="mc-head"><div><div class="mc-crumb">Yuxarı slaydlar</div><h1>' + esc(pg.name) + "</h1></div>" +
+        '<button type="button" class="mc-btn gold" data-save-texts' + (dirty ? "" : " disabled") + ">Yadda saxla" + (dirty ? " (" + dirty + ")" : "") + "</button></div>" +
+      '<div class="mc-cols texts">' +
+        '<nav class="mc-groups" aria-label="Səhifələr">' +
+          '<div class="mc-groups-sec">Səhifələr</div>' +
+          SLIDE_PAGES.map(function (x) {
+            return '<button type="button" data-spage="' + esc(x.file) + '" class="' + (x.file === pg.file ? "on" : "") + '">' + esc(x.name) + "</button>";
+          }).join("") +
+          '<div class="mc-groups-sec">Sürət</div>' +
+          '<div class="mc-speed">' +
+            '<label class="mc-label" for="mc-sp-hero">Yuxarı slaydlar (saniyə)</label><input id="mc-sp-hero" class="mc-input" type="number" min="2" max="60" data-speed="hero_speed" value="' + esc(st.hero_speed) + '">' +
+            '<label class="mc-label" for="mc-sp-proj">Layihə karuseli (saniyə, 0 = dayanıq)</label><input id="mc-sp-proj" class="mc-input" type="number" min="0" max="60" data-speed="project_speed" value="' + esc(st.project_speed) + '">' +
+            '<button type="button" class="mc-btn small gold" data-save-speed>Sürəti saxla</button>' +
+          "</div>" +
+        "</nav>" +
+        '<div class="mc-slides">' + body + "</div>" +
       "</div>";
   }
 
@@ -654,12 +776,7 @@
           f("phone2", "Telefon 2", s.phone2) +
           f("map_url", "Xəritə linki", s.map_url, "", "span2") +
         "</div></section>" +
-        '<section class="mc-card"><h2>Slayd sürəti</h2>' +
-          '<p class="mc-hint">Bütün səhifələrdə keçid vaxtı (saniyə). Layihə karuseli üçün 0 yazsanız, avtomatik sürüşmə dayanır.</p>' +
-          '<div class="mc-grid2">' +
-            f("hero_speed", "Yuxarıdakı böyük slaydlar (saniyə)", s.hero_speed, ' type="number" min="2" max="60" step="1"') +
-            f("project_speed", "Layihə karuselləri (saniyə)", s.project_speed, ' type="number" min="0" max="60" step="1"') +
-        "</div></section>" +
+        '<section class="mc-card"><h2>Slayd sürəti</h2><p class="mc-hint">Slaydların sürəti indi <b>Yuxarı slaydlar</b> bölməsindədir.</p></section>' +
         colorsCard() +
         '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +
           '<p class="mc-hint">Sahə boş qalsa, pulsuz tərcümə (MyMemory) işləyir: açar lazım deyil, gündə təxminən 50 000 simvol. Daha keyfiyyətli tərcümə üçün Google (AIza…) və ya DeepL açarı yaza bilərsiniz. Qeyd: DeepL Rusiyadakı serverlərdə işləmir.</p>' +
@@ -704,7 +821,7 @@
     var el = e.target;
     if (el.dataset.tkey) {
       var d = dirtyRow(el.dataset.tkey);
-      d[el.dataset.tlang] = el.value;
+      d[el.dataset.tlang] = el.dataset.br ? el.value.replace(/\r?\n/g, "<br>") : el.value;
       el.closest(".mc-trow").classList.add("dirty");
       var btn = root.querySelector("[data-save-texts]");
       var n = Object.keys(S.textDirty).length;
@@ -724,8 +841,8 @@
     var d = t.dataset;
 
     if (d.go) {
-      if (S.view === "texts" && Object.keys(S.textDirty).length && !confirm("Yadda saxlanmamış mətnlər var. Çıxılsın?")) return;
-      if (d.go === "texts") S.textDirty = {};
+      if ((S.view === "texts" || S.view === "slides") && Object.keys(S.textDirty).length && !confirm("Yadda saxlanmamış mətnlər var. Çıxılsın?")) return;
+      if (d.go === "texts" || d.go === "slides") S.textDirty = {};
       if (d.go === "projects") S.projects = null;
       S.view = d.go; render(); window.scrollTo(0, 0); return;
     }
@@ -810,6 +927,16 @@
     if (t.hasAttribute("data-save-texts")) { saveTexts(); return; }
     // Şəkillər
     if (d.ifile) { S.imageFile = d.ifile; render(); return; }
+    if (d.spage) { S.slidePage = d.spage; render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute("data-save-speed")) {
+      var sp = {};
+      root.querySelectorAll("[data-speed]").forEach(function (el) { sp[el.dataset.speed] = el.value; });
+      busy(true);
+      api("settings", "POST", sp).then(function (r) {
+        busy(false); S.data.settings = r.settings; toast("Sürət yadda saxlandı"); render();
+      }).catch(function (er) { busy(false); toast(er.message, "err"); });
+      return;
+    }
     if (d.replace) {
       media({ title: "Yeni şəkil seç" }, function (sel) { if (sel[0]) setImage(d.replace, sel[0].url); });
       return;
