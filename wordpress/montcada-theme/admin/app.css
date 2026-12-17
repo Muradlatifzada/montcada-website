@@ -205,3 +205,4 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 .mc-cardrow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 @media(max-width:900px){.mc-cardrow-grid{grid-template-columns:1fr}}
 .mc-cardstate{width:auto;padding:5px 8px;font-size:13px}
+.mc-proj-sec{margin:10px 0 4px;max-width:280px}

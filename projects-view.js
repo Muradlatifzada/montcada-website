@@ -2,7 +2,10 @@
    layihələr səhifəsində isə bütün şəkil və videolar. */
 (function () {
   var ITEMS = window.MONTCADA_DECKING_PROJECTS || [];
+  // Ana səhifə: bütün bölmələrin layihələri (qarışıq sırada).
+  var LISTS = { decking: ITEMS, all: window.MONTCADA_ALL_PROJECTS || [] };
   var PAGE = "decking-layiheler.html";
+  var SPEED = (window.MC_SPEED && Number(window.MC_SPEED.projects)) || 5; // saniyə
 
   function lang() {
     var l = document.documentElement.lang;
@@ -123,7 +126,8 @@
   document.addEventListener("click", function (e) {
     var el = e.target.closest && e.target.closest("[data-lb]");
     if (!el || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var item = ITEMS[Number(el.dataset.lb)];
+    var ref = String(el.dataset.lb).split(":");
+    var item = ref.length > 1 ? (LISTS[ref[0]] || [])[Number(ref[1])] : ITEMS[Number(ref[0])];
     if (!item) return;
     e.preventDefault();
     lbOpen(item);
@@ -134,12 +138,25 @@
     var track = box.querySelector(".pc-track");
     var prev = box.querySelector(".pc-arrow.prev");
     var next = box.querySelector(".pc-arrow.next");
-    var list = ITEMS.filter(function (i) { return thumb(i); });
+    var src = box.dataset.source || "decking";
+    var all = LISTS[src] || [];
+    var list = all.filter(function (i) { return thumb(i); });
+    if (!list.length) return;
+    // Ana səhifədə layihə varsa statik nümunə şəkilləri gizlədilir.
+    box.hidden = false;
+    var grid = box.parentNode.querySelector(".project-grid");
+    if (src === "all" && grid) grid.hidden = true;
 
+    function sectionLabel(item) {
+      if (src !== "all" || !item.section) return "";
+      return '<span class="pc-section">' + esc(t("sections." + item.section, item.sectionLabel ? txt(item.sectionLabel) : item.section)) + "</span>";
+    }
     function draw() {
       track.innerHTML = list.map(function (item) {
-        return '<div class="pc-cell"><a class="pc-item" data-lb="' + ITEMS.indexOf(item) + '" href="' + PAGE + '#layihe-' + (ITEMS.indexOf(item) + 1) + '"><img loading="lazy" src="' + esc(thumb(item)) +
-          '" alt="' + esc(txt(item.title)) + '">' + (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + countBadge(item) + "</a>" +
+        var i = all.indexOf(item);
+        var href = item.section && item.section !== "decking" ? "#" : PAGE + "#layihe-" + ((item.n || i + 1));
+        return '<div class="pc-cell"><a class="pc-item" data-lb="' + src + ":" + i + '" href="' + href + '"><img loading="lazy" src="' + esc(thumb(item)) +
+          '" alt="' + esc(txt(item.title)) + '">' + (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + sectionLabel(item) + countBadge(item) + "</a>" +
           productLinks(item) + "</div>";
       }).join("");
     }
@@ -169,6 +186,26 @@
     document.addEventListener("siteLanguageChanged", labels);
     update();
     window.addEventListener("load", update);
+
+    // Avtomatik sürüşmə (admin paneldə sürət saniyə ilə təyin olunur). Siçan üstündə olanda,
+    // toxunanda və ya şəkil baxışı açıq olanda dayanır; sona çatanda əvvələ qayıdır.
+    var paused = false, resumeT = null;
+    function pause(ms) {
+      paused = true; clearTimeout(resumeT);
+      if (ms) resumeT = setTimeout(function () { paused = false; }, ms);
+    }
+    box.addEventListener("mouseenter", function () { pause(); });
+    box.addEventListener("mouseleave", function () { paused = false; });
+    box.addEventListener("touchstart", function () { pause(SPEED * 2000); }, { passive: true });
+    box.addEventListener("focusin", function () { pause(); });
+    box.addEventListener("focusout", function () { paused = false; });
+    if (SPEED > 0) setInterval(function () {
+      if (paused || document.hidden || (lb && !lb.hidden)) return;
+      if (track.scrollWidth <= track.clientWidth + 4) return;
+      var atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      if (atEnd) track.scrollTo({ left: 0, behavior: "smooth" });
+      else track.scrollBy({ left: step(), behavior: "smooth" });
+    }, SPEED * 1000);
   }
 
   // ---- Layihələr səhifəsi: bütün şəkil və videolar ----
@@ -179,7 +216,7 @@
       if (empty) empty.hidden = true;
       box.innerHTML = ITEMS.map(function (item, idx) {
         var title = txt(item.title);
-        var media = '<button type="button" class="pg-open" data-lb="' + idx + '" aria-label="' + esc(title || t("decking.projectsTitle", "Layihə")) + '">' +
+        var media = '<button type="button" class="pg-open" data-lb="decking:' + idx + '" aria-label="' + esc(title || t("decking.projectsTitle", "Layihə")) + '">' +
           '<img loading="lazy" src="' + esc(thumb(item) || item.src) + '" alt="' + esc(title) + '">' +
           (item.type === "video" ? '<span class="pc-play">▶</span>' : "") + countBadge(item) + "</button>";
         return '<figure class="pg-item" id="layihe-' + (idx + 1) + '">' + media + (title ? "<figcaption>" + esc(title) + "</figcaption>" : "") + productLinks(item) + "</figure>";

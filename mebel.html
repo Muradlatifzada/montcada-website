@@ -85,7 +85,7 @@ let content=defaultContent,current=0,timer;
 slides.forEach((s,i)=>{const d=document.createElement("button");d.className="dot"+(i===0?" active":"");d.type="button";d.setAttribute("aria-label","Slayd "+(i+1));d.addEventListener("click",()=>show(i,true));dotsBox.appendChild(d)});
 const dots=[...dotsBox.children];
 function show(i,manual=false){current=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.classList.toggle("active",n===current));dots.forEach((d,n)=>d.classList.toggle("active",n===current));title.innerHTML=content[current][0];desc.textContent=content[current][1];if(manual)reset()}
-function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),10000)}
+function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),((window.MC_SPEED&&MC_SPEED.hero)||10)*1000)}
 function applyFurnitureLanguage(translations){
   const furniture=translations && translations.furniture;
   if(!furniture || !Array.isArray(furniture.slides)) return;

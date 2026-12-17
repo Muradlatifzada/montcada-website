@@ -159,7 +159,7 @@ function showSlide(index) {
 function resetTimer() {
     clearInterval(timer);
 
-    timer = setInterval(() => showSlide(current + 1), 10000);
+    timer = setInterval(() => showSlide(current + 1), ((window.MC_SPEED && MC_SPEED.hero) || 10) * 1000);
 }
 
 document.getElementById("prev").addEventListener("click", () => showSlide(current - 1));

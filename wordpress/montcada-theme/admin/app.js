@@ -567,6 +567,10 @@
               return '<span class="mc-proj-th"><img src="' + esc(u) + '" alt=""><button type="button" data-pgrm="' + i + ":" + j + '" aria-label="Sil">×</button></span>';
             }).join("") +
             '<button type="button" class="mc-btn small" data-pgadd="' + i + '">+ Bu layihəyə şəkil əlavə et</button></div></div>' +
+          '<div class="mc-proj-sec"><span class="mc-label">Bölmə</span><select class="mc-input" data-psec="' + i + '">' +
+            (S.data.sections || []).map(function (sec) {
+              return '<option value="' + esc(sec.id) + '"' + ((it.section || "decking") === sec.id ? " selected" : "") + ">" + esc(label(sec.labelKey) || sec.id) + "</option>";
+            }).join("") + "</select></div>" +
           projProducts(it, i) +
           '<div class="mc-proj-actions">' +
             '<button type="button" class="mc-icon" data-pmove="' + i + ':-1" aria-label="Yuxarı">↑</button>' +
@@ -576,7 +580,7 @@
             '<button type="button" class="mc-link danger" data-prm="' + i + '">Sil</button>' +
           "</div></div></div>";
     }).join("");
-    return '<div class="mc-head"><div><div class="mc-crumb">Layihələr</div><h1>Decking layihələri</h1></div>' +
+    return '<div class="mc-head"><div><div class="mc-crumb">Layihələr</div><h1>Layihələr</h1></div>' +
         '<button type="button" class="mc-btn gold" data-save-projects>Yadda saxla</button></div>' +
       '<section class="mc-card"><p class="mc-hint">Bu şəkil və videolar Decking səhifəsindəki “Həyata keçirdiyimiz layihələr” slayderində və layihələr səhifəsində görünür. Sıranı oxlarla dəyiş.</p>' +
         '<div class="mc-proj-add"><button type="button" class="mc-btn" data-padd="image">+ Yeni layihə (şəkillər)</button><button type="button" class="mc-btn" data-padd="video">+ Video əlavə et</button></div>' +
@@ -607,6 +611,9 @@
   function readProjects() {
     root.querySelectorAll("[data-ptitle]").forEach(function (el) {
       S.projects[Number(el.dataset.ptitle)].title[el.dataset.plang] = el.value;
+    });
+    root.querySelectorAll("[data-psec]").forEach(function (el) {
+      S.projects[Number(el.dataset.psec)].section = el.value;
     });
   }
 
@@ -646,6 +653,12 @@
           f("phone1", "Telefon 1", s.phone1) +
           f("phone2", "Telefon 2", s.phone2) +
           f("map_url", "Xəritə linki", s.map_url, "", "span2") +
+        "</div></section>" +
+        '<section class="mc-card"><h2>Slayd sürəti</h2>' +
+          '<p class="mc-hint">Bütün səhifələrdə keçid vaxtı (saniyə). Layihə karuseli üçün 0 yazsanız, avtomatik sürüşmə dayanır.</p>' +
+          '<div class="mc-grid2">' +
+            f("hero_speed", "Yuxarıdakı böyük slaydlar (saniyə)", s.hero_speed, ' type="number" min="2" max="60" step="1"') +
+            f("project_speed", "Layihə karuselləri (saniyə)", s.project_speed, ' type="number" min="0" max="60" step="1"') +
         "</div></section>" +
         colorsCard() +
         '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +

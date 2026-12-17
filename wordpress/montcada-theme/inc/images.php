@@ -11,7 +11,7 @@ function mc_image_overrides() {
 
 /** Məlumatı admin paneldən gələn fayllar (onlardakı şəkillər ayrıca idarə olunur). */
 function mc_generated_files() {
-	return array( 'translations.js', 'mc-config.js', 'products-data.js', 'decking-products.js', 'wall-panels-products.js', 'decking-projects.js', 'contacts.js' );
+	return array( 'translations.js', 'mc-config.js', 'products-data.js', 'decking-products.js', 'wall-panels-products.js', 'decking-projects.js', 'all-projects.js', 'contacts.js' );
 }
 
 /** Saytın mətn faylları (html, js, css). */

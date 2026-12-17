@@ -39,7 +39,15 @@ function mc_generated_content( $file ) {
 			if ( ! is_array( $projects ) ) {
 				return null;
 			}
-			return $head . 'window.MONTCADA_DECKING_PROJECTS = ' . mc_js_json( mc_projects_with_products( $projects ) ) . ";\n";
+			$decking = array_values( array_filter( $projects, function ( $it ) { return 'decking' === ( $it['section'] ?? 'decking' ); } ) );
+			return $head . 'window.MONTCADA_DECKING_PROJECTS = ' . mc_js_json( mc_projects_with_products( $decking ) ) . ";\n";
+
+		case 'all-projects.js':
+			$projects = get_option( 'mc_projects' );
+			if ( ! is_array( $projects ) ) {
+				$projects = mc_projects_for_admin(); // hələ saxlanmayıbsa: saytdakı nümunə layihələr
+			}
+			return $head . 'window.MONTCADA_ALL_PROJECTS = ' . mc_js_json( mc_projects_mixed( $projects ) ) . ";\n";
 
 		case 'contacts.js':
 			$src = file_get_contents( MC_SITE_DIR . '/contacts.js' );
@@ -175,7 +183,8 @@ function mc_products_with_projects( $products ) {
 		return $products;
 	}
 	$used = array();
-	foreach ( array_values( $projects ) as $i => $it ) {
+	$projects = array_values( array_filter( $projects, function ( $it ) { return 'decking' === ( $it['section'] ?? 'decking' ); } ) );
+	foreach ( $projects as $i => $it ) {
 		foreach ( (array) ( $it['products'] ?? array() ) as $id ) {
 			$used[ (int) $id ][] = array(
 				'n'     => $i + 1,
@@ -191,4 +200,39 @@ function mc_products_with_projects( $products ) {
 	}
 	unset( $p );
 	return $products;
+}
+
+/**
+ * Ana səhifə üçün: bütün bölmələrin layihələri növbə ilə qarışdırılır
+ * (decking, mebel, parket, ... sonra yenə decking, mebel ...).
+ */
+function mc_projects_mixed( $projects ) {
+	$texts  = mc_texts();
+	$labels = array();
+	foreach ( mc_base_config()['sections'] as $sec ) {
+		foreach ( mc_langs() as $l ) {
+			$labels[ $sec['id'] ][ $l ] = (string) ( mc_flatten( $texts[ $l ] ?? array() )[ $sec['labelKey'] ] ?? $sec['id'] );
+		}
+	}
+	$groups = array();
+	$dn     = 0;
+	foreach ( mc_projects_with_products( array_values( $projects ) ) as $it ) {
+		$sec = $it['section'] ?? 'decking';
+		if ( 'decking' === $sec ) {
+			$it['n'] = ++$dn; // decking layihələr səhifəsindəki nömrə (#layihe-N)
+		}
+		$it['section']      = $sec;
+		$it['sectionLabel'] = $labels[ $sec ] ?? null;
+		$groups[ $sec ][]   = $it;
+	}
+	$out = array();
+	while ( $groups ) {
+		foreach ( array_keys( $groups ) as $k ) {
+			$out[] = array_shift( $groups[ $k ] );
+			if ( ! $groups[ $k ] ) {
+				unset( $groups[ $k ] );
+			}
+		}
+	}
+	return $out;
 }

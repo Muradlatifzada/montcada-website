@@ -108,7 +108,7 @@
 const slides=[...document.querySelectorAll('.hero-img')],dotsBox=document.getElementById('heroDots');let current=0,timer;
 slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i===0?' active':'');d.setAttribute('aria-label',`Slayd ${i+1}`);d.addEventListener('click',()=>show(i,true));dotsBox.appendChild(d)});
 function show(i,manual=false){slides[current].classList.remove('active');dotsBox.children[current].classList.remove('active');current=(i+slides.length)%slides.length;slides[current].classList.add('active');dotsBox.children[current].classList.add('active');if(manual)reset()}
-function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),10000)}
+function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),((window.MC_SPEED&&MC_SPEED.hero)||10)*1000)}
 document.getElementById('prev').onclick=()=>show(current-1,true);document.getElementById('next').onclick=()=>show(current+1,true);reset();
 
 function updateParketTextNodes(translations) {

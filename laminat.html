@@ -102,7 +102,7 @@ const slides=[...document.querySelectorAll("#heroImages img")],dotsBox=document.
 slides.forEach((s,i)=>{const b=document.createElement("button");b.className="dot"+(i===0?" active":"");b.type="button";b.setAttribute("aria-label","Slayd "+(i+1));b.addEventListener("click",()=>show(i));dotsBox.appendChild(b)});
 const dots=[...dotsBox.children];
 function show(i){slides[current].classList.remove("active");dots[current].classList.remove("active");current=(i+slides.length)%slides.length;slides[current].classList.add("active");dots[current].classList.add("active");reset()}
-function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),10000)}
+function reset(){clearInterval(timer);timer=setInterval(()=>show(current+1),((window.MC_SPEED&&MC_SPEED.hero)||10)*1000)}
 document.getElementById("prev").addEventListener("click",()=>show(current-1));document.getElementById("next").addEventListener("click",()=>show(current+1));reset();
 
 function updateLaminatTextNodes(translations) {

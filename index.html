@@ -192,7 +192,13 @@
    <h2 data-i18n="home.ourProjects">Layihələrimiz</h2>
   </div>
 
-  <a class="text-link" href="#contact" data-i18n="home.viewAllProjects">Bütün layihələr →</a>
+  <a class="text-link" href="decking-layiheler.html" data-i18n="home.viewAllProjects">Bütün layihələr →</a>
+ </div>
+
+ <div class="project-carousel pc-home" data-source="all" hidden>
+  <button class="pc-arrow prev" type="button" aria-label="Əvvəlki layihə" hidden>‹</button>
+  <div class="pc-track"></div>
+  <button class="pc-arrow next" type="button" aria-label="Növbəti layihə">›</button>
  </div>
 
  <div class="project-grid">
@@ -420,7 +426,7 @@ function resetHeroTimer(){
 
  heroTimer=setInterval(()=>{
   goHero(heroIndex+1);
- },10000);
+ },((window.MC_SPEED&&MC_SPEED.hero)||10)*1000);
 
 }
 
@@ -460,6 +466,8 @@ resetHeroTimer();
 
 </script>
 
+<script src="all-projects.js"></script>
+<script src="projects-view.js"></script>
 <script src="translations.js"></script>
 <script src="contacts.js"></script>
 <script src="header.js"></script>

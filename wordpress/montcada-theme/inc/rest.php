@@ -141,6 +141,8 @@ function mc_rest_projects( WP_REST_Request $r ) {
 			'products' => array_values( array_unique( array_filter( array_map( 'intval', (array) ( $it['products'] ?? array() ) ) ) ) ),
 			// Layihənin əlavə şəkilləri (albom): örtük şəkli + bunlar.
 			'gallery'  => array_values( array_filter( array_map( 'esc_url_raw', (array) ( $it['gallery'] ?? array() ) ) ) ),
+			// Layihənin bölməsi (decking, mebel, parket...).
+			'section'  => sanitize_key( $it['section'] ?? 'decking' ) ?: 'decking',
 		);
 	}
 	update_option( 'mc_projects', $items, false );
@@ -179,6 +181,11 @@ function mc_rest_settings( WP_REST_Request $r ) {
 	foreach ( array( 'whatsapp', 'phone1', 'phone2', 'email' ) as $k ) {
 		if ( isset( $p[ $k ] ) ) {
 			$saved[ $k ] = sanitize_text_field( $p[ $k ] );
+		}
+	}
+	foreach ( array( 'hero_speed' => array( 2, 60 ), 'project_speed' => array( 0, 60 ) ) as $k => $lim ) {
+		if ( isset( $p[ $k ] ) && '' !== $p[ $k ] ) {
+			$saved[ $k ] = max( $lim[0], min( $lim[1], (float) $p[ $k ] ) );
 		}
 	}
 	if ( isset( $p['map_url'] ) ) {
