@@ -197,3 +197,10 @@ body.toplevel_page_montcada .notice, body.toplevel_page_montcada .update-nag { m
 .mc-proj-th{position:relative;width:74px;height:56px;border-radius:6px;overflow:hidden;border:1px solid #c5a36a55}
 .mc-proj-th img{width:100%;height:100%;object-fit:cover;display:block}
 .mc-proj-th button{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000b;color:#fff;cursor:pointer;line-height:1}
+.mc-cardrows{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.mc-cardrow{border:1px solid #c5a36a44;border-radius:8px;padding:10px 12px}
+.mc-cardrow.is-hidden{opacity:.55}
+.mc-cardrow-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.mc-cardrow-head span{color:#c5a36a;font-size:12px;margin-right:auto}
+.mc-cardrow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.mc-cardrow-grid{grid-template-columns:1fr}}

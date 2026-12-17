@@ -217,7 +217,8 @@ window.MONTCADA_TRANSLATIONS = {
       "prevProject": "Əvvəlki layihə",
       "nextProject": "Növbəti layihə",
       "height": "Hündürlük",
-      "width": "En"
+      "width": "En",
+      "accessoriesDescription": "Profil, künc və bərkidici elementlər"
     },
     "wallPanels": {
       "title": "MONTCADA | Divar panelləri",
@@ -812,7 +813,8 @@ window.MONTCADA_TRANSLATIONS = {
       "prevProject": "Предыдущий проект",
       "nextProject": "Следующий проект",
       "height": "Высота",
-      "width": "Ширина"
+      "width": "Ширина",
+      "accessoriesDescription": "Профили, уголки и крепёж"
     },
     "wallPanels": {
       "title": "MONTCADA | Стеновые панели",
@@ -1407,7 +1409,8 @@ window.MONTCADA_TRANSLATIONS = {
       "prevProject": "Previous project",
       "nextProject": "Next project",
       "height": "Height",
-      "width": "Width"
+      "width": "Width",
+      "accessoriesDescription": "Profiles, corners and fasteners"
     },
     "wallPanels": {
       "title": "MONTCADA | Wall Panels",

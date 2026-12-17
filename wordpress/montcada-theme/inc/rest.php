@@ -29,6 +29,7 @@ function mc_register_routes() {
 	$route( '/images', 'POST', 'mc_rest_images' );
 	$route( '/projects', 'POST', 'mc_rest_projects' );
 	$route( '/colors', 'POST', 'mc_rest_colors' );
+	$route( '/cards', 'POST', 'mc_rest_cards' );
 	$route( '/settings', 'POST', 'mc_rest_settings' );
 	$route( '/translate-test', 'POST', 'mc_rest_translate_test' );
 }
@@ -73,6 +74,7 @@ function mc_rest_bootstrap() {
 		'texts'     => mc_texts_for_admin(),
 		'images'    => mc_scan_images(),
 		'projects'  => mc_projects_for_admin(),
+		'cards'     => mc_cards_for_admin(),
 		'settings'  => mc_public_settings(),
 		'siteUrl'   => home_url( '/' ),
 	);
@@ -197,4 +199,32 @@ function mc_rest_translate_test() {
 		return new WP_REST_Response( array( 'message' => $res->get_error_message() ), 400 );
 	}
 	return array( 'ok' => true, 'sample' => $res[0] );
+}
+
+/** Səhifə kartlarının adı, təsviri, sırası və görünməsi. */
+function mc_rest_cards( WP_REST_Request $r ) {
+	$p     = $r->get_json_params();
+	$page  = sanitize_file_name( $p['page'] ?? '' );
+	if ( ! in_array( $page, mc_card_pages(), true ) ) {
+		return new WP_Error( 'mc_bad_page', 'Səhifə tapılmadı.', array( 'status' => 400 ) );
+	}
+	$list = array();
+	foreach ( (array) ( $p['cards'] ?? array() ) as $c ) {
+		$href = sanitize_text_field( $c['href'] ?? '' );
+		if ( '' === $href ) {
+			continue;
+		}
+		$list[] = array(
+			'href'   => $href,
+			'title'  => mc_clean_i18n( $c['title'] ?? array() ),
+			'desc'   => mc_clean_i18n( $c['desc'] ?? array() ),
+			'hidden' => ! empty( $c['hidden'] ),
+		);
+	}
+	$all          = get_option( 'mc_cards', array() );
+	$all          = is_array( $all ) ? $all : array();
+	$all[ $page ] = $list;
+	update_option( 'mc_cards', $all, false );
+	mc_bump_version();
+	return array( 'cards' => mc_cards_for_admin() );
 }

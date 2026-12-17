@@ -496,10 +496,46 @@
           return '<button type="button" data-ifile="' + esc(f) + '" class="' + (f === S.imageFile ? "on" : "") + '">' + esc(fileName(f)) + "</button>";
         }).join("") + "</nav>" +
         '<div class="mc-imggroups">' +
+          cardsEditor(S.imageFile) +
           '<p class="mc-hint">“Şəkli dəyiş” bas və yeni şəkli yüklə — dərhal saytda görünür. Məhsul və layihə şəkilləri öz bölmələrindədir.</p>' +
           groupsHtml +
         "</div>" +
       "</div>";
+  }
+
+  // Səhifə kartlarının adı, təsviri (3 dildə), sırası və gizlədilməsi.
+  function cardsEditor(page) {
+    var list = (S.data.cards || {})[page];
+    if (!list || !list.length) return "";
+    var rows = list.map(function (c, i) {
+      var inp = function (f, l, ph) {
+        return '<input class="mc-input" data-kf="' + f + "." + l + '" placeholder="' + ph + " " + l.toUpperCase() + '" value="' + esc((c[f] || {})[l] || "") + '">';
+      };
+      return '<div class="mc-cardrow' + (c.hidden ? " is-hidden" : "") + '" data-href="' + esc(c.href) + '">' +
+        '<div class="mc-cardrow-head"><b>' + (i + 1) + ".</b> <span>" + esc(c.href.replace(".html", "")) + "</span>" +
+          '<button type="button" class="mc-icon" data-kmove="' + i + ':-1" aria-label="Yuxarı"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
+          '<button type="button" class="mc-icon" data-kmove="' + i + ':1" aria-label="Aşağı"' + (i === list.length - 1 ? " disabled" : "") + ">↓</button>" +
+          '<label class="mc-radio"><input type="checkbox" data-kf="hidden"' + (c.hidden ? " checked" : "") + "> Gizlət</label></div>" +
+        '<div class="mc-cardrow-grid">' + ["az", "ru", "en"].map(function (l) { return inp("title", l, "Ad"); }).join("") +
+          ["az", "ru", "en"].map(function (l) { return inp("desc", l, "Təsvir"); }).join("") + "</div></div>";
+    }).join("");
+    return '<section class="mc-card"><div class="mc-card-head"><h2>Kartlar: ad, təsvir və sıra</h2>' +
+      '<button type="button" class="mc-btn small gold" data-save-cards="' + esc(page) + '">Kartları yadda saxla</button></div>' +
+      '<p class="mc-hint">Kartın adını və altındakı qısa yazını 3 dildə dəyişin, oxlarla sıranı dəyişin. “Gizlət” işarələnən kart saytda görünmür. Kartın şəkli aşağıdakı “Kart şəkilləri” bölməsindən dəyişdirilir.</p>' +
+      '<div class="mc-cardrows">' + rows + "</div></section>";
+  }
+  function readCards(page) {
+    var list = S.data.cards[page];
+    root.querySelectorAll(".mc-cardrow").forEach(function (row, i) {
+      var c = list[i];
+      row.querySelectorAll("[data-kf]").forEach(function (el) {
+        if (el.dataset.kf === "hidden") { c.hidden = el.checked; return; }
+        var p = el.dataset.kf.split(".");
+        c[p[0]] = c[p[0]] || {};
+        c[p[0]][p[1]] = el.value.trim();
+      });
+    });
+    return list;
   }
 
   function setImage(key, url) {
@@ -839,6 +875,20 @@
       return;
     }
     // Parametrlər
+    if (d.kmove !== undefined) {
+      var km = d.kmove.split(":"), kl = readCards(S.imageFile), ki = Number(km[0]), kj = ki + Number(km[1]);
+      var tmp = kl[ki]; kl[ki] = kl[kj]; kl[kj] = tmp;
+      render();
+      return;
+    }
+    if (d.saveCards !== undefined) {
+      var cl = readCards(d.saveCards);
+      busy(true);
+      api("cards", "POST", { page: d.saveCards, cards: cl }).then(function (r) {
+        busy(false); S.data.cards = r.cards; render(); toast("Kartlar yadda saxlandı");
+      }).catch(function (er) { busy(false); toast(er.message, "err"); });
+      return;
+    }
     if (t.hasAttribute("data-save-colors") || d.cdel !== undefined) {
       var list = [];
       root.querySelectorAll("[data-cid]").forEach(function (row) {
