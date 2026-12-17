@@ -468,20 +468,33 @@
       (auto ? "" : '<div class="mc-grid2"><div><span class="mc-label">RU</span>' + area("ru", false) + '</div><div><span class="mc-label">EN</span>' + area("en", false) + "</div></div>") +
       "</div>";
   }
-  function slideImages(file) {
-    return (S.data.images || []).filter(function (i) { return (i.page || i.file) === file && i.role === "slide"; });
+  // 9 yer: [{src, preview}] — boş yer src = "".
+  function slideSlots(file) {
+    return (S.data.slides && S.data.slides[file]) || [];
   }
-  function slideImg(i, n) {
-    if (!i) return '<div class="mc-slide-img empty">Şəkil yoxdur</div>';
-    return '<div class="mc-slide-img"><img loading="lazy" src="' + esc(i.override || i.preview) + '" alt="">' +
-      '<span class="mc-slide-no">' + n + "</span>" +
-      '<div class="mc-imgbtns"><button type="button" class="mc-btn small gold" data-replace="' + esc(i.key) + '">Şəkli dəyiş</button>' +
-      (i.override ? '<button type="button" class="mc-btn small" data-restore="' + esc(i.key) + '">Əvvəlkinə qaytar</button>' : "") + "</div></div>";
+  function slideImg(file, slot) {
+    var it = slideSlots(file)[slot] || {};
+    var n = slot + 1;
+    if (!it.src) {
+      return '<div class="mc-slide-img"><button type="button" class="mc-slide-add" data-sadd="' + slot + '">' +
+        '<span class="mc-slide-no">' + n + "</span><b>+</b>Şəkil əlavə et</button></div>";
+    }
+    return '<div class="mc-slide-img"><div class="mc-slide-pic"><img loading="lazy" src="' + esc(it.preview || it.src) + '" alt="">' +
+      '<span class="mc-slide-no">' + n + "</span></div>" +
+      '<div class="mc-imgbtns"><button type="button" class="mc-btn small gold" data-sadd="' + slot + '">Şəkli dəyiş</button>' +
+      '<button type="button" class="mc-btn small" data-sdel="' + slot + '">Sil</button></div></div>';
+  }
+  function saveSlides(file, slots, msg) {
+    busy(true);
+    api("slides", "POST", { file: file, slots: slots }).then(function (r) {
+      busy(false); S.data.slides = r.slides; render(); toast(msg);
+    }).catch(function (er) { busy(false); toast(er.message, "err"); });
   }
   function viewSlides() {
     if (!S.slidePage) S.slidePage = SLIDE_PAGES[0].file;
     var pg = SLIDE_PAGES.filter(function (x) { return x.file === S.slidePage; })[0] || SLIDE_PAGES[0];
-    var imgs = slideImages(pg.file);
+    var slots = slideSlots(pg.file);
+    var filled = slots.filter(function (x) { return x.src; }).length;
     var dirty = Object.keys(S.textDirty).length;
     var st = S.data.settings || {};
     var common = (pg.eyebrow ? slideField(pg.eyebrow, "Üstdəki kiçik yazı", false) : "") +
@@ -489,22 +502,21 @@
       (pg.buttons || []).map(function (k, n) { return slideField(k, "Düymə " + (n + 1), false); }).join("");
     var body;
     if (pg.per) {
-      var n = Math.max(pg.count || 0, imgs.length);
       var cards = [];
-      for (var i = 0; i < n; i++) {
+      for (var i = 0; i < 9; i++) {
+        var on = slots[i] && slots[i].src;
         var f = slideField(pg.title(i), "Böyük yazı (başlıq)", true) + slideField(pg.desc(i), "Kiçik yazı (izah)", false);
-        if (!f && !imgs[i]) continue;
-        cards.push('<section class="mc-card mc-slide"><h2>Slayd ' + (i + 1) + "</h2>" +
-          '<div class="mc-slide-row">' + slideImg(imgs[i], i + 1) + '<div class="mc-slide-texts">' + (f || '<p class="mc-hint">Bu slaydın yazısı yoxdur.</p>') + "</div></div></section>");
+        cards.push('<section class="mc-card mc-slide' + (on ? "" : " off") + '"><h2>Slayd ' + (i + 1) + (on ? "" : ' <span class="mc-status">boş yer — saytda görünmür</span>') + "</h2>" +
+          '<div class="mc-slide-row">' + slideImg(pg.file, i) + '<div class="mc-slide-texts">' + (f || '<p class="mc-hint">Bu slaydın yazısı yoxdur.</p>') + "</div></div></section>");
       }
-      body = '<p class="mc-hint mc-slide-hint">Bu səhifədə hər şəklin öz yazısı var — şəkil dəyişəndə yazı da dəyişir.</p>' +
+      body = '<p class="mc-hint mc-slide-hint">9 yer var. Saytda yalnız şəkli olan slaydlar görünür (indi: ' + filled + '). Hər yerin öz yazısı var — şəkil dəyişəndə yazı da dəyişir.</p>' +
         cards.join("") +
         (common ? '<section class="mc-card"><h2>Bütün slaydlarda eyni qalan yazılar</h2>' + common + "</section>" : "");
     } else {
-      body = '<p class="mc-hint mc-slide-hint">Bu səhifədə şəkillər dəyişir, yazı isə hamısında eynidir.</p>' +
-        '<section class="mc-card"><h2>Yazılar</h2>' + common + "</section>" +
-        '<section class="mc-card"><h2>Slayd şəkilləri (' + imgs.length + ")</h2>" +
-          '<div class="mc-slide-grid">' + imgs.map(function (im, k) { return slideImg(im, k + 1); }).join("") + "</div></section>";
+      body = '<section class="mc-card"><h2>Slayd şəkilləri (' + filled + " / 9)</h2>" +
+          '<p class="mc-hint">9 yer var. Neçə şəkil qoysanız, saytda o qədər slayd olur; bir şəkil olanda tək şəkil göstərilir. Yazı bütün şəkillərdə eynidir.</p>' +
+          '<div class="mc-slide-grid">' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { return slideImg(pg.file, k); }).join("") + "</div></section>" +
+        '<section class="mc-card"><h2>Yazılar</h2>' + common + "</section>";
     }
     return '<div class="mc-head"><div><div class="mc-crumb">Yuxarı slaydlar</div><h1>' + esc(pg.name) + "</h1></div>" +
         '<button type="button" class="mc-btn gold" data-save-texts' + (dirty ? "" : " disabled") + ">Yadda saxla" + (dirty ? " (" + dirty + ")" : "") + "</button></div>" +
@@ -608,6 +620,11 @@
     var groupsHtml = ROLES.map(function (r) {
       var list = shown.filter(function (i) { return (i.role || "other") === r[0]; });
       if (!list.length) return "";
+      if (r[0] === "slide" || (r[0] === "bg" && S.imageFile === "decking.html")) {
+        return '<section class="mc-card mc-imggroup"><div class="mc-card-head"><h2>' + esc(r[1]) + "</h2></div>" +
+          '<p class="mc-hint">Bu şəkillər indi <b>Yuxarı slaydlar</b> bölməsində idarə olunur (əlavə et, dəyiş, sil).</p>' +
+          '<button type="button" class="mc-btn small gold" data-go="slides" data-gopage="' + esc(S.imageFile) + '">Yuxarı slaydlara keç →</button></section>';
+      }
       return '<section class="mc-card mc-imggroup"><div class="mc-card-head"><h2>' + esc(r[1]) + " (" + list.length + ")</h2>" +
         (r[2] ? '<span class="mc-hint">' + esc(r[2]) + "</span>" : "") + "</div>" +
         '<div class="mc-imgs">' + list.map(function (i, n) { return card(i, list.length > 1 ? n + 1 : "", SHORT[r[0]]); }).join("") + "</div></section>";
@@ -844,6 +861,7 @@
       if ((S.view === "texts" || S.view === "slides") && Object.keys(S.textDirty).length && !confirm("Yadda saxlanmamış mətnlər var. Çıxılsın?")) return;
       if (d.go === "texts" || d.go === "slides") S.textDirty = {};
       if (d.go === "projects") S.projects = null;
+      if (d.gopage) S.slidePage = d.gopage;
       S.view = d.go; render(); window.scrollTo(0, 0); return;
     }
     // Məhsullar
@@ -928,6 +946,24 @@
     // Şəkillər
     if (d.ifile) { S.imageFile = d.ifile; render(); return; }
     if (d.spage) { S.slidePage = d.spage; render(); window.scrollTo(0, 0); return; }
+    if (d.sadd !== undefined || d.sdel !== undefined) {
+      var sfile = S.slidePage || "index.html";
+      var cur = slideSlots(sfile).map(function (x) { return x.src || ""; });
+      while (cur.length < 9) cur.push("");
+      if (d.sdel !== undefined) {
+        if (cur.filter(Boolean).length < 2) { toast("Ən azı bir şəkil qalmalıdır", "err"); return; }
+        if (!confirm("Bu slayd şəkli silinsin?")) return;
+        cur[Number(d.sdel)] = "";
+        saveSlides(sfile, cur, "Slayd silindi");
+        return;
+      }
+      media({ title: "Slayd şəkli seç" }, function (sel) {
+        if (!sel[0]) return;
+        cur[Number(d.sadd)] = sel[0].url;
+        saveSlides(sfile, cur, "Slayd şəkli yadda saxlandı");
+      });
+      return;
+    }
     if (t.hasAttribute("data-save-speed")) {
       var sp = {};
       root.querySelectorAll("[data-speed]").forEach(function (el) { sp[el.dataset.speed] = el.value; });

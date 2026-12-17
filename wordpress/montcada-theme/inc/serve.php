@@ -140,6 +140,7 @@ function mc_process_text( $path, $real ) {
 	if ( null === $content ) {
 		$content = file_get_contents( $real );
 		$content = mc_apply_image_overrides( $name, $content );
+		$content = mc_apply_slides( $name, $content );
 		if ( in_array( $name, mc_card_pages(), true ) ) {
 			$content = mc_apply_cards( $name, $content );
 		}

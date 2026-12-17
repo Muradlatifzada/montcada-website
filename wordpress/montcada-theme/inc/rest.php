@@ -27,6 +27,7 @@ function mc_register_routes() {
 	$route( '/order', 'POST', 'mc_rest_order' );
 	$route( '/texts', 'POST', 'mc_rest_texts' );
 	$route( '/images', 'POST', 'mc_rest_images' );
+	$route( '/slides', 'POST', 'mc_rest_slides' );
 	$route( '/projects', 'POST', 'mc_rest_projects' );
 	$route( '/colors', 'POST', 'mc_rest_colors' );
 	$route( '/cards', 'POST', 'mc_rest_cards' );
@@ -73,6 +74,7 @@ function mc_rest_bootstrap() {
 		'orderAuto' => mc_order_auto(),
 		'texts'     => mc_texts_for_admin(),
 		'images'    => mc_scan_images(),
+		'slides'    => mc_slides_for_admin(),
 		'projects'  => mc_projects_for_admin(),
 		'cards'     => mc_cards_for_admin(),
 		'settings'  => mc_public_settings(),
@@ -122,6 +124,15 @@ function mc_rest_images( WP_REST_Request $r ) {
 	}
 	mc_save_image_override( $key, (string) ( $p['url'] ?? '' ) );
 	return array( 'images' => mc_scan_images() );
+}
+
+function mc_rest_slides( WP_REST_Request $r ) {
+	$p   = (array) $r->get_json_params();
+	$res = mc_save_slides( (string) ( $p['file'] ?? '' ), (array) ( $p['slots'] ?? array() ) );
+	if ( is_wp_error( $res ) ) {
+		return new WP_REST_Response( array( 'message' => $res->get_error_message() ), 400 );
+	}
+	return array( 'slides' => mc_slides_for_admin() );
 }
 
 function mc_rest_projects( WP_REST_Request $r ) {
