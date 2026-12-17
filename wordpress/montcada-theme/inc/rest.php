@@ -39,6 +39,8 @@ function mc_public_settings() {
 	$s              = mc_settings();
 	$s['deepl_set'] = '' !== trim( $s['deepl_key'] );
 	$s['deepl_key'] = $s['deepl_set'] ? str_repeat( '•', 8 ) . substr( $s['deepl_key'], -4 ) : '';
+	$s['site_icon']     = (int) get_option( 'site_icon', 0 );
+	$s['site_icon_url'] = $s['site_icon'] ? (string) get_site_icon_url( 192 ) : '';
 	return $s;
 }
 
@@ -206,7 +208,15 @@ function mc_rest_settings( WP_REST_Request $r ) {
 	if ( isset( $p['deepl_key'] ) && false === strpos( $p['deepl_key'], '•' ) ) {
 		$saved['deepl_key'] = sanitize_text_field( $p['deepl_key'] );
 	}
+	unset( $saved['site_icon'], $saved['site_icon_url'] );
 	update_option( 'mc_settings', $saved, false );
+	// Sayt ikonu WordPress-in öz "site_icon" ayarına yazılır (favicon.ico da ona yönəlir).
+	if ( isset( $p['site_icon'] ) ) {
+		$id = absint( $p['site_icon'] );
+		if ( ! $id || wp_attachment_is_image( $id ) ) {
+			update_option( 'site_icon', $id );
+		}
+	}
 	mc_bump_version();
 	return array( 'settings' => mc_public_settings() );
 }

@@ -238,3 +238,6 @@ textarea.mc-big { font-size: 20px; font-family: Georgia, "Times New Roman", seri
 .mc-slide-add { width: 100%; aspect-ratio: 16/10; border: 2px dashed #c9a96e; border-radius: 8px; background: #c9a96e14; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; position: relative; }
 .mc-slide-add b { font-size: 34px; line-height: 1; color: #c9a96e; }
 .mc-slide-add:hover { background: #c9a96e2b; }
+.mc-icon-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.mc-icon-prev { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #fff; border: 1px solid #0002; }
+.mc-icon-prev.empty { display: grid; place-items: center; font: 700 28px Georgia, serif; color: #555; }

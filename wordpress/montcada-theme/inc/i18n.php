@@ -132,7 +132,7 @@ function mc_localize_html( $html, $name, $lang, $query = '' ) {
 
 	// 5) Dil məlumatı JS üçün + Google üçün hreflang/canonical.
 	$st    = mc_settings();
-	$head  = '<script>window.MC_SPEED=' . wp_json_encode( array( 'hero' => (float) $st['hero_speed'], 'projects' => (float) $st['project_speed'] ) ) . ';window.MC_LANG=' . wp_json_encode( $lang ) . ';window.MC_ROOT=' . wp_json_encode( mc_root_path() ) . ';window.MC_LANGS=' . wp_json_encode( mc_langs() ) . ';</script>' . "\n";
+	$head  = mc_favicon_links() . '<script>window.MC_SPEED=' . wp_json_encode( array( 'hero' => (float) $st['hero_speed'], 'projects' => (float) $st['project_speed'] ) ) . ';window.MC_LANG=' . wp_json_encode( $lang ) . ';window.MC_ROOT=' . wp_json_encode( mc_root_path() ) . ';window.MC_LANGS=' . wp_json_encode( mc_langs() ) . ';</script>' . "\n";
 	$links = '';
 	if ( 'mehsul.html' !== $name || '' !== $query ) {
 		foreach ( mc_langs() as $l ) {
@@ -246,4 +246,17 @@ function mc_defer_hero_images( $html ) {
 		. 'document.querySelectorAll("[data-bg]").forEach(function(d){d.style.backgroundImage=d.getAttribute("data-bg");d.removeAttribute("data-bg");});'
 		. '},600);});</script>' . "\n";
 	return preg_replace( '~</body>~i', $js . '</body>', $html, 1 );
+}
+
+/** Brauzer vərəqindəki və Google-dakı kiçik ikon (favicon). Admin → Parametrlər → Sayt ikonu. */
+function mc_favicon_links() {
+	if ( ! function_exists( 'has_site_icon' ) || ! has_site_icon() ) {
+		return '';
+	}
+	$out = '';
+	foreach ( array( 32, 192 ) as $size ) {
+		$out .= '<link rel="icon" href="' . esc_url( get_site_icon_url( $size ) ) . '" sizes="' . $size . 'x' . $size . '">' . "\n";
+	}
+	$out .= '<link rel="apple-touch-icon" href="' . esc_url( get_site_icon_url( 180 ) ) . '">' . "\n";
+	return $out;
 }

@@ -794,6 +794,13 @@
           f("map_url", "Xəritə linki", s.map_url, "", "span2") +
         "</div></section>" +
         '<section class="mc-card"><h2>Slayd sürəti</h2><p class="mc-hint">Slaydların sürəti indi <b>Yuxarı slaydlar</b> bölməsindədir.</p></section>' +
+        '<section class="mc-card"><h2>Sayt ikonu (brauzer vərəqindəki kiçik loqo)</h2>' +
+          '<p class="mc-hint">Brauzer vərəqində, telefonda saytı ana ekrana əlavə edəndə və Google axtarışında saytın yanında görünən kiçik şəkil. Kvadrat şəkil seçin (ən azı 512×512 piksel, PNG yaxşıdır). Loqonun yalnız işarəsini (yazısız) seçmək daha yaxşı görünür.</p>' +
+          '<div class="mc-icon-row">' +
+            (s.site_icon_url ? '<img class="mc-icon-prev" src="' + esc(s.site_icon_url) + '" alt="">' : '<div class="mc-icon-prev empty">W</div>') +
+            '<button type="button" class="mc-btn gold" data-site-icon>' + (s.site_icon ? "İkonu dəyiş" : "İkon seç") + "</button>" +
+            (s.site_icon ? '<button type="button" class="mc-btn" data-site-icon-del>Sil</button>' : "") +
+          "</div></section>" +
         colorsCard() +
         '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +
           '<p class="mc-hint">Sahə boş qalsa, pulsuz tərcümə (MyMemory) işləyir: açar lazım deyil, gündə təxminən 50 000 simvol. Daha keyfiyyətli tərcümə üçün Google (AIza…) və ya DeepL açarı yaza bilərsiniz. Qeyd: DeepL Rusiyadakı serverlərdə işləmir.</p>' +
@@ -1082,6 +1089,21 @@
       api("colors", "POST", { colors: list }).then(function (r) {
         busy(false); S.data.colors = r.colors; render(); toast(d.cdel !== undefined ? "Rəng silindi" : "Rənglər yadda saxlandı");
       }).catch(function (er) { busy(false); toast(er.message, "err"); });
+      return;
+    }
+    if (t.hasAttribute("data-site-icon") || t.hasAttribute("data-site-icon-del")) {
+      var setIcon = function (id) {
+        busy(true);
+        api("settings", "POST", { site_icon: id }).then(function (r) {
+          busy(false); S.data.settings = r.settings; render(); toast(id ? "Sayt ikonu yadda saxlandı" : "Sayt ikonu silindi");
+        }).catch(function (er) { busy(false); toast(er.message, "err"); });
+      };
+      if (t.hasAttribute("data-site-icon-del")) { if (confirm("Sayt ikonu silinsin?")) setIcon(0); return; }
+      media({ title: "Sayt ikonu seç (kvadrat şəkil)" }, function (sel) {
+        if (!sel[0]) return;
+        if (sel[0].width && sel[0].height && Math.abs(sel[0].width - sel[0].height) > 4) toast("Diqqət: şəkil kvadrat deyil, ikon kəsik görünə bilər.", "warn");
+        setIcon(sel[0].id);
+      });
       return;
     }
     if (t.hasAttribute("data-save-settings")) {
