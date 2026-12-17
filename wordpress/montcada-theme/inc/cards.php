@@ -11,24 +11,63 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Kartları redaktə olunan səhifələr. */
 function mc_card_pages() {
-	return array( 'decking.html' );
+	static $pages = null;
+	if ( null === $pages ) {
+		$pages = array();
+		foreach ( (array) glob( MC_SITE_DIR . '/*.html' ) as $f ) {
+			if ( preg_match( mc_card_regex(), (string) file_get_contents( $f ) ) ) {
+				$pages[] = basename( $f );
+			}
+		}
+	}
+	return $pages;
+}
+
+/** Kart bloku: <a class="collection-card|card|category-card|category" [id] href="...">...</a> */
+function mc_card_regex() {
+	return '~<a class="(collection-card|card|category-card|category)"((?:\s+id="[^"]*")?)\s+href="([^"]+)">(.*?)</a>\s*~s';
+}
+
+/** Kart növünə görə ad və təsvir elementləri. */
+function mc_card_parts( $class ) {
+	switch ( $class ) {
+		case 'collection-card':
+			return array( '~<strong[^>]*>(.*?)</strong>~s', '~<small[^>]*>(.*?)</small>~s' );
+		case 'card':
+			return array( '~<strong[^>]*>(.*?)</strong>~s', '~<span data-i18n="[^"]*"[^>]*>(.*?)</span>~s' );
+		case 'category':
+			return array( '~<h3[^>]*>(.*?)</h3>~s', '~<span data-i18n="[^"]*"[^>]*>(.*?)</span>~s' );
+		default: // category-card
+			return array( '~<span data-i18n="[^"]*"[^>]*>(.*?)</span>~s', null );
+	}
 }
 
 /** HTML-dən kart bloklarını tapır: href → [html, title, descKey, desc]. */
 function mc_parse_cards( $html ) {
 	$cards = array();
-	if ( preg_match_all( '~<a class="collection-card" href="([^"]+)">.*?</a>\s*~s', $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
+	if ( preg_match_all( mc_card_regex(), $html, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE ) ) {
 		foreach ( $m as $mm ) {
 			$block = $mm[0][0];
-			preg_match( '~<strong>(.*?)</strong>~s', $block, $t );
-			preg_match( '~<small(?:\s+data-i18n="([^"]+)")?>(.*?)</small>~s', $block, $d );
+			list( $tre, $dre ) = mc_card_parts( $mm[1][0] );
+			$title = $desc = $tkey = $dkey = '';
+			if ( preg_match( $tre, $block, $t ) ) {
+				$title = trim( wp_strip_all_tags( $t[1] ) );
+				$tkey  = preg_match( '~data-i18n="([^"]+)"~', $t[0], $k ) ? $k[1] : '';
+			}
+			if ( $dre && preg_match( $dre, $block, $d ) ) {
+				$desc = trim( wp_strip_all_tags( $d[1] ) );
+				$dkey = preg_match( '~data-i18n="([^"]+)"~', $d[0], $k ) ? $k[1] : '';
+			}
 			$cards[] = array(
-				'href'    => $mm[1][0],
-				'html'    => $block,
-				'offset'  => $mm[0][1],
-				'title'   => isset( $t[1] ) ? html_entity_decode( $t[1], ENT_QUOTES, 'UTF-8' ) : '',
-				'descKey' => $d[1] ?? '',
-				'desc'    => isset( $d[2] ) ? html_entity_decode( $d[2], ENT_QUOTES, 'UTF-8' ) : '',
+				'class'    => $mm[1][0],
+				'href'     => $mm[3][0],
+				'html'     => $block,
+				'offset'   => $mm[0][1],
+				'title'    => html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ),
+				'titleKey' => $tkey,
+				'desc'     => html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ),
+				'descKey'  => $dkey,
+				'hasDesc'  => null !== $dre,
 			);
 		}
 	}
@@ -47,16 +86,19 @@ function mc_cards_for_admin() {
 		}
 		$defaults = array();
 		foreach ( mc_parse_cards( (string) file_get_contents( $file ) ) as $c ) {
-			$desc = array();
+			$desc  = array();
+			$title = array();
 			foreach ( mc_langs() as $l ) {
-				$flat       = mc_flatten( $texts[ $l ] ?? array() );
-				$desc[ $l ] = '' !== $c['descKey'] && isset( $flat[ $c['descKey'] ] ) ? $flat[ $c['descKey'] ] : $c['desc'];
+				$flat        = mc_flatten( $texts[ $l ] ?? array() );
+				$title[ $l ] = '' !== $c['titleKey'] && isset( $flat[ $c['titleKey'] ] ) ? $flat[ $c['titleKey'] ] : $c['title'];
+				$desc[ $l ]  = '' !== $c['descKey'] && isset( $flat[ $c['descKey'] ] ) ? $flat[ $c['descKey'] ] : $c['desc'];
 			}
 			$defaults[ $c['href'] ] = array(
-				'href'   => $c['href'],
-				'title'  => array_fill_keys( mc_langs(), $c['title'] ),
-				'desc'   => $desc,
-				'hidden' => false,
+				'href'    => $c['href'],
+				'title'   => $title,
+				'desc'    => $desc,
+				'hasDesc' => $c['hasDesc'],
+				'state'   => 'open',
 			);
 		}
 		$list = array();
@@ -70,8 +112,8 @@ function mc_cards_for_admin() {
 						}
 					}
 				}
-				$c['hidden'] = ! empty( $s['hidden'] );
-				$list[]      = $c;
+				$c['state'] = mc_card_state( $s );
+				$list[]     = $c;
 				unset( $defaults[ $s['href'] ] );
 			}
 		}
@@ -110,18 +152,36 @@ function mc_apply_cards( $name, $html ) {
 		list( $c, $s ) = $pair;
 		$block = $c['html'];
 		if ( $s ) {
-			if ( ! empty( $s['hidden'] ) ) {
+			$state = mc_card_state( $s );
+			if ( 'hidden' === $state ) {
 				continue;
 			}
-			$title = $s['title'][ $lang ] ?? '';
-			$title = '' !== $title ? $title : ( $s['title']['az'] ?? '' );
-			$desc  = $s['desc'][ $lang ] ?? '';
-			$desc  = '' !== $desc ? $desc : ( $s['desc']['az'] ?? '' );
+			list( $tre, $dre ) = mc_card_parts( $c['class'] );
+			$title = mc_card_text( $s, 'title', $lang );
+			$desc  = mc_card_text( $s, 'desc', $lang );
 			if ( '' !== $title ) {
-				$block = preg_replace( '~<strong>.*?</strong>~s', '<strong>' . mc_esc_text( $title ) . '</strong>', $block, 1 );
+				$block = preg_replace_callback( $tre, function ( $m ) use ( $title ) {
+					$open = preg_replace( '~\s*data-i18n="[^"]*"~', '', substr( $m[0], 0, strpos( $m[0], '>' ) + 1 ) );
+					$tag  = preg_match( '~^<([a-z0-9]+)~', $open, $tm ) ? $tm[1] : 'span';
+					return $open . mc_esc_text( $title ) . '</' . $tag . '>';
+				}, $block, 1 );
 			}
-			if ( '' !== $desc ) {
-				$block = preg_replace( '~<small(?:\s+data-i18n="[^"]*")?>.*?</small>~s', '<small>' . mc_esc_text( $desc ) . '</small>', $block, 1 );
+			if ( '' !== $desc && $dre ) {
+				$block = preg_replace_callback( $dre, function ( $m ) use ( $desc ) {
+					$open = preg_replace( '~\s*data-i18n="[^"]*"~', '', substr( $m[0], 0, strpos( $m[0], '>' ) + 1 ) );
+					$tag  = preg_match( '~^<([a-z0-9]+)~', $open, $tm ) ? $tm[1] : 'span';
+					return $open . mc_esc_text( $desc ) . '</' . $tag . '>';
+				}, $block, 1 );
+			}
+			if ( 'soon' === $state ) {
+				// Bağlı kart: link işləmir, üstündə "Tezliklə" yazılır.
+				$soon  = mc_flatten( mc_texts()[ $lang ] ?? array() )['common.comingSoon'] ?? 'Tezliklə';
+				$block = preg_replace(
+					'~^<a class="([^"]+)"((?:\s+id="[^"]*")?)\s+href="[^"]*">~',
+					'<a class="$1 is-soon"$2 aria-disabled="true"><span class="soon-badge">' . mc_esc_text( $soon ) . '</span>',
+					$block,
+					1
+				);
 			}
 		}
 		$built .= $block;
@@ -131,4 +191,15 @@ function mc_apply_cards( $name, $html ) {
 	$last  = end( $cards );
 	$end   = $last['offset'] + strlen( $last['html'] );
 	return substr( $html, 0, $first ) . $built . substr( $html, $end );
+}
+
+/** Kartın vəziyyəti: open | soon | hidden (köhnə "hidden" sahəsi də nəzərə alınır). */
+function mc_card_state( $s ) {
+	$st = $s['state'] ?? ( ! empty( $s['hidden'] ) ? 'hidden' : 'open' );
+	return in_array( $st, array( 'open', 'soon', 'hidden' ), true ) ? $st : 'open';
+}
+
+function mc_card_text( $s, $field, $lang ) {
+	$v = (string) ( $s[ $field ][ $lang ] ?? '' );
+	return '' !== $v ? $v : (string) ( $s[ $field ]['az'] ?? '' );
 }

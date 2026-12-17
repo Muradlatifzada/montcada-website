@@ -218,7 +218,7 @@ function mc_rest_cards( WP_REST_Request $r ) {
 			'href'   => $href,
 			'title'  => mc_clean_i18n( $c['title'] ?? array() ),
 			'desc'   => mc_clean_i18n( $c['desc'] ?? array() ),
-			'hidden' => ! empty( $c['hidden'] ),
+			'state'  => in_array( $c['state'] ?? '', array( 'open', 'soon', 'hidden' ), true ) ? $c['state'] : 'open',
 		);
 	}
 	$all          = get_option( 'mc_cards', array() );

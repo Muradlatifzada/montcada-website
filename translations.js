@@ -594,6 +594,9 @@ window.MONTCADA_TRANSLATIONS = {
           "description": "Suya davamlı, möhkəm SPC döşəmə: ağac dekorları, praktik quraşdırma. Bakıda MONTCADA."
         }
       }
+    },
+    "common": {
+      "comingSoon": "Tezliklə"
     }
   },
   "ru": {
@@ -1190,6 +1193,9 @@ window.MONTCADA_TRANSLATIONS = {
           "description": "Водостойкое и прочное SPC напольное покрытие с декорами под дерево. Удобный монтаж, MONTCADA в Баку."
         }
       }
+    },
+    "common": {
+      "comingSoon": "Скоро"
     }
   },
   "en": {
@@ -1786,6 +1792,9 @@ window.MONTCADA_TRANSLATIONS = {
           "description": "Waterproof, durable SPC flooring with wood decors and easy installation. MONTCADA in Baku."
         }
       }
+    },
+    "common": {
+      "comingSoon": "Coming soon"
     }
   }
 };

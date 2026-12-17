@@ -511,17 +511,21 @@
       var inp = function (f, l, ph) {
         return '<input class="mc-input" data-kf="' + f + "." + l + '" placeholder="' + ph + " " + l.toUpperCase() + '" value="' + esc((c[f] || {})[l] || "") + '">';
       };
-      return '<div class="mc-cardrow' + (c.hidden ? " is-hidden" : "") + '" data-href="' + esc(c.href) + '">' +
+      var st = c.state || "open";
+      return '<div class="mc-cardrow' + (st !== "open" ? " is-hidden" : "") + '" data-href="' + esc(c.href) + '">' +
         '<div class="mc-cardrow-head"><b>' + (i + 1) + ".</b> <span>" + esc(c.href.replace(".html", "")) + "</span>" +
           '<button type="button" class="mc-icon" data-kmove="' + i + ':-1" aria-label="Yuxarı"' + (i === 0 ? " disabled" : "") + ">↑</button>" +
           '<button type="button" class="mc-icon" data-kmove="' + i + ':1" aria-label="Aşağı"' + (i === list.length - 1 ? " disabled" : "") + ">↓</button>" +
-          '<label class="mc-radio"><input type="checkbox" data-kf="hidden"' + (c.hidden ? " checked" : "") + "> Gizlət</label></div>" +
+          '<select class="mc-input mc-cardstate" data-kf="state">' +
+            [["open", "✓ Açıq"], ["soon", "⏳ Bağlı — “Tezliklə”"], ["hidden", "✕ Gizli"]].map(function (o) {
+              return '<option value="' + o[0] + '"' + (st === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+            }).join("") + "</select></div>" +
         '<div class="mc-cardrow-grid">' + ["az", "ru", "en"].map(function (l) { return inp("title", l, "Ad"); }).join("") +
-          ["az", "ru", "en"].map(function (l) { return inp("desc", l, "Təsvir"); }).join("") + "</div></div>";
+          (c.hasDesc === false ? "" : ["az", "ru", "en"].map(function (l) { return inp("desc", l, "Təsvir"); }).join("")) + "</div></div>";
     }).join("");
     return '<section class="mc-card"><div class="mc-card-head"><h2>Kartlar: ad, təsvir və sıra</h2>' +
       '<button type="button" class="mc-btn small gold" data-save-cards="' + esc(page) + '">Kartları yadda saxla</button></div>' +
-      '<p class="mc-hint">Kartın adını və altındakı qısa yazını 3 dildə dəyişin, oxlarla sıranı dəyişin. “Gizlət” işarələnən kart saytda görünmür. Kartın şəkli aşağıdakı “Kart şəkilləri” bölməsindən dəyişdirilir.</p>' +
+      '<p class="mc-hint">Kartın adını və qısa yazısını 3 dildə dəyişin, oxlarla sıranı dəyişin. <b>Açıq</b> — normal işləyir. <b>Bağlı</b> — kart görünür, amma basılmır və üstündə “Tezliklə” yazılır. <b>Gizli</b> — kart saytda görünmür. Şəkli aşağıdakı “Kart şəkilləri” bölməsindən dəyişin.</p>' +
       '<div class="mc-cardrows">' + rows + "</div></section>";
   }
   function readCards(page) {
@@ -529,7 +533,7 @@
     root.querySelectorAll(".mc-cardrow").forEach(function (row, i) {
       var c = list[i];
       row.querySelectorAll("[data-kf]").forEach(function (el) {
-        if (el.dataset.kf === "hidden") { c.hidden = el.checked; return; }
+        if (el.dataset.kf === "state") { c.state = el.value; return; }
         var p = el.dataset.kf.split(".");
         c[p[0]] = c[p[0]] || {};
         c[p[0]][p[1]] = el.value.trim();

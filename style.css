@@ -3362,3 +3362,9 @@ height:100%;
 .lb-foot strong{font:500 18px "Playfair Display",serif}
 .lb-foot .proj-products{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;margin:0}
 @media(max-width:700px){.lb-back{padding:10px}.lb-stage img,.lb-stage video{max-height:calc(100vh - 230px)}.lb-arrow{width:38px;height:38px;font-size:22px}.lb-thumbs{justify-content:flex-start}}
+
+/* Bağlı kart: "Tezliklə" */
+a.is-soon{cursor:default;pointer-events:none;position:relative}
+a.is-soon img{filter:grayscale(.55) brightness(.62)}
+a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility:hidden}
+.soon-badge{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;padding:9px 18px;border:1px solid var(--gold,#c5a36a);border-radius:4px;background:#07140fd9;color:var(--gold,#c5a36a);font:600 13px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
