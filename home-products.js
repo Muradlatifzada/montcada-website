@@ -51,10 +51,34 @@
     img.decoding = "async";
     img.onload = function () {
       try {
-        var c = document.createElement("canvas"); c.width = c.height = 8;
-        var x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
-        var d = x.getImageData(0, 0, 8, 8).data;
-        if (d[3] < 250 || d[31] < 250 || d[227] < 250 || d[255] < 250) a.classList.add("cutout");
+        // Kiçik nüsxədə künclərə bax: şəffaf və ya ağ fonlu məhsul şəklidirsə, krem fonda göstər
+        // və ətrafdakı boş ağ sahəni kəs ki, məhsul böyük görünsün.
+        var S = 80, c = document.createElement("canvas");
+        var r = img.naturalWidth / img.naturalHeight;
+        c.width = r >= 1 ? S : Math.round(S * r); c.height = r >= 1 ? Math.round(S / r) : S;
+        var x = c.getContext("2d"); x.drawImage(img, 0, 0, c.width, c.height);
+        var d = x.getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
+        var bgPx = function (i) { return d[i + 3] < 200 || (d[i] > 232 && d[i + 1] > 232 && d[i + 2] > 232); };
+        var corners = [0, (W - 1) * 4, (H - 1) * W * 4, ((H - 1) * W + W - 1) * 4];
+        if (corners.every(bgPx)) {
+          a.classList.add("cutout");
+          var x0 = W, y0 = H, x1 = -1, y1 = -1;
+          for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+            if (!bgPx((yy * W + xx) * 4)) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+          }
+          if (x1 > x0 && y1 > y0) {
+            var k = img.naturalWidth / W, pad = 0.08;
+            var bw = (x1 - x0 + 1) * k, bh = (y1 - y0 + 1) * k;
+            var sx0 = Math.max(0, x0 * k - bw * pad), sy0 = Math.max(0, y0 * k - bh * pad);
+            var sw = Math.min(img.naturalWidth - sx0, bw * (1 + 2 * pad)), sh = Math.min(img.naturalHeight - sy0, bh * (1 + 2 * pad));
+            var sc = Math.min(1, 1200 / Math.max(sw, sh));
+            var cv = document.createElement("canvas");
+            cv.width = Math.round(sw * sc); cv.height = Math.round(sh * sc);
+            cv.getContext("2d").drawImage(img, sx0, sy0, sw, sh, 0, 0, cv.width, cv.height);
+            cv.className = "hp-cut";
+            a.replaceChild(cv, img);
+          }
+        }
       } catch (e) { /* başqa domendən gələn şəkil: yoxlamadan keç */ }
     };
     img.src = a.dataset.src;
