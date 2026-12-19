@@ -144,6 +144,51 @@
     });
   }
 
+  // ========== KÖHNƏ SAYTDAN İDXAL ==========
+  function importCard() {
+    var im = S.data.import || { total: 0, done: 0, left: 0 };
+    if (!im.total) return "";
+    var pct = Math.round(im.done / im.total * 100);
+    return '<section class="mc-card" id="mc-import"><h2>Köhnə montcada.az-dan məhsulların köçürülməsi</h2>' +
+      '<p class="mc-hint">Köhnə saytdakı ' + im.total + ' məhsul (ad, təsvir, qiymət, ölçülər və şəkillər) bu sayta köçürülür. ' +
+      "Şəkillər köhnə saytdan yüklənir, ona görə domeni dəyişməzdən <b>əvvəl</b> edin. Bir neçə dəqiqə çəkə bilər — səhifəni bağlamayın. " +
+      "Yarımçıq qalsa, düyməni yenidən basın: köçürülənlər təkrarlanmır.</p>" +
+      '<div class="mc-import-bar"><span style="width:' + pct + '%"></span></div>' +
+      '<p class="mc-import-text">' + (S.importRun ? esc(S.importRun) : (im.left ? im.done + " / " + im.total + " köçürülüb" : "✓ Hamısı köçürülüb (" + im.total + ")")) + "</p>" +
+      (S.importErrors && S.importErrors.length ? '<details class="mc-import-err"><summary>Yüklənməyən şəkillər (' + S.importErrors.length + ")</summary><ul>" +
+        S.importErrors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></details>" : "") +
+      (im.left ? '<button type="button" class="mc-btn gold" data-import' + (S.importRun ? " disabled" : "") + ">" + (im.done ? "Davam et" : "Köçürməyə başla") + "</button>" : "") +
+      "</section>";
+  }
+  function runImport() {
+    S.importErrors = S.importErrors || [];
+    S.importRun = "Başlayır…";
+    render();
+    var step = function () {
+      api("import", "POST", { step: 1 }).then(function (r) {
+        S.data.import = { total: r.total, done: r.done, left: r.left };
+        var st = r.step || {};
+        if (st.errors) S.importErrors = S.importErrors.concat(st.errors.map(function (e) { return st.name + " — " + e; }));
+        if (st.ok === false) S.importErrors.push(st.name + " — " + st.error);
+        if (r.products) S.data.products = r.products;
+        if (r.left && st.ok !== false) {
+          S.importRun = r.done + " / " + r.total + " — " + (st.name || "") + " köçürüldü";
+          if (S.view === "settings") render();
+          step();
+        } else {
+          S.importRun = "";
+          render();
+          toast(r.left ? "Dayandı: " + (st.error || "xəta") : "Bütün məhsullar köçürüldü", r.left ? "err" : undefined);
+        }
+      }).catch(function (er) {
+        S.importRun = "";
+        render();
+        toast("Bağlantı kəsildi: " + er.message + ". Yenidən basın — qaldığı yerdən davam edəcək.", "err");
+      });
+    };
+    step();
+  }
+
   function viewProducts() {
     var list = visibleProducts();
     var manual = !S.data.orderAuto;
@@ -173,7 +218,10 @@
         "</tr>";
     }).join("");
 
+    var imp = S.data.import || {};
     return '<div class="mc-head"><h1>Məhsullar</h1><button type="button" class="mc-btn gold" data-new>+ Yeni məhsul</button></div>' +
+      (imp.left ? '<div class="mc-banner">Köhnə montcada.az-dan <b>' + imp.left + "</b> məhsul hələ köçürülməyib. " +
+        '<button type="button" class="mc-link" data-go-import>Köçürməyə keç →</button></div>' : "") +
       '<div class="mc-tools">' +
         '<input type="search" class="mc-input mc-search" placeholder="Məhsul axtar…" aria-label="Məhsul axtar" value="' + esc(S.search) + '">' +
         '<div class="mc-chips">' + chips + "</div>" +
@@ -851,6 +899,7 @@
             '<button type="button" class="mc-btn gold" data-site-icon>' + (s.site_icon ? "İkonu dəyiş" : "İkon seç") + "</button>" +
             (s.site_icon ? '<button type="button" class="mc-btn" data-site-icon-del>Sil</button>' : "") +
           "</div></section>" +
+        importCard() +
         colorsCard() +
         '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +
           '<p class="mc-hint">Sahə boş qalsa, pulsuz tərcümə (MyMemory) işləyir: açar lazım deyil, gündə təxminən 50 000 simvol. Daha keyfiyyətli tərcümə üçün Google (AIza…) və ya DeepL açarı yaza bilərsiniz. Qeyd: DeepL Rusiyadakı serverlərdə işləmir.</p>' +
@@ -1164,6 +1213,8 @@
       });
       return;
     }
+    if (t.hasAttribute("data-import")) { runImport(); return; }
+    if (t.hasAttribute("data-go-import")) { S.view = "settings"; render(); var ic = document.getElementById("mc-import"); if (ic) ic.scrollIntoView(); return; }
     if (t.hasAttribute("data-save-settings")) {
       var body = {};
       root.querySelectorAll("[data-set]").forEach(function (el) { body[el.dataset.set] = el.value; });

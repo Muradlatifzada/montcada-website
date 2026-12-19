@@ -246,3 +246,9 @@ textarea.mc-big { font-size: 20px; font-family: Georgia, "Times New Roman", seri
 .mc-pct-row select { padding-left: 44px; }
 @keyframes mcFlash{0%,60%{background:rgba(197,163,106,.28)}100%{background:transparent}}
 tr.mc-flash > *{animation:mcFlash 2.5s ease}
+.mc-import-bar{height:10px;border-radius:6px;background:#0002;overflow:hidden;margin:12px 0 6px}
+.mc-import-bar span{display:block;height:100%;background:var(--gold,#c5a36a);transition:width .3s}
+.mc-import-text{margin:0 0 12px;font-size:14px}
+.mc-import-err{margin:0 0 12px;font-size:13px}
+.mc-import-err ul{max-height:160px;overflow:auto;margin:6px 0 0;padding-left:18px}
+.mc-banner{background:rgba(197,163,106,.15);border:1px solid rgba(197,163,106,.5);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:14px}
