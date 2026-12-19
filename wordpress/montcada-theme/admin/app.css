@@ -268,3 +268,5 @@ tr.mc-flash > *{animation:mcFlash 2.5s ease}
 .mc-picker-sw{width:36px;height:36px;border-radius:8px;border:1px solid #0003;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px}
 .mc-picker-hex{font-size:14px;min-width:70px}
 .mc-picker-foot [data-pk-ok]{margin-left:auto}
+.mc-dotbtn{border:0;background:none;padding:4px;cursor:pointer;border-radius:50%}
+.mc-dotbtn:hover{box-shadow:0 0 0 2px #c5a36a}

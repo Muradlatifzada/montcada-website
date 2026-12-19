@@ -313,7 +313,9 @@
           "<span>" + esc(p.name.az) + (p.code ? ' <small class="mc-code">' + esc(p.code) + "</small>" : "") + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") +
             (p.stock === "low" ? ' <span class="mc-stock-tag low">AZ QALIB</span>' : p.stock === "out" ? ' <span class="mc-stock-tag out">BİTİB</span>' : "") + "</span></button></th>" +
         "<td>" + esc(catLabel(p.category)) + "</td>" +
-        "<td>" + (p.color_hex ? '<span class="mc-dot" style="background:' + esc(p.color_hex) + '"></span>' : c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c)) : "—") + "</td>" +
+        "<td>" + (p.color_hex ? '<button type="button" class="mc-dotbtn" data-listpick="' + p.id + '" title="Rəngi şəkildən yenidən götür"><span class="mc-dot" style="background:' + esc(p.color_hex) + '"></span></button>'
+          : c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c))
+          : (sectionOf(p.category) !== "decking" && p.images.length ? '<button type="button" class="mc-link" data-listpick="' + p.id + '">🎯 Rəng götür</button>' : "—")) + "</td>" +
         '<td class="num">' + money(p.price) + "</td>" +
         '<td class="num gold">' + (p.sale_price ? money(p.sale_price) : "—") + "</td>" +
         '<td><span class="mc-status ' + p.status + '">' + (p.status === "publish" ? "Saytda" : "Qaralama") + "</span></td>" +
@@ -1148,6 +1150,21 @@
       }
     }
     // Məhsul forması
+    // Siyahıdan birbaşa: məhsulun şəklindən rəng götür və dərhal yadda saxla.
+    if (d.listpick) {
+      var lp = S.data.products.filter(function (x) { return String(x.id) === d.listpick; })[0];
+      if (!lp || !lp.images.length) return;
+      pickColorFromImages(lp.images, function (hex) {
+        var body = JSON.parse(JSON.stringify(lp));
+        body.color_hex = hex;
+        body.images = lp.images.map(function (im) { return im.id; });
+        busy(true);
+        api("products", "POST", body).then(function (r) {
+          busy(false); S.data.products = r.products; render(); toast("Rəng yadda saxlandı");
+        }).catch(function (e) { busy(false); toast(e.message, "err"); });
+      });
+      return;
+    }
     if (d.pickimg && S.view === "edit") {
       readEditForm();
       pickColorFromImages(S.edit.images, function (hex) {
