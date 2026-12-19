@@ -217,6 +217,69 @@
     step();
   }
 
+  // ========== ŞƏKİLDƏN RƏNG GÖTÜRMƏK ==========
+  // Məhsulun şəkli böyük açılır; basılan yerin (ətrafı ilə orta) rəngi götürülür.
+  function pickColorFromImages(imgs, done) {
+    var i = 0, chosen = null;
+    var box = document.createElement("div");
+    box.className = "mc-picker";
+    box.innerHTML = '<div class="mc-picker-in"><div class="mc-picker-head"><b>Şəklin üstündə rəngi götürmək istədiyiniz yerə basın</b>' +
+      '<button type="button" class="mc-picker-x" aria-label="Bağla">×</button></div>' +
+      '<div class="mc-picker-stage"><canvas></canvas><span class="mc-picker-loupe"></span></div>' +
+      '<div class="mc-picker-foot">' +
+        (imgs.length > 1 ? '<button type="button" class="mc-btn small" data-pk="-1">‹ Əvvəlki şəkil</button><button type="button" class="mc-btn small" data-pk="1">Növbəti şəkil ›</button>' : "") +
+        '<span class="mc-picker-sw"></span><code class="mc-picker-hex">—</code>' +
+        '<button type="button" class="mc-btn gold" data-pk-ok disabled>Bu rəngi götür</button></div></div>';
+    document.body.appendChild(box);
+    var cv = box.querySelector("canvas"), ctx = cv.getContext("2d", { willReadFrequently: true });
+    var sw = box.querySelector(".mc-picker-sw"), hx = box.querySelector(".mc-picker-hex"), ok = box.querySelector("[data-pk-ok]");
+    var loupe = box.querySelector(".mc-picker-loupe");
+    function load() {
+      var im = new Image();
+      im.onload = function () {
+        var max = Math.min(window.innerWidth - 80, 1000), mh = window.innerHeight - 200;
+        var sc = Math.min(max / im.naturalWidth, mh / im.naturalHeight, 1);
+        cv.width = Math.round(im.naturalWidth * sc); cv.height = Math.round(im.naturalHeight * sc);
+        ctx.drawImage(im, 0, 0, cv.width, cv.height);
+      };
+      im.onerror = function () { toast("Şəkil açılmadı", "err"); };
+      im.src = imgs[i].url || imgs[i].thumb;
+    }
+    function colorAt(x, y) {
+      var r = 3, d;
+      try { d = ctx.getImageData(Math.max(0, x - r), Math.max(0, y - r), r * 2 + 1, r * 2 + 1).data; } catch (e) { return null; }
+      var s = [0, 0, 0], n = 0;
+      for (var k = 0; k < d.length; k += 4) { s[0] += d[k]; s[1] += d[k + 1]; s[2] += d[k + 2]; n++; }
+      return "#" + s.map(function (v) { return ("0" + Math.round(v / n).toString(16)).slice(-2); }).join("");
+    }
+    function pos(e) {
+      var b = cv.getBoundingClientRect();
+      return { x: Math.round((e.clientX - b.left) * cv.width / b.width), y: Math.round((e.clientY - b.top) * cv.height / b.height), cx: e.clientX - b.left, cy: e.clientY - b.top };
+    }
+    cv.addEventListener("mousemove", function (e) {
+      var p = pos(e), c = colorAt(p.x, p.y);
+      if (!c) return;
+      loupe.style.display = "block"; loupe.style.left = p.cx + "px"; loupe.style.top = p.cy + "px"; loupe.style.background = c;
+      if (!chosen) { sw.style.background = c; hx.textContent = c; }
+    });
+    cv.addEventListener("mouseleave", function () { loupe.style.display = "none"; if (!chosen) { sw.style.background = ""; hx.textContent = "—"; } });
+    cv.addEventListener("click", function (e) {
+      var p = pos(e), c = colorAt(p.x, p.y);
+      if (!c) { toast("Bu şəkildən rəng oxumaq olmadı", "err"); return; }
+      chosen = c; sw.style.background = c; hx.textContent = c; ok.disabled = false;
+    });
+    function close() { box.remove(); document.removeEventListener("keydown", key); }
+    function key(e) { if (e.key === "Escape") close(); }
+    document.addEventListener("keydown", key);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (e.target === box || (b && b.classList.contains("mc-picker-x"))) return close();
+      if (b && b.dataset.pk) { i = (i + Number(b.dataset.pk) + imgs.length) % imgs.length; chosen = null; ok.disabled = true; load(); return; }
+      if (b && b.hasAttribute("data-pk-ok") && chosen) { close(); done(chosen); }
+    });
+    load();
+  }
+
   function viewProducts() {
     var list = visibleProducts();
     var manual = !S.data.orderAuto;
@@ -383,8 +446,10 @@
                 ? '<div class="span4"><div class="mc-label">Rəng <small class="mc-hint">(saytda yalnız rəng görünür, adı yox)</small></div><div class="mc-colors">' +
                     (p.color_hex
                       ? '<input type="color" class="mc-owncolor" data-prop="color_hex" value="' + esc(p.color_hex) + '" aria-label="Məhsulun rəngi">' +
-                        '<button type="button" class="mc-link" data-owncolor="">Rəngi götür</button>'
-                      : '<button type="button" class="mc-color add" data-owncolor="#8a6a4a">+ Rəng seç</button>') +
+                        (p.images.length ? '<button type="button" class="mc-color add" data-pickimg="own">🎯 Şəkildən götür</button>' : "") +
+                        '<button type="button" class="mc-link danger" data-owncolor="">Rəngi sil</button>'
+                      : '<button type="button" class="mc-color add" data-owncolor="#8a6a4a">+ Rəng seç</button>' +
+                        (p.images.length ? '<button type="button" class="mc-color add" data-pickimg="own">🎯 Şəkildən götür</button>' : "")) +
                   "</div></div>"
                 : "") +
               (sectionOf(p.category) !== "decking" ? "" : '<div class="span4"><div class="mc-label">Rəng</div><div class="mc-colors">' + colors +
@@ -395,6 +460,7 @@
                   '<input class="mc-input" data-nc="ru" placeholder="Ad (RU)" aria-label="Rəngin adı RU">' +
                   '<input class="mc-input" data-nc="en" placeholder="Ad (EN)" aria-label="Rəngin adı EN">' +
                   '<input type="color" data-nc="hex" value="#8a6a4a" aria-label="Rəng">' +
+                  (p.images.length ? '<button type="button" class="mc-link" data-pickimg="nc">🎯 Şəkildən götür</button>' : "") +
                   '<button type="button" class="mc-btn gold" data-save-color>Əlavə et</button>' +
                 "</div></div>") +
             "</div>" +
@@ -914,7 +980,7 @@
         ["az", "ru", "en"].map(function (l) {
           return '<input class="mc-input" data-cf="' + l + '" placeholder="Ad ' + l.toUpperCase() + '" value="' + esc(name[l] || "") + '">';
         }).join("") +
-        '<button type="button" class="mc-link danger" data-cdel="' + esc(c.id) + '"' + (c.labelKey || c.base ? " hidden" : "") + ">Sil</button>" +
+        '<button type="button" class="mc-link danger" data-cdel="' + esc(c.id) + '">Sil</button>' +
         "</div>";
     }).join("");
     return '<section class="mc-card"><div class="mc-card-head"><h2>Rənglər</h2>' +
@@ -1082,6 +1148,17 @@
       }
     }
     // Məhsul forması
+    if (d.pickimg && S.view === "edit") {
+      readEditForm();
+      pickColorFromImages(S.edit.images, function (hex) {
+        if (d.pickimg === "own") { S.edit.color_hex = hex; render(); toast("Rəng şəkildən götürüldü"); }
+        else {
+          var nc = root.querySelector('[data-nc="hex"]');
+          if (nc) nc.value = hex;
+        }
+      });
+      return;
+    }
     if (d.owncolor !== undefined && S.view === "edit") { readEditForm(); S.edit.color_hex = d.owncolor; render(); return; }
     if (d.color !== undefined && S.view === "edit") { readEditForm(); S.edit.color = d.color; render(); return; }
     if (t.hasAttribute("data-add-color")) { root.querySelector(".mc-newcolor").hidden = false; return; }
@@ -1243,6 +1320,10 @@
       return;
     }
     if (t.hasAttribute("data-save-colors") || d.cdel !== undefined) {
+      if (d.cdel !== undefined) {
+        var used = S.data.products.filter(function (p) { return p.color === d.cdel; }).length;
+        if (!confirm("Bu rəng silinsin?" + (used ? "\n\n" + used + " məhsulda bu rəng seçilib — onlarda rəng görünməyəcək." : ""))) return;
+      }
       var list = [];
       root.querySelectorAll("[data-cid]").forEach(function (row) {
         if (d.cdel !== undefined && row.dataset.cid === d.cdel) return;

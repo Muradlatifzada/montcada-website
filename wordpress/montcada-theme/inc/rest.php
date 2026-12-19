@@ -187,6 +187,9 @@ function mc_rest_colors( WP_REST_Request $r ) {
 	}
 	update_option( 'mc_colors', $out, false );
 	update_option( 'mc_color_overrides', $over, false );
+	// Siyahıda olmayan əsas rənglər silinib (gizlədilir).
+	$sent = array_map( function ( $c ) { return sanitize_key( $c['id'] ?? '' ); }, (array) ( $p['colors'] ?? array() ) );
+	update_option( 'mc_colors_hidden', array_values( array_diff( $base, $sent ) ), false );
 	mc_bump_version();
 	return array( 'colors' => mc_colors() );
 }

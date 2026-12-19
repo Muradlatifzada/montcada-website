@@ -62,7 +62,7 @@ function mc_colors() {
 	// Əsas rənglərin admin paneldə dəyişdirilmiş rəngi / adı.
 	$over = get_option( 'mc_color_overrides', array() );
 	foreach ( $colors as &$c ) {
-		$c['base'] = true; // əsas rəng: silinmir
+		$c['base'] = true; // əsas rəng (silinsə, gizlədilir)
 	}
 	unset( $c );
 	if ( is_array( $over ) ) {
@@ -77,6 +77,9 @@ function mc_colors() {
 		}
 		unset( $c );
 	}
+	// Admin paneldə silinmiş əsas rənglər.
+	$hidden = (array) get_option( 'mc_colors_hidden', array() );
+	$colors = array_values( array_filter( $colors, function ( $c ) use ( $hidden ) { return ! in_array( $c['id'], $hidden, true ); } ) );
 	$extra  = get_option( 'mc_colors', array() );
 	if ( is_array( $extra ) ) {
 		foreach ( $extra as $c ) {

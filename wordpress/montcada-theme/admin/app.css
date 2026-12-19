@@ -257,3 +257,14 @@ tr.mc-flash > *{animation:mcFlash 2.5s ease}
 .mc-sub-label{font-size:12px;opacity:.7;margin-right:4px}
 .mc-table td.mc-no,.mc-table th.mc-no{width:42px;text-align:center;color:#c5a36a;font-weight:700;font-variant-numeric:tabular-nums}
 .mc-owncolor{width:56px;height:40px;padding:2px;border:1px solid #0003;border-radius:8px;background:none;cursor:pointer}
+.mc-picker{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px}
+.mc-picker-in{background:#fff;color:#1d2327;border-radius:12px;padding:16px;max-width:100%;max-height:100%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px #0008}
+.mc-picker-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mc-picker-x{border:0;background:none;font-size:28px;line-height:1;cursor:pointer}
+.mc-picker-stage{position:relative;align-self:center;line-height:0}
+.mc-picker-stage canvas{max-width:100%;cursor:crosshair;border-radius:6px}
+.mc-picker-loupe{display:none;position:absolute;width:34px;height:34px;margin:-46px 0 0 8px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0008;pointer-events:none}
+.mc-picker-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-picker-sw{width:36px;height:36px;border-radius:8px;border:1px solid #0003;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px}
+.mc-picker-hex{font-size:14px;min-width:70px}
+.mc-picker-foot [data-pk-ok]{margin-left:auto}
