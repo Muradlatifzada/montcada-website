@@ -71,8 +71,25 @@ function mc_import_image( $url ) {
 	if ( is_wp_error( $tmp ) ) {
 		return $tmp;
 	}
-	$name = sanitize_file_name( wp_basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) );
-	$file = array( 'name' => $name ?: 'mehsul.jpg', 'tmp_name' => $tmp );
+	$name = sanitize_file_name( wp_basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) ) ?: 'mehsul.jpg';
+	// JPG/PNG şəkillər WebP-ə çevrilir (daha yüngül, sayt tez açılır); çox böyükləri 2400px-ə qədər kiçildilir.
+	if ( ! preg_match( '~\.webp$~i', $name ) && wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+		$ed = wp_get_image_editor( $tmp );
+		if ( ! is_wp_error( $ed ) ) {
+			$size = $ed->get_size();
+			if ( ! empty( $size['width'] ) && $size['width'] > 2400 ) {
+				$ed->resize( 2400, null, false );
+			}
+			$ed->set_quality( 86 );
+			$saved = $ed->save( $tmp . '.webp', 'image/webp' );
+			if ( ! is_wp_error( $saved ) && ! empty( $saved['path'] ) && is_file( $saved['path'] ) ) {
+				@unlink( $tmp );
+				$tmp  = $saved['path'];
+				$name = preg_replace( '~\.(jpe?g|png|gif)$~i', '', $name ) . '.webp';
+			}
+		}
+	}
+	$file = array( 'name' => $name, 'tmp_name' => $tmp );
 	$id   = media_handle_sideload( $file, 0 );
 	if ( is_wp_error( $id ) ) {
 		@unlink( $tmp );
