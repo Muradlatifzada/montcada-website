@@ -3473,3 +3473,27 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
   .about.hp-about{margin:32px 4%;border-radius:18px}
   .about.hp-about .about-image{margin:12px 12px 0;min-height:300px}
 }
+
+/* Ana səhifə: məhsul kolajı (3 sütun, dayanmadan yavaş axır) */
+.about-image.hp-collage{
+  position:relative;overflow:hidden;background:#0b2118;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 14px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+}
+.hp-col{position:relative;overflow:hidden}
+.hp-ctrack{display:flex;flex-direction:column;gap:14px;will-change:transform}
+.hp-tile{display:block;position:relative;flex:none;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#13291f;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .35s ease,box-shadow .35s ease}
+.hp-tile:hover{transform:scale(1.03);box-shadow:0 0 0 1px rgba(197,163,106,.6),0 12px 28px rgba(0,0,0,.45)}
+.hp-tile img,.hp-tile .hp-cut{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.hp-tile.on img,.hp-tile.on .hp-cut{opacity:1}
+.hp-tile.cutout{background:radial-gradient(circle at 50% 50%,#f7f2ea 0,#e9e0d0 80%)}
+.hp-tile.cutout img,.hp-tile .hp-cut{object-fit:contain;padding:10%;box-sizing:border-box;mix-blend-mode:multiply}
+@media (max-width:520px){
+  .about-image.hp-collage{grid-template-columns:repeat(2,1fr)}
+  .about-image.hp-collage .hp-col:nth-child(3){display:none}
+}
+.hp-col{height:100%;min-height:0}
+.hp-ctrack{position:absolute;left:0;right:0;top:0}
+.about.hp-about .about-image.hp-collage{min-height:440px}
+@media (max-width:850px){.about.hp-about .about-image.hp-collage{min-height:380px}}
