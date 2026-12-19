@@ -250,7 +250,7 @@
           "<span>" + esc(p.name.az) + (p.code ? ' <small class="mc-code">' + esc(p.code) + "</small>" : "") + (p.is_new ? ' <span class="mc-new-tag">YENİ</span>' : "") +
             (p.stock === "low" ? ' <span class="mc-stock-tag low">AZ QALIB</span>' : p.stock === "out" ? ' <span class="mc-stock-tag out">BİTİB</span>' : "") + "</span></button></th>" +
         "<td>" + esc(catLabel(p.category)) + "</td>" +
-        "<td>" + (c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c)) : "—") + "</td>" +
+        "<td>" + (p.color_hex ? '<span class="mc-dot" style="background:' + esc(p.color_hex) + '"></span>' : c ? '<span class="mc-dot" style="background:' + esc(c.hex) + '"></span>' + esc(colorLabel(c)) : "—") + "</td>" +
         '<td class="num">' + money(p.price) + "</td>" +
         '<td class="num gold">' + (p.sale_price ? money(p.sale_price) : "—") + "</td>" +
         '<td><span class="mc-status ' + p.status + '">' + (p.status === "publish" ? "Saytda" : "Qaralama") + "</span></td>" +
@@ -305,7 +305,7 @@
   // ========== MƏHSUL FORMASI ==========
   function newProduct() {
     var p = {
-      id: 0, status: "publish", category: "", color: "", height: "", width: "", length: "", unit: "sm", is_new: false, code: "", stock: "in",
+      id: 0, status: "publish", category: "", color: "", color_hex: "", height: "", width: "", length: "", unit: "sm", is_new: false, code: "", stock: "in",
       price: "", sale_price: "", images: []
     };
     I18N_FIELDS.forEach(function (f) { p[f] = emptyI18n(); p[f + "_auto"] = true; });
@@ -379,7 +379,15 @@
                 [["sm", "sm (santimetr)"], ["mm", "mm (millimetr)"], ["m", "m (metr)"]].map(function (u) {
                   return '<option value="' + u[0] + '"' + ((p.unit || "sm") === u[0] ? " selected" : "") + ">" + u[1] + "</option>";
                 }).join("") + "</select></div>" +
-              '<div class="span4"><div class="mc-label">Rəng</div><div class="mc-colors">' + colors +
+              (sectionOf(p.category) !== "decking"
+                ? '<div class="span4"><div class="mc-label">Rəng <small class="mc-hint">(saytda yalnız rəng görünür, adı yox)</small></div><div class="mc-colors">' +
+                    (p.color_hex
+                      ? '<input type="color" class="mc-owncolor" data-prop="color_hex" value="' + esc(p.color_hex) + '" aria-label="Məhsulun rəngi">' +
+                        '<button type="button" class="mc-link" data-owncolor="">Rəngi götür</button>'
+                      : '<button type="button" class="mc-color add" data-owncolor="#8a6a4a">+ Rəng seç</button>') +
+                  "</div></div>"
+                : "") +
+              (sectionOf(p.category) !== "decking" ? "" : '<div class="span4"><div class="mc-label">Rəng</div><div class="mc-colors">' + colors +
                 '<button type="button" class="mc-color add" data-add-color>+ Rəng əlavə et</button>' +
                 (p.color ? '<button type="button" class="mc-link" data-color="">Rəngi götür</button>' : "") + "</div>" +
                 '<div class="mc-newcolor" hidden>' +
@@ -388,7 +396,7 @@
                   '<input class="mc-input" data-nc="en" placeholder="Ad (EN)" aria-label="Rəngin adı EN">' +
                   '<input type="color" data-nc="hex" value="#8a6a4a" aria-label="Rəng">' +
                   '<button type="button" class="mc-btn gold" data-save-color>Əlavə et</button>' +
-                "</div></div>" +
+                "</div></div>") +
             "</div>" +
           "</section>" +
           i18nField("material", "Material növü", false) +
@@ -975,6 +983,13 @@
   root.addEventListener("change", function (e) {
     var el = e.target;
     if (el.hasAttribute && el.hasAttribute("data-pct")) { applyPct(); return; }
+    // Kateqoriya decking ↔ digər bölmə arasında dəyişəndə rəng bloku yenilənir.
+    if (el.dataset && el.dataset.prop === "category" && S.view === "edit") {
+      var was = sectionOf(S.edit.category);
+      readEditForm();
+      if ((was === "decking") !== (sectionOf(S.edit.category) === "decking")) render();
+      return;
+    }
     if (el.dataset && el.dataset.ppadd !== undefined && el.value) {
       readProjects();
       var it = S.projects[Number(el.dataset.ppadd)];
@@ -1067,6 +1082,7 @@
       }
     }
     // Məhsul forması
+    if (d.owncolor !== undefined && S.view === "edit") { readEditForm(); S.edit.color_hex = d.owncolor; render(); return; }
     if (d.color !== undefined && S.view === "edit") { readEditForm(); S.edit.color = d.color; render(); return; }
     if (t.hasAttribute("data-add-color")) { root.querySelector(".mc-newcolor").hidden = false; return; }
     if (t.hasAttribute("data-save-color")) {

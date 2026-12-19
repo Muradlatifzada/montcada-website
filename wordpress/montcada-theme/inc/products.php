@@ -40,6 +40,7 @@ function mc_product_data( $post ) {
 		'order'      => (int) $post->menu_order,
 		'category'   => $meta['category'] ?? '',
 		'color'      => $meta['color'] ?? '',
+		'color_hex'  => (string) ( $meta['color_hex'] ?? '' ), // decking-dən başqa bölmələr: məhsulun öz rəngi
 		'height'     => $meta['height'] ?? '',
 		'width'      => $meta['width'] ?? '',
 		'length'     => $meta['length'] ?? '',
@@ -113,7 +114,8 @@ function mc_save_product( array $in ) {
 	$jobs = array();
 	$meta = array(
 		'category'   => $category,
-		'color'      => sanitize_key( $in['color'] ?? '' ),
+		'color'      => 0 === strpos( $category, 'decking/' ) ? sanitize_key( $in['color'] ?? '' ) : '',
+		'color_hex'  => 0 === strpos( $category, 'decking/' ) ? '' : (string) sanitize_hex_color( $in['color_hex'] ?? '' ),
 		'height'     => mc_num( $in['height'] ?? '' ),
 		'width'      => mc_num( $in['width'] ?? '' ),
 		'length'     => mc_num( $in['length'] ?? '' ),
@@ -219,6 +221,7 @@ function mc_products_for_site() {
 			'code'      => $p['code'],
 			'stock'     => $p['stock'],
 			'color'     => $p['color'],
+			'colorHex'  => $p['color_hex'],
 			'price'     => $p['price'],
 			'salePrice' => $p['sale_price'],
 			'images'    => array_map(

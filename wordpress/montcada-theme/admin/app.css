@@ -256,3 +256,4 @@ tr.mc-flash > *{animation:mcFlash 2.5s ease}
 .mc-subchips{margin:-4px 0 14px;padding:8px 10px;border-radius:8px;background:rgba(197,163,106,.08);align-items:center}
 .mc-sub-label{font-size:12px;opacity:.7;margin-right:4px}
 .mc-table td.mc-no,.mc-table th.mc-no{width:42px;text-align:center;color:#c5a36a;font-weight:700;font-variant-numeric:tabular-nums}
+.mc-owncolor{width:56px;height:40px;padding:2px;border:1px solid #0003;border-radius:8px;background:none;cursor:pointer}

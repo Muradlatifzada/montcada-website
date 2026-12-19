@@ -38,6 +38,12 @@
     return (config().colors || []).filter(function (c) { return c.id === id; })[0];
   }
   function colorLabel(c) { return c.labelKey ? t(c.labelKey, c.id) : txt(c.label); }
+  // Məhsulun rəngi: decking — siyahıdan (ad ilə); digər bölmələr — öz rəngi (yalnız rəng, adsız).
+  function colorInfo(p) {
+    if (p.colorHex) return { hex: p.colorHex, name: "" };
+    var c = colorOf(p.color);
+    return c ? { hex: c.hex, name: colorLabel(c) } : null;
+  }
   function productUrl(p) { return "mehsul.html?p=" + encodeURIComponent(p.slug); }
   function priceHtml(p, big) {
     if (!p.price) return big ? '<span class="mc-price-ask">' + esc(t("products.askPrice", "Qiymət üçün bizə yazın")) + "</span>" : "";
@@ -79,8 +85,9 @@
 
   // Kartda rəng və məhsul kodu (məhsulları bir-birindən ayırmaq üçün).
   function cardMeta(p) {
-    var c = colorOf(p.color), parts = [];
-    if (c) parts.push('<span class="mc-card-color"><i style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)) + "</span>");
+    var c = colorInfo(p), parts = [];
+    if (c) parts.push('<span class="mc-card-color"' + (c.name ? "" : ' title="' + esc(t("products.color", "Rəng")) + '"') + ">" +
+      (c.name ? "" : esc(t("products.color", "Rəng")) + ": ") + '<i style="background:' + esc(c.hex) + '"></i>' + esc(c.name) + "</span>");
     if (txt(p.material)) parts.push('<span class="mc-card-material">' + esc(t("products.material", "Material")) + ": " + esc(txt(p.material)) + "</span>");
     if (p.code) parts.push('<span class="mc-card-code">' + esc(t("products.code", "Məhsul kodu")) + ": " + esc(p.code) + "</span>");
     return parts.length ? '<span class="mc-card-meta">' + parts.join("") + "</span>" : "";
@@ -134,8 +141,8 @@
     row("products.height", "Hündürlük", p.height ? esc(p.height) + " " + esc(unitLabel) : "");
     row("products.width", "En", p.width ? esc(p.width) + " " + esc(unitLabel) : "");
     row("products.length", "Uzunluq", p.length ? esc(p.length) + " " + esc(unitLabel) : "");
-    var c = colorOf(p.color);
-    if (c) row("products.color", "Rəng", '<span class="mc-color"><i style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)) + "</span>");
+    var c = colorInfo(p);
+    if (c) row("products.color", "Rəng", '<span class="mc-color"><i style="background:' + esc(c.hex) + '"></i>' + esc(c.name) + "</span>");
     var notes = txt(p.notes);
 
     var current = imgs[slide];
@@ -201,8 +208,8 @@
       if (value === "" || value == null) return;
       rows.push("<div><span>" + esc(t(labelKey, fallback)) + "</span><span>" + value + "</span></div>");
     }
-    var c = colorOf(p.color);
-    if (c) row("products.color", "Rəng", '<i class="qv-dot" style="background:' + esc(c.hex) + '"></i>' + esc(colorLabel(c)));
+    var c = colorInfo(p);
+    if (c) row("products.color", "Rəng", '<i class="qv-dot" style="background:' + esc(c.hex) + '"></i>' + esc(c.name));
     row("products.material", "Material", esc(txt(p.material)));
     var unitKey = p.unit === "mm" ? "mm" : p.unit === "m" ? "m" : "cm";
     var unit = t("products." + unitKey, { cm: "sm", mm: "mm", m: "m" }[unitKey]);
