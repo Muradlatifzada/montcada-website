@@ -244,3 +244,5 @@ textarea.mc-big { font-size: 20px; font-family: Georgia, "Times New Roman", seri
 .mc-pct-row { position: relative; }
 .mc-pct-row .mc-pct-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: #07140f; font-weight: 700; font-size: 13px; display: grid; place-items: center; pointer-events: none; }
 .mc-pct-row select { padding-left: 44px; }
+@keyframes mcFlash{0%,60%{background:rgba(197,163,106,.28)}100%{background:transparent}}
+tr.mc-flash > *{animation:mcFlash 2.5s ease}

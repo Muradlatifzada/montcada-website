@@ -404,8 +404,19 @@
     api("products", "POST", body).then(function (r) {
       busy(false);
       S.data.products = r.products;
-      S.edit = JSON.parse(JSON.stringify(r.product));
+      // Yadda saxlayandan sonra məhsullar siyahısına qayıt və həmin məhsulu qısa müddət işıqlandır.
+      S.edit = null;
+      S.view = "products";
+      S.flashId = r.product && r.product.id;
       render();
+      var row = S.flashId && root.querySelector('tr[data-id="' + S.flashId + '"]');
+      if (row) {
+        row.classList.add("mc-flash");
+        row.scrollIntoView({ block: "center" });
+        setTimeout(function () { row.classList.remove("mc-flash"); }, 2500);
+      } else {
+        window.scrollTo(0, 0);
+      }
       if (r.error) toast("Yadda saxlandı, amma tərcümə alınmadı: " + r.error, "warn");
       else toast("Yadda saxlandı");
     }).catch(function (e) { busy(false); toast(e.message, "err"); });
