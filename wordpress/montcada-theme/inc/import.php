@@ -201,3 +201,90 @@ function mc_old_url_redirects() {
 		exit;
 	}
 }
+
+/* ---------- Məhsul şəkillərini WebP-ə çevirmək ---------- */
+
+/** Məhsullarda istifadə olunan JPG/PNG şəkillərin id-ləri. */
+function mc_webp_pending() {
+	$ids = array();
+	foreach ( mc_get_products() as $p ) {
+		foreach ( $p['images'] as $im ) {
+			$ids[ (int) $im['id'] ] = true;
+		}
+	}
+	$out = array();
+	foreach ( array_keys( $ids ) as $id ) {
+		if ( in_array( get_post_mime_type( $id ), array( 'image/jpeg', 'image/png' ), true ) ) {
+			$out[] = $id;
+		}
+	}
+	return $out;
+}
+
+/** Bir şəkli WebP-ə çevirir: id eyni qalır, məhsullar dəyişmir. */
+function mc_webp_convert( $id ) {
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$file = get_attached_file( $id );
+	if ( ! $file || ! is_file( $file ) ) {
+		return new WP_Error( 'mc_webp', 'Fayl tapılmadı' );
+	}
+	if ( ! wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
+		return new WP_Error( 'mc_webp', 'Server WebP-ni dəstəkləmir' );
+	}
+	// Orijinal (WordPress "-scaled" etməzdən əvvəlki) varsa, ondan çevir.
+	$src = function_exists( 'wp_get_original_image_path' ) ? ( wp_get_original_image_path( $id ) ?: $file ) : $file;
+	$ed  = wp_get_image_editor( $src );
+	if ( is_wp_error( $ed ) ) {
+		return $ed;
+	}
+	$size = $ed->get_size();
+	if ( ! empty( $size['width'] ) && $size['width'] > 2400 ) {
+		$ed->resize( 2400, null, false );
+	}
+	$ed->set_quality( 86 );
+	$dir    = dirname( $file );
+	$base   = preg_replace( '~(-scaled)?\.(jpe?g|png)$~i', '', wp_basename( $file ) );
+	$target = $dir . '/' . wp_unique_filename( $dir, $base . '.webp' );
+	$saved  = $ed->save( $target, 'image/webp' );
+	if ( is_wp_error( $saved ) ) {
+		return $saved;
+	}
+	// Köhnə fayllar (orijinal + kiçik ölçülər) silinir.
+	$old_meta = wp_get_attachment_metadata( $id );
+	$old      = array( $file, $src );
+	if ( ! empty( $old_meta['sizes'] ) ) {
+		foreach ( $old_meta['sizes'] as $s ) {
+			$old[] = $dir . '/' . $s['file'];
+		}
+	}
+	update_attached_file( $id, $saved['path'] );
+	wp_update_post( array( 'ID' => $id, 'post_mime_type' => 'image/webp' ) );
+	delete_post_meta( $id, '_wp_attachment_backup_sizes' );
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $saved['path'] ) );
+	foreach ( array_unique( $old ) as $f ) {
+		if ( $f !== $saved['path'] && is_file( $f ) ) {
+			@unlink( $f );
+		}
+	}
+	return true;
+}
+
+function mc_rest_webp( WP_REST_Request $r ) {
+	$p       = (array) $r->get_json_params();
+	$pending = mc_webp_pending();
+	$error   = null;
+	if ( ! empty( $p['step'] ) && $pending ) {
+		@set_time_limit( 300 );
+		$id  = array_shift( $pending );
+		$res = mc_webp_convert( $id );
+		if ( is_wp_error( $res ) ) {
+			$error = wp_basename( (string) get_attached_file( $id ) ) . ': ' . $res->get_error_message();
+		}
+		mc_bump_version();
+	}
+	$out = array( 'left' => count( $pending ), 'error' => $error );
+	if ( ! $pending ) {
+		$out['products'] = mc_get_products();
+	}
+	return $out;
+}

@@ -29,6 +29,7 @@ function mc_register_routes() {
 	$route( '/images', 'POST', 'mc_rest_images' );
 	$route( '/slides', 'POST', 'mc_rest_slides' );
 	$route( '/import', 'POST', 'mc_rest_import' );
+	$route( '/webp', 'POST', 'mc_rest_webp' );
 	$route( '/projects', 'POST', 'mc_rest_projects' );
 	$route( '/colors', 'POST', 'mc_rest_colors' );
 	$route( '/cards', 'POST', 'mc_rest_cards' );
@@ -79,6 +80,7 @@ function mc_rest_bootstrap() {
 		'images'    => mc_scan_images(),
 		'slides'    => mc_slides_for_admin(),
 		'import'    => mc_import_status(),
+		'webpLeft'  => count( mc_webp_pending() ),
 		'projects'  => mc_projects_for_admin(),
 		'cards'     => mc_cards_for_admin(),
 		'settings'  => mc_public_settings(),

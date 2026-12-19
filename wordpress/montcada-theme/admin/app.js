@@ -158,7 +158,33 @@
       (S.importErrors && S.importErrors.length ? '<details class="mc-import-err"><summary>Yüklənməyən şəkillər (' + S.importErrors.length + ")</summary><ul>" +
         S.importErrors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></details>" : "") +
       (im.left ? '<button type="button" class="mc-btn gold" data-import' + (S.importRun ? " disabled" : "") + ">" + (im.done ? "Davam et" : "Köçürməyə başla") + "</button>" : "") +
-      "</section>";
+      "</section>" + webpCard();
+  }
+  // Məhsul şəkillərindən JPG/PNG olanları WebP-ə çevirir (id dəyişmir, məhsullar toxunulmur).
+  function webpCard() {
+    var n = S.data.webpLeft || 0;
+    if (!n && !S.webpRun) return "";
+    return '<section class="mc-card"><h2>Məhsul şəkillərini WebP-ə çevir</h2>' +
+      '<p class="mc-hint">Məhsullarda ' + n + " şəkil JPG/PNG formatındadır. WebP-ə çevrilsə, daha yüngül olur və sayt tez açılır. Şəkillər məhsullarda yerində qalır.</p>" +
+      (S.webpRun ? '<p class="mc-import-text">' + esc(S.webpRun) + "</p>" : "") +
+      '<button type="button" class="mc-btn gold" data-webp' + (S.webpRun || S.importRun ? " disabled" : "") + ">WebP-ə çevir (" + n + ")</button></section>";
+  }
+  function runWebp() {
+    var errs = [];
+    S.webpRun = "Başlayır…"; render();
+    var step = function () {
+      api("webp", "POST", { step: 1 }).then(function (r) {
+        if (r.error) errs.push(r.error);
+        S.data.webpLeft = r.left;
+        if (r.products) S.data.products = r.products;
+        if (r.left && errs.length < 5) { S.webpRun = "Qalıb: " + r.left; render(); step(); }
+        else {
+          S.webpRun = ""; render();
+          toast(errs.length ? "Bəzi şəkillər çevrilmədi: " + errs.join("; ") : "Bütün şəkillər WebP-ə çevrildi", errs.length ? "err" : undefined);
+        }
+      }).catch(function (er) { S.webpRun = ""; render(); toast(er.message, "err"); });
+    };
+    step();
   }
   function runImport() {
     S.importErrors = S.importErrors || [];
@@ -176,7 +202,8 @@
           if (S.view === "settings") render();
           step();
         } else {
-          S.importRun = "";
+ S.importRun = "";
+          api("webp", "POST", {}).then(function (w) { S.data.webpLeft = w.left; render(); }).catch(function () {});
           render();
           toast(r.left ? "Dayandı: " + (st.error || "xəta") : "Bütün məhsullar köçürüldü", r.left ? "err" : undefined);
         }
@@ -1214,6 +1241,7 @@
       return;
     }
     if (t.hasAttribute("data-import")) { runImport(); return; }
+    if (t.hasAttribute("data-webp")) { runWebp(); return; }
     if (t.hasAttribute("data-go-import")) { S.view = "settings"; render(); var ic = document.getElementById("mc-import"); if (ic) ic.scrollIntoView(); return; }
     if (t.hasAttribute("data-save-settings")) {
       var body = {};
