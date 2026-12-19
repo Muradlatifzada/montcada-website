@@ -1896,7 +1896,7 @@ height:100%;
     line-height: 2.5;
 }
 
-.page-wall-panels footer {
+.page-wall-panels footer:not(.site-footer) {
     padding: 25px 5%;
     border-top: 1px solid #ffffff22;
     display: flex;
@@ -1959,7 +1959,6 @@ height:100%;
     grid-template-columns: 1fr;
     gap: 10px;
 }
-    }
 
     .page-wall-panels .panel-card {
         height: 160px;
@@ -1994,7 +1993,7 @@ height:100%;
         font-size: 31px;
     }
 
-    .page-wall-panels footer {
+    .page-wall-panels footer:not(.site-footer) {
         gap: 12px;
         flex-direction: column;
     }
@@ -2285,7 +2284,7 @@ height:100%;
   margin-right: 12px;
 }
 
-.page-parket footer {
+.page-parket footer:not(.site-footer) {
   padding: 18px 5.5%;
   display: flex;
   justify-content: space-between;
@@ -2420,7 +2419,7 @@ height:100%;
     font-size: 12px;
   }
 
-  .page-parket footer {
+  .page-parket footer:not(.site-footer) {
     padding: 15px 4%;
     font-size: 8px;
     gap: 10px;
@@ -3026,7 +3025,7 @@ height:100%;
   margin-right: 9px;
 }
 
-.page-spc footer {
+.page-spc footer:not(.site-footer) {
   display: flex;
   justify-content: space-between;
   gap: 15px;
@@ -3169,7 +3168,7 @@ height:100%;
     height: 11px;
   }
 
-  .page-spc footer {
+  .page-spc footer:not(.site-footer) {
     flex-direction: column;
   }
 }
@@ -3397,4 +3396,41 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
   .mc-fs img{max-width:100vw;max-height:calc(100vh - 140px);border-radius:0}
   .mc-fs-arrow{top:auto;bottom:14px;transform:none;width:46px;height:46px}
   .mc-fs-close{top:12px;right:12px}
+}
+
+/* =====================================
+   BÖYÜK EKRANLAR (1600px+ / 2K / 4K)
+   Məzmun ortada maksimum ~1600px enində qalır, fon şəkilləri isə bütün eni tutur.
+   Kiçik ekranlarda heç nə dəyişmir (max(...) orada köhnə faizi seçir).
+===================================== */
+:root{--gx-half:800px}
+@media (min-width:1051px){
+  .topbar{padding-left:max(5.5%,calc(50% - var(--gx-half)));padding-right:max(5.5%,calc(50% - var(--gx-half)))}
+  header{padding-left:max(5.5%,calc(50% - var(--gx-half)));padding-right:max(5.5%,calc(50% - var(--gx-half)))}
+  .benefits,.page-wall-panels .features,.page-spc .benefits{padding-left:max(5%,calc(50% - var(--gx-half)));padding-right:max(5%,calc(50% - var(--gx-half)))}
+  .site-benefits,.page-parket .benefits,.page-laminat .benefits{padding-left:max(5.5%,calc(50% - var(--gx-half)));padding-right:max(5.5%,calc(50% - var(--gx-half)))}
+  .section,.page-parket .section,.page-laminat .section,.deck-projects-page .projects-head,.deck-projects-page .projects-gallery,.mc-grid{padding-left:max(5.5%,calc(50% - var(--gx-half)));padding-right:max(5.5%,calc(50% - var(--gx-half)))}
+  .page-wall-panels .section,.page-spc .section{padding-left:max(5%,calc(50% - var(--gx-half)));padding-right:max(5%,calc(50% - var(--gx-half)))}
+  .page-decking .section{padding-left:max(7%,calc(50% - var(--gx-half)));padding-right:max(7%,calc(50% - var(--gx-half)))}
+  .site-footer .footer-bottom{padding-left:max(6%,calc(50% - var(--gx-half)));padding-right:max(6%,calc(50% - var(--gx-half)))}
+
+  /* Yuxarı slayddakı yazı bloku: padding faizlə idi, böyük ekranda yazı sıxılırdı.
+     İndi yazının eni sabitdir, sol boşluq məzmunla eyni xəttdədir. */
+  .hero-content,.page-mebel .hero-content{--hx:max(6%,calc(50% - var(--gx-half)));padding-left:var(--hx);padding-right:var(--hx);max-width:calc(590px + 2*var(--hx))}
+  .page-decking .hero-content{--hx:max(7%,calc(50% - var(--gx-half)));max-width:calc(440px + 2*var(--hx));padding-left:var(--hx);padding-right:var(--hx)}
+  .page-wall-panels .hero-content,.page-spc .hero-content{--hx:max(6%,calc(50% - var(--gx-half)));max-width:calc(480px + 2*var(--hx));padding-left:var(--hx);padding-right:var(--hx)}
+  .page-parket .hero-content{--hx:max(5.8%,calc(50% - var(--gx-half)));max-width:calc(405px + 2*var(--hx));padding-left:var(--hx);padding-right:var(--hx)}
+  .page-laminat .hero-content{--hx:max(5.8%,calc(50% - var(--gx-half)));max-width:calc(485px + 2*var(--hx));padding-left:var(--hx);padding-right:var(--hx)}
+}
+@media (min-width:1051px){
+  /* Slayd nöqtələri və oxları da məzmunla eyni xəttdə */
+  .hero-dots,.page-mebel .dots,.page-wall-panels .slide-controls,.page-laminat .dots,.page-spc .dots{left:max(6%,calc(50% - var(--gx-half)))}
+  .hero-arrows,.page-mebel .arrows,.page-parket .arrows,.page-laminat .arrows,.page-spc .arrows{right:max(5%,calc(50% - var(--gx-half)))}
+}
+/* Böyük ekranda yuxarı slayd hündürləşir ki, şəkil nazik zolaq kimi kəsilməsin. */
+@media (min-width:1600px){
+  .hero{height:clamp(410px,24vw,640px)}
+  .page-spc .hero{height:clamp(410px,24vw,640px)}
+  .page-parket .hero,.page-laminat .hero{height:clamp(310px,19vw,520px)}
+  .page-decking .hero{min-height:clamp(260px,19vw,560px)}
 }
