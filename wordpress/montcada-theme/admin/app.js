@@ -311,7 +311,17 @@
         '<aside class="mc-col-side">' +
           '<section class="mc-card"><h2>Qiymət</h2>' +
             '<label class="mc-label" for="mc-price">Qiymət (₼)</label><input id="mc-price" class="mc-input" inputmode="decimal" data-prop="price" value="' + esc(p.price) + '">' +
+            '<label class="mc-label" for="mc-pct">Endirim %</label>' +
+            '<div class="mc-pct-row"><span class="mc-pct-ico">%</span><select id="mc-pct" class="mc-input" data-pct>' +
+              '<option value="0">Endirim yoxdur</option>' +
+              (function () {
+                var cur = currentPct(p), o = "";
+                for (var i = 1; i <= 99; i++) o += '<option value="' + i + '"' + (i === cur ? " selected" : "") + ">−" + i + "%</option>";
+                return o;
+              })() +
+            "</select></div>" +
             '<label class="mc-label" for="mc-sale">Endirimli qiymət (₼)</label><input id="mc-sale" class="mc-input" inputmode="decimal" data-prop="sale_price" value="' + esc(p.sale_price) + '">' +
+            '<p class="mc-hint">Qiyməti yazıb faizi seçin — endirimli qiymət özü hesablanır. Ya da endirimli qiyməti yazıb faizi seçin — əvvəlki qiymət özü hesablanır.</p>' +
             '<div class="mc-price-preview">' + pricePreview(p) + "</div>" +
             '<p class="mc-hint">Endirimli qiymət boş qalsa, saytda yalnız əsas qiymət görünür. Qiymət boşdursa, “Qiymət üçün bizə yazın” yazılır.</p>' +
           "</section>" +
@@ -333,6 +343,35 @@
           "</section>" +
         "</aside>" +
       "</div>";
+  }
+
+  // Endirim faizi (qiymət və endirimli qiymətdən).
+  function currentPct(p) {
+    var sale = Number(p.sale_price), price = Number(p.price);
+    return sale && price && sale < price ? Math.round((1 - sale / price) * 100) : 0;
+  }
+  function round2(n) { return String(Math.round(n * 100) / 100); }
+  // Faiz seçiləndə və ya qiymət yazılanda o biri qiyməti hesabla.
+  // S.priceAnchor: istifadəçinin özünün yazdığı sahə ("price" və ya "sale_price").
+  function applyPct() {
+    var sel = root.querySelector("[data-pct]");
+    if (!sel || !S.edit) return;
+    var pct = Number(sel.value);
+    var priceEl = root.querySelector('[data-prop="price"]'), saleEl = root.querySelector('[data-prop="sale_price"]');
+    var price = parseFloat(String(S.edit.price).replace(",", ".")), sale = parseFloat(String(S.edit.sale_price).replace(",", "."));
+    if (!pct) {
+      // Endirim yoxdur: endirimli qiymət silinir (yalnız o yazılıbsa, əsas qiymətə keçir).
+      if (!price && sale) { S.edit.price = String(sale); priceEl.value = S.edit.price; }
+      S.edit.sale_price = ""; saleEl.value = "";
+    } else if (S.priceAnchor === "sale_price" && sale) {
+      S.edit.price = round2(sale / (1 - pct / 100)); priceEl.value = S.edit.price;
+    } else if (price) {
+      S.edit.sale_price = round2(price * (1 - pct / 100)); saleEl.value = S.edit.sale_price;
+    } else if (sale) {
+      S.edit.price = round2(sale / (1 - pct / 100)); priceEl.value = S.edit.price;
+    }
+    var pv = root.querySelector(".mc-price-preview");
+    if (pv) pv.innerHTML = pricePreview(S.edit);
   }
 
   function pricePreview(p) {
@@ -833,6 +872,7 @@
 
   root.addEventListener("change", function (e) {
     var el = e.target;
+    if (el.hasAttribute && el.hasAttribute("data-pct")) { applyPct(); return; }
     if (el.dataset && el.dataset.ppadd !== undefined && el.value) {
       readProjects();
       var it = S.projects[Number(el.dataset.ppadd)];
@@ -854,6 +894,13 @@
     if (el.dataset.prop === "price" || el.dataset.prop === "sale_price") {
       // qiymət önizləməsini yenilə (səhifəni yenidən çəkmədən, fokus itməsin)
       S.edit[el.dataset.prop] = el.value;
+      S.priceAnchor = el.dataset.prop;
+      var psel = root.querySelector("[data-pct]");
+      if (psel && Number(psel.value)) {
+        applyPct(); // faiz seçilibsə, o biri qiymət dərhal yenilənir
+      } else if (psel) {
+        psel.value = String(currentPct(S.edit)); // iki qiyməti əllə yazanda faiz özü görünür
+      }
       var pv = root.querySelector(".mc-price-preview");
       if (pv) pv.innerHTML = pricePreview(S.edit);
     }
@@ -873,10 +920,10 @@
     }
     // Məhsullar
     if (d.filter) { S.filter = d.filter; render(); return; }
-    if (t.hasAttribute("data-new")) { S.edit = newProduct(); S.view = "edit"; render(); window.scrollTo(0, 0); return; }
+    if (t.hasAttribute("data-new")) { S.priceAnchor = null; S.edit = newProduct(); S.view = "edit"; render(); window.scrollTo(0, 0); return; }
     if (d.edit) {
       var p = S.data.products.filter(function (x) { return String(x.id) === d.edit; })[0];
-      S.edit = JSON.parse(JSON.stringify(p)); S.view = "edit"; render(); window.scrollTo(0, 0); return;
+      S.priceAnchor = null; S.edit = JSON.parse(JSON.stringify(p)); S.view = "edit"; render(); window.scrollTo(0, 0); return;
     }
     if (d.del) {
       var pd = S.data.products.filter(function (x) { return String(x.id) === d.del; })[0];

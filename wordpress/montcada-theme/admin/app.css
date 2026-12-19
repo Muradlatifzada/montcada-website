@@ -241,3 +241,6 @@ textarea.mc-big { font-size: 20px; font-family: Georgia, "Times New Roman", seri
 .mc-icon-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .mc-icon-prev { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #fff; border: 1px solid #0002; }
 .mc-icon-prev.empty { display: grid; place-items: center; font: 700 28px Georgia, serif; color: #555; }
+.mc-pct-row { position: relative; }
+.mc-pct-row .mc-pct-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: #07140f; font-weight: 700; font-size: 13px; display: grid; place-items: center; pointer-events: none; }
+.mc-pct-row select { padding-left: 44px; }
