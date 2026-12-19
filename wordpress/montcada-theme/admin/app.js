@@ -139,6 +139,7 @@
     var q = S.search.trim().toLowerCase();
     return S.data.products.filter(function (p) {
       if (S.filter !== "all" && sectionOf(p.category) !== S.filter) return false;
+      if (S.filter !== "all" && S.subFilter && p.category !== S.subFilter) return false;
       if (q && (p.name.az + " " + p.name.ru + " " + p.name.en + " " + (p.code || "")).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
@@ -219,15 +220,28 @@
   function viewProducts() {
     var list = visibleProducts();
     var manual = !S.data.orderAuto;
-    var chips = '<button type="button" class="mc-chip' + (S.filter === "all" ? " on" : "") + '" data-filter="all">Hamısı</button>' +
+    var count = function (fn) { return S.data.products.filter(fn).length; };
+    var chips = '<button type="button" class="mc-chip' + (S.filter === "all" ? " on" : "") + '" data-filter="all">Hamısı <small>' + S.data.products.length + "</small></button>" +
       S.data.sections.map(function (s) {
-        return '<button type="button" class="mc-chip' + (S.filter === s.id ? " on" : "") + '" data-filter="' + s.id + '">' + esc(label(s.labelKey, s.id)) + "</button>";
+        var n = count(function (p) { return sectionOf(p.category) === s.id; });
+        return '<button type="button" class="mc-chip' + (S.filter === s.id ? " on" : "") + '" data-filter="' + s.id + '">' + esc(label(s.labelKey, s.id)) + " <small>" + n + "</small></button>";
       }).join("");
+    // Bölmə seçiləndə: onun səhifələri (kateqoriyaları) ikinci sırada.
+    var sec = S.data.sections.filter(function (s) { return s.id === S.filter; })[0];
+    var subChips = sec && sec.categories && sec.categories.length > 1
+      ? '<div class="mc-chips mc-subchips"><span class="mc-sub-label">Səhifə:</span>' +
+          '<button type="button" class="mc-chip' + (!S.subFilter ? " on" : "") + '" data-sub="">Hamısı <small>' + count(function (p) { return sectionOf(p.category) === sec.id; }) + "</small></button>" +
+          sec.categories.map(function (c) {
+            var n = count(function (p) { return p.category === c.id; });
+            return '<button type="button" class="mc-chip' + (S.subFilter === c.id ? " on" : "") + '" data-sub="' + esc(c.id) + '">' + esc(label(c.labelKey, c.id)) + " <small>" + n + "</small></button>";
+          }).join("") + "</div>"
+      : "";
 
-    var rows = list.map(function (p) {
+    var rows = list.map(function (p, idx) {
       var img = p.images[0];
       var c = S.data.colors.filter(function (x) { return x.id === p.color; })[0];
       return '<tr data-id="' + p.id + '"' + (manual ? ' draggable="true"' : "") + ">" +
+        '<td class="mc-no">' + (idx + 1) + "</td>" +
         (manual ? '<td class="mc-drag"><span class="mc-handle" title="Sürüşdür">⋮⋮</span>' +
           '<button type="button" class="mc-icon" data-move="-1" aria-label="Yuxarı">↑</button>' +
           '<button type="button" class="mc-icon" data-move="1" aria-label="Aşağı">↓</button></td>' : "") +
@@ -252,14 +266,15 @@
       '<div class="mc-tools">' +
         '<input type="search" class="mc-input mc-search" placeholder="Məhsul axtar…" aria-label="Məhsul axtar" value="' + esc(S.search) + '">' +
         '<div class="mc-chips">' + chips + "</div>" +
-      "</div>" +
+      "</div>" + subChips +
       '<div class="mc-order">' + checkbox("order-auto", S.data.orderAuto, "Avtomatik sıralama") +
         '<span class="mc-hint">' + (manual
           ? "Əl ilə sıralama: məhsulu tutub sürüşdür və ya ↑ ↓ düymələrini bas. Saytda bu sıra ilə görünür."
           : "Məhsullar yükləndiyi ardıcıllıqla göstərilir. Quş işarəsini götürsən, əl ilə qurduğun sıra geri qayıdır.") + "</span></div>" +
       (list.length
         ? '<div class="mc-table-wrap"><table class="mc-table"><thead><tr>' +
-            (manual ? '<th scope="col" style="width:92px">Sıra</th>' : "") +
+            '<th scope="col" class="mc-no">№</th>' +
+            (manual ? '<th scope="col" style="width:92px">Sürüşdür</th>' : "") +
             '<th scope="col">Məhsul</th><th scope="col">Kateqoriya</th><th scope="col">Rəng</th>' +
             '<th scope="col" class="num">Qiymət</th><th scope="col" class="num">Endirimli</th><th scope="col">Status</th><th scope="col"></th>' +
           "</tr></thead><tbody>" + rows + "</tbody></table></div>"
@@ -1006,7 +1021,8 @@
       S.view = d.go; render(); window.scrollTo(0, 0); return;
     }
     // Məhsullar
-    if (d.filter) { S.filter = d.filter; render(); return; }
+    if (d.filter) { S.filter = d.filter; S.subFilter = ""; render(); return; }
+    if (d.sub !== undefined) { S.subFilter = d.sub; render(); return; }
     if (t.hasAttribute("data-new")) { S.priceAnchor = null; S.edit = newProduct(); S.view = "edit"; render(); window.scrollTo(0, 0); return; }
     if (d.edit) {
       var p = S.data.products.filter(function (x) { return String(x.id) === d.edit; })[0];
