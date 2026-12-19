@@ -103,8 +103,47 @@
     ["settings", "Parametrlər", "Əlaqə, rənglər, tərcümə"]
   ];
 
+  // ---- Brauzerin "geri" düyməsi: hər bölmə / məhsul tarixçəyə yazılır ----
+  var navRestoring = false, lastNavKey = null;
+  function navKey() {
+    return [S.view, S.view === "edit" && S.edit ? (S.edit.id || "new") : "", S.filter, S.subFilter || "", S.slidePage || "", S.imageFile || ""].join("|");
+  }
+  function navState() {
+    return { mc: 1, view: S.view, editId: S.view === "edit" && S.edit ? S.edit.id || 0 : null, filter: S.filter, sub: S.subFilter || "", slidePage: S.slidePage || null, imageFile: S.imageFile || null };
+  }
+  function pushNav() {
+    var k = navKey();
+    if (k === lastNavKey) return;
+    if (lastNavKey === null) history.replaceState(navState(), "");
+    else if (!navRestoring) history.pushState(navState(), "");
+    lastNavKey = k;
+  }
+  window.addEventListener("popstate", function (e) {
+    var st = e.state;
+    if (!st || !st.mc || !S.data) return;
+    if (S.view === "edit" && st.view !== "edit" && S.editDirty && !confirm("Yadda saxlanmamış dəyişikliklər itəcək. Çıxılsın?")) {
+      history.pushState(navState(), ""); return;
+    }
+    S.view = st.view; S.filter = st.filter || "all"; S.subFilter = st.sub || "";
+    if (st.slidePage) S.slidePage = st.slidePage;
+    if (st.imageFile) S.imageFile = st.imageFile;
+    if (st.view === "edit") {
+      var prod = st.editId ? S.data.products.filter(function (x) { return x.id === st.editId; })[0] : null;
+      S.edit = prod ? JSON.parse(JSON.stringify(prod)) : newProduct();
+    } else {
+      S.edit = null;
+    }
+    S.editDirty = false;
+    navRestoring = true; render(); navRestoring = false;
+    window.scrollTo(0, 0);
+  });
+
+  root.addEventListener("input", function () { if (S.view === "edit") S.editDirty = true; }, true);
+
   function render() {
     if (!S.data) return;
+    if (S.view !== "edit") S.editDirty = false;
+    pushNav();
     var active = S.view === "edit" ? "products" : S.view;
     root.innerHTML =
       '<div class="mc-shell">' +
