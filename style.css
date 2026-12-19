@@ -3434,3 +3434,14 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
   .page-parket .hero,.page-laminat .hero{height:clamp(310px,19vw,520px)}
   .page-decking .hero{min-height:clamp(260px,19vw,560px)}
 }
+
+/* Üst zolaq (telefon / poçt / dil) — kiçik ekranlarda poçt nömrələrin üstünə düşməsin */
+@media (max-width:850px){
+  .topbar .top-email{position:static;left:auto;top:auto;transform:none;margin-left:auto}
+}
+@media (max-width:520px){
+  .topbar{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;column-gap:14px;row-gap:5px}
+  .topbar .top-contacts{grid-column:1;grid-row:1 / span 2}
+  .topbar .languages{position:static;grid-column:2;grid-row:1;justify-self:end}
+  .topbar .top-email{grid-column:2;grid-row:2;justify-self:end;margin-left:0}
+}
