@@ -203,7 +203,7 @@ function mc_rest_settings( WP_REST_Request $r ) {
 			$saved[ $k ] = sanitize_text_field( $p[ $k ] );
 		}
 	}
-	foreach ( array( 'hero_speed' => array( 2, 60 ), 'project_speed' => array( 0, 60 ) ) as $k => $lim ) {
+	foreach ( array( 'hero_speed' => array( 2, 60 ), 'project_speed' => array( 0, 60 ), 'products_speed' => array( 1, 60 ) ) as $k => $lim ) {
 		if ( isset( $p[ $k ] ) && '' !== $p[ $k ] ) {
 			$saved[ $k ] = max( $lim[0], min( $lim[1], (float) $p[ $k ] ) );
 		}

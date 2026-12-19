@@ -132,7 +132,7 @@ function mc_localize_html( $html, $name, $lang, $query = '' ) {
 
 	// 5) Dil məlumatı JS üçün + Google üçün hreflang/canonical.
 	$st    = mc_settings();
-	$head  = mc_favicon_links() . '<script>window.MC_SPEED=' . wp_json_encode( array( 'hero' => (float) $st['hero_speed'], 'projects' => (float) $st['project_speed'] ) ) . ';window.MC_LANG=' . wp_json_encode( $lang ) . ';window.MC_ROOT=' . wp_json_encode( mc_root_path() ) . ';window.MC_LANGS=' . wp_json_encode( mc_langs() ) . ';</script>' . "\n";
+	$head  = mc_favicon_links() . '<script>window.MC_SPEED=' . wp_json_encode( array( 'hero' => (float) $st['hero_speed'], 'projects' => (float) $st['project_speed'], 'products' => (float) ( $st['products_speed'] ?? 3 ) ) ) . ';window.MC_LANG=' . wp_json_encode( $lang ) . ';window.MC_ROOT=' . wp_json_encode( mc_root_path() ) . ';window.MC_LANGS=' . wp_json_encode( mc_langs() ) . ';</script>' . "\n";
 	$links = '';
 	if ( 'mehsul.html' !== $name || '' !== $query ) {
 		foreach ( mc_langs() as $l ) {

@@ -785,6 +785,7 @@
           '<div class="mc-speed">' +
             '<label class="mc-label" for="mc-sp-hero">Yuxarı slaydlar (saniyə)</label><input id="mc-sp-hero" class="mc-input" type="number" min="2" max="60" data-speed="hero_speed" value="' + esc(st.hero_speed) + '">' +
             '<label class="mc-label" for="mc-sp-proj">Layihə karuseli (saniyə, 0 = dayanıq)</label><input id="mc-sp-proj" class="mc-input" type="number" min="0" max="60" data-speed="project_speed" value="' + esc(st.project_speed) + '">' +
+            '<label class="mc-label" for="mc-sp-prod">Ana səhifə: məhsul karuseli (saniyə)</label><input id="mc-sp-prod" class="mc-input" type="number" min="1" max="60" data-speed="products_speed" value="' + esc(st.products_speed || 3) + '">' +
             '<button type="button" class="mc-btn small gold" data-save-speed>Sürəti saxla</button>' +
           "</div>" +
         "</nav>" +
