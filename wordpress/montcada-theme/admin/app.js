@@ -181,7 +181,7 @@
       '<div class="mc-order">' + checkbox("order-auto", S.data.orderAuto, "Avtomatik sıralama") +
         '<span class="mc-hint">' + (manual
           ? "Əl ilə sıralama: məhsulu tutub sürüşdür və ya ↑ ↓ düymələrini bas. Saytda bu sıra ilə görünür."
-          : "Məhsullar yükləndiyi ardıcıllıqla göstərilir. Sıranı özün dəyişmək üçün quş işarəsini götür.") + "</span></div>" +
+          : "Məhsullar yükləndiyi ardıcıllıqla göstərilir. Quş işarəsini götürsən, əl ilə qurduğun sıra geri qayıdır.") + "</span></div>" +
       (list.length
         ? '<div class="mc-table-wrap"><table class="mc-table"><thead><tr>' +
             (manual ? '<th scope="col" style="width:92px">Sıra</th>' : "") +
@@ -955,7 +955,7 @@
     if (d.check) {
       if (d.check === "order-auto") {
         var to = !S.data.orderAuto;
-        if (to && !confirm("Avtomatik sıralamaya qayıdılsın? Məhsullar yenidən yükləndiyi ardıcıllıqla düzüləcək.")) return;
+        if (to && !confirm("Avtomatik sıralamaya keçilsin? Saytda məhsullar yükləndiyi ardıcıllıqla görünəcək.\n\nSizin qurduğunuz sıra silinmir — quş işarəsini yenidən götürsəniz, həmin sıra geri qayıdacaq.")) return;
         busy(true);
         api("order", "POST", { auto: to }).then(function (r) {
           busy(false); S.data.orderAuto = r.orderAuto; S.data.products = r.products; render();

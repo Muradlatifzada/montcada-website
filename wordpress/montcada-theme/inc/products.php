@@ -169,14 +169,26 @@ function mc_next_menu_order() {
 	return (int) $wpdb->get_var( "SELECT MAX(menu_order) FROM {$wpdb->posts} WHERE post_type = 'mc_product'" ) + 1;
 }
 
+/** Əl ilə sıra əvvəllər qurulubmu (menu_order yazılıbmı). */
+function mc_has_manual_order() {
+	if ( 'yes' === get_option( 'mc_manual_order_saved', 'no' ) ) {
+		return true;
+	}
+	// Bu yenilənmədən əvvəl qurulmuş sıra da qorunsun: sıra nömrələri artıq yazılıbsa, toxunma.
+	global $wpdb;
+	return (int) $wpdb->get_var( "SELECT MAX(menu_order) FROM {$wpdb->posts} WHERE post_type = 'mc_product'" ) > 0;
+}
+
 /** Sıralamanı yadda saxlayır. $ids verilibsə, əl ilə sıra budur. */
 function mc_save_order( $auto, $ids = null ) {
-	if ( ! $auto && mc_order_auto() && ! $ids ) {
-		// Əl ilə rejimə ilk keçid: indiki (avtomatik) sıranı götür.
+	if ( ! $auto && mc_order_auto() && ! $ids && ! mc_has_manual_order() ) {
+		// Əl ilə rejimə İLK keçid: indiki (avtomatik) sıranı götür.
+		// Əvvəl əl ilə sıra qurulubsa, ona toxunulmur — geri qayıdanda həmin sıra bərpa olunur.
 		$ids = wp_list_pluck( mc_get_products(), 'id' );
 	}
 	update_option( 'mc_order_auto', $auto ? 'yes' : 'no' );
 	if ( is_array( $ids ) ) {
+		update_option( 'mc_manual_order_saved', 'yes', false );
 		foreach ( array_values( $ids ) as $i => $pid ) {
 			$pid = (int) $pid;
 			if ( 'mc_product' === get_post_type( $pid ) ) {
