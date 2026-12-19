@@ -175,6 +175,7 @@
       b.addEventListener("click", function () { go(Number(b.dataset.i)); });
     });
     var main = root.querySelector(".mc-main"), startX = null;
+    attachZoom(main, imgs, function () { return slide; }, function (i) { if (i !== slide) go(i); });
     main.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
     main.addEventListener("touchend", function (e) {
       if (startX === null || imgs.length < 2) return;
@@ -246,6 +247,7 @@
         '<div class="qv-btns"><a class="qv-wa" target="_blank" rel="noopener" href="' + esc(whatsappLink(p, full)) + '">' + esc(t("products.write", "Bizə yazın")) + "</a>" +
           '<a class="qv-full" href="' + esc(productUrl(p)) + '">' + esc(t("products.fullPage", "Ətraflı səhifə")) + " →</a></div>" +
       "</div>";
+    attachZoom(qv.querySelector(".qv-main"), imgs, function () { return qvSlide; }, function (i) { if (i !== qvSlide) { qvSlide = i; qvRender(); } });
   }
 
   function qvGo(i) {
@@ -325,4 +327,88 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", renderAll);
   else renderAll();
   document.addEventListener("siteLanguageChanged", function () { renderAll(); if (qv && !qv.hidden) qvRender(); });
+
+  // ========== Şəkil: lupa (siçanla yaxınlaşdırma) və tam ekran baxış ==========
+  var fsBox = null, fsImgs = [], fsIdx = 0, fsDone = null;
+  // Siçan şəklin üstündə: şəkil kursorun olduğu yerdən böyüyür (çərçivənin içində).
+  function attachZoom(frame, imgs, getIdx, setIdx) {
+    if (!frame) return;
+    var img = frame.querySelector("img");
+    if (!img) return;
+    frame.classList.add("mc-zoomable");
+    var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (fine) {
+      frame.addEventListener("mousemove", function (e) {
+        if (e.target.closest("button")) { img.classList.remove("mc-zoomed"); return; }
+        var r = frame.getBoundingClientRect();
+        img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + "% " + ((e.clientY - r.top) / r.height * 100) + "%";
+        img.classList.add("mc-zoomed");
+      });
+      frame.addEventListener("mouseleave", function () { img.classList.remove("mc-zoomed"); });
+    }
+    img.addEventListener("click", function () { fsOpen(imgs, getIdx(), setIdx); });
+  }
+  function fsBuild() {
+    fsBox = document.createElement("div");
+    fsBox.className = "mc-fs";
+    fsBox.hidden = true;
+    fsBox.setAttribute("role", "dialog");
+    fsBox.setAttribute("aria-modal", "true");
+    fsBox.innerHTML = '<img alt="">' +
+      '<button type="button" class="mc-fs-close" aria-label="' + esc(t("products.close", "Bağla")) + '">×</button>' +
+      '<button type="button" class="mc-fs-arrow prev" aria-label="' + esc(t("decking.prevProduct", "Əvvəlki")) + '">‹</button>' +
+      '<button type="button" class="mc-fs-arrow next" aria-label="' + esc(t("decking.nextProduct", "Növbəti")) + '">›</button>' +
+      '<span class="mc-fs-count"></span>';
+    document.body.appendChild(fsBox);
+    fsBox.addEventListener("click", function (e) {
+      if (e.target.closest(".mc-fs-close") || e.target === fsBox) return fsClose();
+      if (e.target.closest(".mc-fs-arrow.prev")) return fsGo(fsIdx - 1);
+      if (e.target.closest(".mc-fs-arrow.next")) return fsGo(fsIdx + 1);
+    });
+    var sx = null;
+    fsBox.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    fsBox.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) fsGo(fsIdx + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+    // Tam ekran açıqdırsa, klavişlər yalnız ona aiddir (arxadakı pəncərəyə yox).
+    window.addEventListener("keydown", function (e) {
+      if (fsBox.hidden) return;
+      if (e.key === "Escape") fsClose();
+      else if (e.key === "ArrowLeft") fsGo(fsIdx - 1);
+      else if (e.key === "ArrowRight") fsGo(fsIdx + 1);
+      else return;
+      e.preventDefault(); e.stopImmediatePropagation();
+    }, true);
+  }
+  function fsShow() {
+    var im = fsImgs[fsIdx];
+    fsBox.querySelector("img").src = im ? im.url : "";
+    var many = fsImgs.length > 1;
+    fsBox.querySelectorAll(".mc-fs-arrow").forEach(function (b) { b.hidden = !many; });
+    var c = fsBox.querySelector(".mc-fs-count");
+    c.hidden = !many;
+    c.textContent = (fsIdx + 1) + " / " + fsImgs.length;
+  }
+  function fsGo(i) {
+    if (fsImgs.length < 2) return;
+    fsIdx = (i + fsImgs.length) % fsImgs.length;
+    fsShow();
+  }
+  function fsOpen(imgs, idx, done) {
+    if (!imgs || !imgs.length) return;
+    if (!fsBox) fsBuild();
+    fsImgs = imgs; fsIdx = idx || 0; fsDone = done;
+    fsShow();
+    fsBox.hidden = false;
+    document.documentElement.classList.add("mc-fs-lock");
+    fsBox.querySelector(".mc-fs-close").focus();
+  }
+  function fsClose() {
+    fsBox.hidden = true;
+    document.documentElement.classList.remove("mc-fs-lock");
+    if (fsDone) fsDone(fsIdx); // səhifədəki şəkil də baxılan şəklə keçir
+  }
 })();
