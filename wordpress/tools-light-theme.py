@@ -14,7 +14,7 @@ def lum(rgb): return (0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255
 def fmt(rgb,a):
     if a is None or a>=0.999: return '#%02x%02x%02x'%rgb
     return 'rgba(%d,%d,%d,%s)'%(rgb+(round(a,3),))
-CREAMS=[(0.00,(239,232,220)),(0.06,(234,226,212)),(0.10,(228,219,203)),(0.16,(220,209,191)),(0.25,(210,197,177))]
+CREAMS=[(0.00,(232,224,210)),(0.06,(227,218,203)),(0.10,(221,211,194)),(0.16,(213,202,183)),(0.25,(204,191,170))]
 def dark_to_cream(rgb):
     L=lum(rgb); best=CREAMS[0][1]
     for t,c in CREAMS:
@@ -98,8 +98,8 @@ def walk(text,wrap):
         i=k
 walk(src,[])
 manual='''
-html.theme-light{--bg:#efe8dc;--panel:#e7dece;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
-html.theme-light body{background:#efe8dc;color:#1c2820}
+html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
+html.theme-light body{background:#e8e0d2;color:#1c2820}
 html.theme-light{--gold:#ab8545}
 /* Şəkil üstündəki yazılar (yuxarı slayd, kateqoriya kartları) açıq rəngdə qalır */
 html.theme-light .hero,html.theme-light .category-card,html.theme-light .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-fs,html.theme-light .lb{--cream:#eee6d8;--muted:#cfc8ba;--gold:#c5a36a;color:#eee6d8}
