@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{
 --bg:#07140f;
 --panel:#0c1d16;
@@ -3716,9 +3716,9 @@ header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;align-self:au
 .spc-feat span{display:block;font:400 13.5px/1.45 "DM Sans",sans-serif;opacity:.82}
 @media (max-width:560px){.spc-feats{grid-template-columns:1fr}}
 
-/* Menyu şrifti: DM Sans (e və c aydın seçilir) */
-#mainNav a,html body #siteHeader #mainNav a{font-family:"DM Sans",sans-serif!important;font-weight:600!important;letter-spacing:.01em}
-.subbar a{font-family:"DM Sans",sans-serif}
+/* Menyu şrifti: Lora (e və c aydın seçilir) */
+#mainNav a,html body #siteHeader #mainNav a{font-family:"Lora",Georgia,serif!important;font-weight:600!important;letter-spacing:.01em}
+.subbar a{font-family:"Lora",Georgia,serif;font-weight:600}
 
 /* ===== LIGHT THEME (auto) ===== */
 
