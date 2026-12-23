@@ -3593,6 +3593,12 @@ html.theme-light:root body,html.theme-light section:not(.hero):not(.hp-about):no
   #siteHeader.scrolled .subbar{margin:6px 0 0;border-radius:22px}
 }
 
+/* Avtomatik sığdırma (header.js): uzun dillərdə (RU) menyu kiçilir, çölə çıxmır */
+@media (min-width:851px){
+  header.fitted #mainNav a{font-size:var(--nav-fs)!important}
+  header.fitted #mainNav{gap:var(--nav-gap)!important}
+}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
