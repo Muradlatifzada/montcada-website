@@ -109,6 +109,10 @@ tail='''
 /* Kartların aşağısındakı "duman" azaldılıb: qısa, yüngül kölgə; yazı açıq rəngdə */
 html.theme-light .category-card:after,html.theme-light .page-decking .collection-card:after,html.theme-light .page-parket .card:after,html.theme-light .page-laminat .card:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
 html.theme-light .category-label,html.theme-light .collection-info,html.theme-light .page-parket .card .card-label,html.theme-light .page-laminat .card .card-label{text-shadow:0 1px 10px rgba(0,0,0,.45)}
+html.theme-light .page-mebel .category:after{inset:50% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
+html.theme-light .page-mebel .cattext h3{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+html.theme-light .page-mebel .cattext p,html.theme-light .page-mebel .cattext span{color:#f1ebe0;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html.theme-light .page-mebel .cattext b{color:#e2c48d}
 /* Yuxarı menyu: fondan bir az tünd, ayrıca seçilsin */
 html.theme-light .topbar{background:#b9c09c;color:#25301f}
 html.theme-light header{background:#f4eee4;border-bottom:1px solid rgba(171,133,69,.35);box-shadow:0 4px 18px rgba(70,50,25,.08)}
