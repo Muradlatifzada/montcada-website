@@ -13,7 +13,22 @@ SKIP = {".git", ".github", "wordpress", "locales", "README.md", ".gitignore",
         "a_refined_high_end_logo_banner_dark_forest_green.png"}  # istifadə olunmur
 
 
+def refresh_light_theme():
+    """style.css-in sonundakı açıq krem mövzu bölməsini (html.theme-light) yenidən yaradır."""
+    import subprocess
+    css = os.path.join(REPO, "style.css")
+    tmp = css + ".light"
+    subprocess.check_call([sys.executable, os.path.join(HERE, "tools-light-theme.py"), css, tmp])
+    base = open(css, encoding="utf-8").read()
+    mark = "/* ===== LIGHT THEME (auto) ===== */"
+    if mark in base:
+        base = base[:base.index(mark)].rstrip() + "\n\n"
+    open(css, "w", encoding="utf-8").write(base + open(tmp, encoding="utf-8").read())
+    os.remove(tmp)
+
+
 def build(dest_theme_dir):
+    refresh_light_theme()
     site = os.path.join(dest_theme_dir, "site")
     if os.path.exists(site):
         shutil.rmtree(site)

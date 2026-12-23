@@ -208,6 +208,9 @@ function mc_rest_settings( WP_REST_Request $r ) {
 			$saved[ $k ] = max( $lim[0], min( $lim[1], (float) $p[ $k ] ) );
 		}
 	}
+	if ( isset( $p['site_theme'] ) ) {
+		$saved['site_theme'] = 'dark' === $p['site_theme'] ? 'dark' : 'light';
+	}
 	if ( isset( $p['map_url'] ) ) {
 		$saved['map_url'] = esc_url_raw( $p['map_url'] );
 	}

@@ -148,6 +148,10 @@ function mc_localize_html( $html, $name, $lang, $query = '' ) {
 		$links .= '<meta name="robots" content="noindex, nofollow">' . "\n";
 	}
 	$html = preg_replace( '~<head>~i', "<head>\n" . $head, $html, 1 );
+	// Saytın rəng mövzusu: açıq krem (standart) və ya tünd yaşıl.
+	if ( 'dark' !== ( $st['site_theme'] ?? 'light' ) ) {
+		$html = preg_replace( '~<html\b([^>]*)>~i', '<html$1 class="theme-light">', $html, 1 );
+	}
 	$html = preg_replace( '~</head>~i', $links . '</head>', $html, 1 );
 
 	// 6) Sürət: yuxarıdakı slaydların yalnız birincisi dərhal yüklənsin, qalanları səhifə açılandan sonra.

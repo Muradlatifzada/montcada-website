@@ -1057,6 +1057,12 @@
             '<button type="button" class="mc-btn gold" data-site-icon>' + (s.site_icon ? "İkonu dəyiş" : "İkon seç") + "</button>" +
             (s.site_icon ? '<button type="button" class="mc-btn" data-site-icon-del>Sil</button>' : "") +
           "</div></section>" +
+        '<section class="mc-card"><h2>Saytın rəngi</h2>' +
+          '<p class="mc-hint">Bütün saytın fon rəngi. İstənilən vaxt dəyişmək olar.</p>' +
+          '<div class="mc-theme-pick">' +
+            '<button type="button" class="mc-theme-opt' + ((s.site_theme || "light") !== "dark" ? " on" : "") + '" data-sitetheme="light"><span style="background:#f6f1e9;border-color:#d6cab8"></span>Açıq krem</button>' +
+            '<button type="button" class="mc-theme-opt' + (s.site_theme === "dark" ? " on" : "") + '" data-sitetheme="dark"><span style="background:#07140f"></span>Tünd yaşıl</button>' +
+          "</div></section>" +
         importCard() +
         colorsCard() +
         '<section class="mc-card"><h2>Avtomatik tərcümə</h2>' +
@@ -1408,6 +1414,13 @@
         if (sel[0].width && sel[0].height && Math.abs(sel[0].width - sel[0].height) > 4) toast("Diqqət: şəkil kvadrat deyil, ikon kəsik görünə bilər.", "warn");
         setIcon(sel[0].id);
       });
+      return;
+    }
+    if (d.sitetheme) {
+      busy(true);
+      api("settings", "POST", { site_theme: d.sitetheme }).then(function (r) {
+        busy(false); S.data.settings = r.settings; render(); toast("Saytın rəngi dəyişdi");
+      }).catch(function (er) { busy(false); toast(er.message, "err"); });
       return;
     }
     if (t.hasAttribute("data-import")) { runImport(); return; }

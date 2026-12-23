@@ -51,6 +51,7 @@ function mc_settings() {
 		'hero_speed'    => 10, // yuxarı slaydlar, saniyə
 		'project_speed' => 5,  // layihə karuselləri, saniyə (0 = avtomatik sürüşmə yoxdur)
 		'products_speed' => 3, // ana səhifədəki məhsul karuseli, saniyə
+		'site_theme'     => 'light', // light = açıq krem, dark = tünd yaşıl
 	);
 	$saved = get_option( 'mc_settings', array() );
 	return array_merge( $defaults, is_array( $saved ) ? $saved : array() );

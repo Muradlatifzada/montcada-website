@@ -1,0 +1,109 @@
+import re, colorsys, sys
+css=open(sys.argv[1]).read()
+end_marker='/* ===== LIGHT THEME (auto) ===== */'
+if end_marker in css: css=css[:css.index(end_marker)]
+src=re.sub(r'/\*.*?\*/',lambda m:' '*len(m.group()),css,flags=re.S)
+
+SKIP=re.compile(r'category-card|category-label|collection-card|hero|slide|shade|overlay|\.lb|lb-|mc-fs|qv-count|pg-count|pc-section|pc-play|mc-count|soon-badge|\.dots|dot\b|arrow|deck-media|about-photo|banner-img|caption|\.mc-new|mc-stock|badge|hp-tile\.cutout|hp-slide|hp-cut|mc-zoom|whatsapp|wa-|qv-back|lb-back',re.I)
+def hex2rgb(h):
+    h=h.lstrip('#')
+    if len(h) in(3,4): h=''.join(c*2 for c in h)
+    a=int(h[6:8],16)/255 if len(h)==8 else None
+    return tuple(int(h[i:i+2],16) for i in (0,2,4)),a
+def lum(rgb): return (0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255
+def fmt(rgb,a):
+    if a is None or a>=0.999: return '#%02x%02x%02x'%rgb
+    return 'rgba(%d,%d,%d,%s)'%(rgb+(round(a,3),))
+CREAMS=[(0.00,(246,241,233)),(0.06,(241,234,222)),(0.10,(234,226,212)),(0.16,(226,216,200)),(0.25,(214,202,184))]
+def dark_to_cream(rgb):
+    L=lum(rgb); best=CREAMS[0][1]
+    for t,c in CREAMS:
+        if L>=t: best=c
+    return best
+def light_to_text(rgb):
+    L=lum(rgb)
+    if L>0.85: return (28,40,32)
+    if L>0.7: return (52,62,55)
+    return (88,94,86)
+GOLD=(197,163,106)
+def conv(val,prop):
+    def rep(rgb,a):
+        L=lum(rgb)
+        is_gold=abs(rgb[0]-197)<30 and abs(rgb[1]-163)<30 and abs(rgb[2]-106)<35
+        if prop=='color':
+            if is_gold: return fmt((150,113,52),a)
+            if L>0.55: return fmt(light_to_text(rgb),a)
+            if L<0.2: return fmt((246,241,233),a) if False else None
+            return None
+        if prop.startswith('border') or prop=='outline' or prop=='box-shadow':
+            if is_gold: return fmt((176,140,80),a)
+            if prop=='box-shadow': return None
+            if L<0.25: return fmt((214,202,184),a)
+            return None
+        # background
+        if is_gold: return None
+        if L<0.25: return fmt(dark_to_cream(rgb),a)
+        return None
+    changed=[False]
+    def hx(m):
+        rgb,a=hex2rgb(m.group())
+        r=rep(rgb,a)
+        if r: changed[0]=True; return r
+        return m.group()
+    def rg(m):
+        p=[x.strip() for x in m.group(1).split(',')]
+        try: rgb=tuple(int(float(x)) for x in p[:3]); a=float(p[3]) if len(p)>3 else None
+        except: return m.group()
+        r=rep(rgb,a)
+        if r: changed[0]=True; return r
+        return m.group()
+    v=re.sub(r'#[0-9a-fA-F]{3,8}\b',hx,val)
+    v=re.sub(r'rgba?\(([^)]*)\)',rg,v)
+    # css vars
+    return v if changed[0] else None
+out=[]
+def walk(text,wrap):
+    i=0;n=len(text)
+    while i<n:
+        j=text.find('{',i)
+        if j<0: break
+        head=text[i:j].strip().split(';')[-1].strip()
+        # find matching brace
+        d=1;k=j+1
+        while k<n and d:
+            if text[k]=='{': d+=1
+            elif text[k]=='}': d-=1
+            k+=1
+        body=text[j+1:k-1]
+        if head.startswith('@media') or head.startswith('@supports'):
+            walk(body,wrap+[head])
+        elif head.startswith('@'):
+            pass
+        else:
+            sels=[s.strip() for s in head.split(',') if s.strip()]
+            sels=[s for s in sels if not SKIP.search(s) and not s.startswith(':root') and s not in('html',)]
+            if sels:
+                decls=[]
+                for dcl in body.split(';'):
+                    if ':' not in dcl: continue
+                    p,v=dcl.split(':',1); p=p.strip().lower(); v=v.strip()
+                    if p in('color','background','background-color','background-image','border','border-color','border-top','border-bottom','border-left','border-right','border-top-color','border-bottom-color','outline'):
+                        nv=conv(v,'color' if p=='color' else ('background' if p.startswith('background') else 'border'))
+                        if nv: decls.append('%s:%s!important'%(p,nv) if False else '%s:%s'%(p,nv))
+                if decls:
+                    pre=[('html.theme-light '+s if not s.startswith('body') else 'html.theme-light '+s) for s in sels]
+                    rule=','.join(pre)+'{'+';'.join(decls)+'}'
+                    for w in reversed(wrap): rule=w+'{'+rule+'}'
+                    out.append(rule)
+        i=k
+walk(src,[])
+manual='''
+html.theme-light{--bg:#f6f1e9;--panel:#efe7da;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
+html.theme-light body{background:#f6f1e9;color:#1c2820}
+html.theme-light{--gold:#ab8545}
+/* Şəkil üstündəki yazılar (yuxarı slayd, kateqoriya kartları) açıq rəngdə qalır */
+html.theme-light .hero,html.theme-light .category-card,html.theme-light .collection-card,html.theme-light .mc-fs,html.theme-light .lb{--cream:#eee6d8;--muted:#cfc8ba;--gold:#c5a36a;color:#eee6d8}
+html.theme-light header .logo img,html.theme-light .site-logo img{border-radius:6px}
+'''
+open(sys.argv[2],'w').write(end_marker+'\n'+manual+'\n'.join(out)+'\n')
+print(len(out),'rules')

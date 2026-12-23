@@ -344,7 +344,7 @@
     if (!img) return;
     frame.classList.add("mc-zoomable");
     var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (fine) {
+    if (fine && false) { // lupa kursoru qalır, şəkil yaxınlaşmır (istifadəçinin istəyi)
       frame.addEventListener("mousemove", function (e) {
         if (e.target.closest("button")) { img.classList.remove("mc-zoomed"); return; }
         var r = frame.getBoundingClientRect();

@@ -270,3 +270,7 @@ tr.mc-flash > *{animation:mcFlash 2.5s ease}
 .mc-picker-foot [data-pk-ok]{margin-left:auto}
 .mc-dotbtn{border:0;background:none;padding:4px;cursor:pointer;border-radius:50%}
 .mc-dotbtn:hover{box-shadow:0 0 0 2px #c5a36a}
+.mc-theme-pick{display:flex;gap:12px;flex-wrap:wrap}
+.mc-theme-opt{display:flex;align-items:center;gap:10px;padding:10px 16px;border:2px solid #0002;border-radius:10px;background:#fff;cursor:pointer;font:inherit}
+.mc-theme-opt span{width:34px;height:34px;border-radius:8px;border:1px solid #0003}
+.mc-theme-opt.on{border-color:#c5a36a;box-shadow:0 0 0 3px #c5a36a33}
