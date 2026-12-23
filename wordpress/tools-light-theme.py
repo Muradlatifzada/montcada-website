@@ -122,12 +122,13 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 2px 4px rgba(60,42,20,.14),0 12px 24px rgba(60,42,20,.18),0 30px 60px rgba(60,42,20,.24);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
 html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
-/* Yuxarı slaydlar: kölgə/duman yoxdur — şəkil təmiz; yazılar tünd, oxunsun deyə yüngül ağ parıltı */
+/* Yuxarı slaydlar: qara kölgə əvəzinə ağ (krem) duman, yazılar tünd */
 html.theme-light .hero{--cream:#1c2820;--muted:#3a4238;--gold:#8a6424;color:#1c2820}
-html.theme-light .hero-shade,html.theme-light .page-mebel .shade,html.theme-light .mc-hshade,html.theme-light .page-spc .hero:after,html.theme-light .page-wall-panels .hero:after,html.theme-light .page-parket .hero:after,html.theme-light .page-laminat .hero:after{background:none!important}
-html.theme-light .page-decking .hero{background-image:url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=85")}
-html.theme-light .hero h1,html.theme-light .hero h2,html.theme-light .hero .hero-title{color:#1c2820!important;text-shadow:0 0 18px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.9)!important}
-html.theme-light .hero p,html.theme-light .hero .hero-text,html.theme-light .hero .hero-desc{color:#1f2a20!important;font-weight:600;text-shadow:0 0 12px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95)!important}
+html.theme-light .hero-shade{background:linear-gradient(90deg,rgba(247,242,234,.93) 0%,rgba(247,242,234,.78) 30%,rgba(247,242,234,.35) 58%,rgba(247,242,234,0) 82%)!important}
+html.theme-light .page-mebel .shade,html.theme-light .mc-hshade,html.theme-light .page-spc .hero:after,html.theme-light .page-wall-panels .hero:after,html.theme-light .page-parket .hero:after,html.theme-light .page-laminat .hero:after{background:linear-gradient(90deg,rgba(247,242,234,.94) 0%,rgba(247,242,234,.80) 30%,rgba(247,242,234,.35) 58%,rgba(247,242,234,0) 82%)!important}
+html.theme-light .page-decking .hero{background-image:linear-gradient(90deg,rgba(247,242,234,.94) 0%,rgba(247,242,234,.80) 30%,rgba(247,242,234,.35) 58%,rgba(247,242,234,0) 82%),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1900&q=85")}
+html.theme-light .hero h1,html.theme-light .hero h2,html.theme-light .hero .hero-title{color:#1c2820!important;text-shadow:none!important}
+html.theme-light .hero p,html.theme-light .hero .hero-text,html.theme-light .hero .hero-desc{color:#2f3a2f!important;text-shadow:none!important}
 html.theme-light .hero .kicker,html.theme-light .hero .eyebrow,html.theme-light .hero .hero-kicker,html.theme-light .hero .breadcrumb a{color:#8a6424!important}
 html.theme-light .hero .btn:not(.primary):not(.gold){color:#1c2820!important;border-color:rgba(28,40,32,.55)!important;background:rgba(255,255,255,.35)!important}
 html.theme-light .site-footer .social-icons a{color:#80612c;border-color:rgba(128,97,44,.55);background:rgba(255,255,255,.25)}
