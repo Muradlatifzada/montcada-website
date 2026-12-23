@@ -27,9 +27,9 @@ const MONTCADA_HEADER_HTML = `
     <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
   </button>
   <div class="lang-menu" role="menu">
-    <a href="#" data-lang="az" role="menuitem">AZ · Azərbaycan</a>
-    <a href="#" data-lang="ru" role="menuitem">RU · Русский</a>
-    <a href="#" data-lang="en" role="menuitem">EN · English</a>
+    <a href="#" data-lang="az" role="menuitem">AZ</a>
+    <a href="#" data-lang="ru" role="menuitem">RU</a>
+    <a href="#" data-lang="en" role="menuitem">EN</a>
   </div>
 </div>
 </header>

@@ -3505,14 +3505,14 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
 .lang-current .globe{width:21px;height:21px;flex:none}
 .lang-current .chev{width:12px;height:12px;flex:none;opacity:.65;transition:transform .2s}
 .lang-switch.open .chev{transform:rotate(180deg)}
-.lang-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:170px;padding:6px;background:var(--panel);border:1px solid rgba(197,163,106,.4);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:60}
+.lang-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:84px;padding:6px;background:var(--panel);border:1px solid rgba(197,163,106,.4);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:60}
 .lang-switch.open .lang-menu{opacity:1;visibility:visible;transform:none}
-.lang-menu a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;font:600 14px "DM Sans",sans-serif;white-space:nowrap;color:inherit}
+.lang-menu a{display:block;text-align:center;letter-spacing:.06em;padding:9px 14px;border-radius:7px;text-decoration:none;font:600 14px "DM Sans",sans-serif;white-space:nowrap;color:inherit}
 .lang-menu a:hover{background:rgba(197,163,106,.16)}
 .lang-menu a.active{color:var(--gold);font-weight:700}
 @media (max-width:850px){
   .lang-switch{margin-left:auto;margin-right:2px;padding-left:0;border-left:0}
-  .lang-menu{right:-50px}
+  .lang-menu{right:0}
   header .brand{order:0}
   header .lang-switch{order:1}
   header .menu-toggle{order:2;margin-left:0}
