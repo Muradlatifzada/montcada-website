@@ -95,6 +95,32 @@ links.forEach(link => {
 });
 markActive();
 
+// Seriyalar / kateqoriyalar: menyu bəndinin altında açılan siyahı (bütün səhifələrdə).
+const SUBMENU = {
+  "mebel.html": [["qonaq-otagi.html","furnitureCategoryNav.living","Qonaq otağı"],["yataq-otagi.html","furnitureCategoryNav.bedroom","Yataq otağı"],["yemek-otagi.html","furnitureCategoryNav.dining","Yemək otağı"],["ofis-mebeli.html","furnitureCategoryNav.office","Ofis mebeli"],["dekorativ-mebel.html","furnitureCategoryNav.decor","Dekorativ mebel"],["bag-mebeli.html","furnitureCategoryNav.garden","Bağ mebeli"]],
+  "decking.html": [["decking-classic.html","deckingSeriesNav.classic","Classic"],["decking-natural.html","deckingSeriesNav.natural","Natural"],["decking-elite.html","deckingSeriesNav.elite","Elite"]],
+  "divar-panelleri.html": [["dekorativ-paneller.html","wallPanels.decorativeTitle","Dekorativ panellər"],["taxta-paneller.html","wallPanels.woodTitle","Taxta görünüşlü panellər"],["reyka-paneller.html","wallPanels.slatTitle","Reyka panellər"]],
+  "parket.html": [["parket-plank.html","parket.plankTitle","Plank Flooring"],["parket-herringbone.html","parket.herringboneTitle","Herringbone"],["parket-french-herringbone.html","parket.frenchTitle","French Herringbone"],["parket-curved-leaf.html","parket.curvedTitle","Curved Leaf Parquet"]],
+  "laminat.html": [["laminat-plank.html","laminat.plankTitle","Plank Flooring"],["laminat-herringbone.html","laminat.herringboneTitle","Herringbone"],["laminat-fishbone.html","laminat.fishboneTitle","Fishbone"],["laminat-modular.html","laminat.modularTitle","Modular"]]
+};
+links.forEach(link => {
+  const items = SUBMENU[link.getAttribute("href")];
+  if (!items) return;
+  const wrap = document.createElement("div");
+  wrap.className = "nav-item has-drop";
+  link.parentNode.insertBefore(wrap, link);
+  wrap.appendChild(link);
+  const tog = document.createElement("button");
+  tog.type = "button"; tog.className = "nav-drop-toggle"; tog.setAttribute("aria-label", "Alt bölmələr");
+  tog.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  wrap.appendChild(tog);
+  const drop = document.createElement("div");
+  drop.className = "nav-drop";
+  drop.innerHTML = items.map(it => '<a href="' + it[0] + '" data-i18n="' + it[1] + '"' + (it[0] === currentPage ? ' class="active" aria-current="page"' : "") + ">" + it[2] + "</a>").join("");
+  wrap.appendChild(drop);
+  tog.addEventListener("click", e => { e.preventDefault(); wrap.classList.toggle("open"); });
+});
+
 // Dil seçimi: qlobus + cari dil; basanda siyahı açılır.
 const ls = container.querySelector("#langSwitch");
 if (ls) {

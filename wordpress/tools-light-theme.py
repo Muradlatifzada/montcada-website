@@ -122,6 +122,10 @@ html.theme-light .category-card,html.theme-light .page-decking .collection-card,
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
 html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
 html.theme-light #mainNav a:hover,html.theme-light #mainNav a.active{color:#8a6424}
+html.theme-light .nav-drop{background:#f3ede2;border-color:rgba(171,133,69,.45);box-shadow:0 16px 36px rgba(60,42,20,.18)}
+html.theme-light #mainNav .nav-drop a{color:#1c2820}
+html.theme-light #mainNav .nav-drop a:hover,html.theme-light #mainNav .nav-drop a.active{color:#8a6424!important;background:rgba(171,133,69,.12)}
+@media (max-width:850px){html.theme-light .nav-drop{background:transparent}}
 html.theme-light .mc-card,html.theme-light .mc-main{isolation:isolate}
 html.theme-light .mc-card,html.theme-light .mc-main,html.theme-light .qv-main{isolation:isolate}
 html.theme-light .mc-card img,html.theme-light .mc-main img,html.theme-light .qv-main>img,html.theme-light .qv-thumbs img,html.theme-light .mc-thumbs img{background:#fff;mix-blend-mode:multiply}
