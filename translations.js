@@ -471,6 +471,25 @@ window.MONTCADA_TRANSLATIONS = {
       "fullPage": "Ətraflı səhifə",
       "seenInProjects": "Bu məhsulu layihələrimizdə görün"
     },
+    "spcPromo": {
+      "title": "SPC",
+      "script": "Döşəmə",
+      "tagline": "Zövqlü • Davamlı • Suya davamlı",
+      "lead": "Evinizin hər otağı üçün zərif görünüşlü, uzunömürlü və qulluğu asan döşəmə.",
+      "f1": "100% suya davamlı",
+      "f2": "Cızılmaya davamlı",
+      "f3": "Odadavamlı",
+      "f4": "Ayaq altında rahat",
+      "f5": "Səs izolyasiyalı",
+      "f6": "Möhkəm və uzunömürlü",
+      "best": "Müasir eviniz üçün ən yaxşı seçim.",
+      "rooms": "Bütün otaqlar üçün uyğundur",
+      "r1": "Qonaq otağı",
+      "r2": "Yataq otağı",
+      "r3": "Mətbəx",
+      "r4": "Ofis",
+      "contact": "Bizimlə əlaqə"
+    },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
       "description": "İnteryer və eksteryer üçün seçilmiş premium materiallar və mebel həlləri.",
@@ -1071,6 +1090,25 @@ window.MONTCADA_TRANSLATIONS = {
       "fullPage": "Подробнее",
       "seenInProjects": "Посмотрите этот товар в наших проектах"
     },
+    "spcPromo": {
+      "title": "SPC",
+      "script": "Напольное покрытие",
+      "tagline": "Стильно • Прочно • Водостойко",
+      "lead": "Элегантное, долговечное и простое в уходе покрытие для каждой комнаты вашего дома.",
+      "f1": "100% водостойкость",
+      "f2": "Устойчивость к царапинам",
+      "f3": "Огнестойкость",
+      "f4": "Комфорт под ногами",
+      "f5": "Звукоизоляция",
+      "f6": "Прочность и долговечность",
+      "best": "Лучший выбор для современного дома.",
+      "rooms": "Подходит для всех помещений",
+      "r1": "Гостиная",
+      "r2": "Спальня",
+      "r3": "Кухня",
+      "r4": "Офис",
+      "contact": "Свяжитесь с нами"
+    },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",
       "description": "Премиальные материалы и мебель для интерьера и экстерьера.",
@@ -1670,6 +1708,25 @@ window.MONTCADA_TRANSLATIONS = {
       "close": "Close",
       "fullPage": "Full details",
       "seenInProjects": "See this product in our projects"
+    },
+    "spcPromo": {
+      "title": "SPC",
+      "script": "Flooring",
+      "tagline": "Stylish • Durable • Waterproof",
+      "lead": "Elegant, long-lasting and easy-care flooring for every room of your home.",
+      "f1": "100% waterproof",
+      "f2": "Scratch resistant",
+      "f3": "Fire resistant",
+      "f4": "Comfortable underfoot",
+      "f5": "Sound insulating",
+      "f6": "Tough & long-lasting",
+      "best": "The best choice for your modern home.",
+      "rooms": "Suitable for every room",
+      "r1": "Living room",
+      "r2": "Bedroom",
+      "r3": "Kitchen",
+      "r4": "Office",
+      "contact": "Contact us"
     },
     "footer": {
       "tagline": "PREMIUM OUTDOOR & INTERIOR",

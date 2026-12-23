@@ -3656,6 +3656,49 @@ header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;align-self:au
 .spc-product-list .mc-grid{padding:18px 0 0!important}
 .spc-product-list .mc-empty{padding:20px 0}
 
+/* SPC tanıtım banneri: mətnlər dilə görə dəyişir (translations.js → spcPromo) */
+.spc-promo{margin:40px max(5.5%,calc(50% - 800px));border-radius:22px;overflow:hidden;background:#f3ece2;box-shadow:0 24px 60px rgba(60,40,20,.22),0 6px 16px rgba(60,40,20,.10);border:1px solid rgba(171,133,69,.35);color:#3b2a22}
+.sp-main{display:grid;grid-template-columns:1.05fr 1fr;min-height:520px}
+.sp-text{padding:clamp(26px,3.4vw,52px);background:linear-gradient(100deg,#f6f0e7 0,#efe6d9 100%)}
+.sp-title{margin:0;line-height:.9;color:#3b2a22}
+.sp-title span{display:block;font:700 clamp(64px,7vw,112px)/.9 "Playfair Display",serif;letter-spacing:.02em}
+.sp-title em{display:block;font:italic 500 clamp(30px,3.2vw,50px)/1.1 "Playfair Display",serif;margin:4px 0 0 6px;color:#5b4033}
+.sp-tag{display:inline-block;margin:22px 0 16px;padding:9px 22px 9px 16px;background:#3b2a22;color:#f6efe4;font:700 clamp(13px,1.15vw,17px) "DM Sans",sans-serif;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.sp-lead{margin:0 0 22px;max-width:440px;font:500 clamp(14px,1.15vw,17px)/1.55 "DM Sans",sans-serif;color:#3b2a22}
+.sp-feats{display:grid;grid-template-columns:repeat(3,1fr);background:#3b2a22;border-radius:16px;padding:14px 8px;max-width:470px;box-shadow:0 12px 26px rgba(40,25,15,.28)}
+.sp-feat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:12px 6px;color:#f6efe4;font:700 11.5px/1.25 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.sp-feat:nth-child(-n+3){border-bottom:1px solid rgba(246,239,228,.18)}
+.sp-feat:not(:nth-child(3n)){border-right:1px solid rgba(246,239,228,.18)}
+.sp-feat svg{width:48px;height:48px;padding:9px;border:1.6px solid #f6efe4;border-radius:50%;fill:none;stroke:#f6efe4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sp-best{display:flex;align-items:center;gap:14px;margin-top:22px;font:500 clamp(14px,1.1vw,16px)/1.4 "DM Sans",sans-serif;color:#3b2a22}
+.sp-best svg{flex:none;width:44px;height:44px;fill:none;stroke:#5b4033;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sp-photo{position:relative;min-height:320px}
+.sp-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.sp-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(20px,3vw,44px);background:#3b2a22;color:#f6efe4;flex-wrap:wrap}
+.sp-rooms{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.sp-room{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px clamp(12px,1.6vw,24px);font:700 11.5px/1.2 "DM Sans",sans-serif;text-transform:uppercase;text-align:center;border-right:1px solid rgba(246,239,228,.25)}
+.sp-room.sp-all{flex-direction:row;gap:12px;text-align:left;max-width:240px;font-size:13px}
+.sp-room svg{width:34px;height:34px;flex:none;fill:none;stroke:#f6efe4;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sp-room.sp-all svg{width:44px;height:44px}
+.sp-room:last-child{border-right:0}
+.sp-call{display:flex;align-items:center;gap:14px;color:#f6efe4;text-decoration:none}
+.sp-call svg{width:46px;height:46px;padding:11px;border-radius:50%;background:#f6efe4;fill:none;stroke:#3b2a22;stroke-width:1.8}
+.sp-call small{display:block;font:500 14px "DM Sans",sans-serif;opacity:.9}
+.sp-call b{display:block;font:700 clamp(20px,2vw,28px)/1.1 "DM Sans",sans-serif;letter-spacing:.02em}
+@media (max-width:900px){
+  .sp-main{grid-template-columns:1fr}
+  .sp-photo{min-height:420px;order:-1}
+  .sp-feats{max-width:none}
+  .sp-bar{flex-direction:column;align-items:flex-start}
+  .sp-rooms{gap:10px 0}
+}
+@media (max-width:520px){
+  .spc-promo{margin:24px 4%;border-radius:18px}
+  .sp-room{padding:4px 10px;font-size:10px}
+  .sp-room.sp-all{max-width:none;width:100%;border-right:0;padding-bottom:10px}
+  .sp-feat{font-size:10px}
+}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}

@@ -4,7 +4,7 @@ end_marker='/* ===== LIGHT THEME (auto) ===== */'
 if end_marker in css: css=css[:css.index(end_marker)]
 src=re.sub(r'/\*.*?\*/',lambda m:' '*len(m.group()),css,flags=re.S)
 
-SKIP=re.compile(r'\.card\b|category-card|category-label|collection-card|hero|slide|shade|overlay|\.lb|lb-|mc-fs|qv-count|pg-count|pc-section|pc-play|mc-count|soon-badge|\.dots|dot\b|arrow|deck-media|about-photo|banner-img|caption|\.mc-new|mc-stock|badge|hp-tile\.cutout|hp-slide|hp-cut|mc-zoom|whatsapp|wa-|qv-back|lb-back',re.I)
+SKIP=re.compile(r'spc-promo|\.sp-|\.card\b|category-card|category-label|collection-card|hero|slide|shade|overlay|\.lb|lb-|mc-fs|qv-count|pg-count|pc-section|pc-play|mc-count|soon-badge|\.dots|dot\b|arrow|deck-media|about-photo|banner-img|caption|\.mc-new|mc-stock|badge|hp-tile\.cutout|hp-slide|hp-cut|mc-zoom|whatsapp|wa-|qv-back|lb-back',re.I)
 def hex2rgb(h):
     h=h.lstrip('#')
     if len(h) in(3,4): h=''.join(c*2 for c in h)
