@@ -214,6 +214,11 @@ function mc_rest_settings( WP_REST_Request $r ) {
 	if ( isset( $p['map_url'] ) ) {
 		$saved['map_url'] = esc_url_raw( $p['map_url'] );
 	}
+	foreach ( array( 'instagram', 'facebook', 'tiktok', 'linkedin' ) as $k ) {
+		if ( isset( $p[ $k ] ) ) {
+			$saved[ $k ] = esc_url_raw( trim( (string) $p[ $k ] ) ) ?: 'https://montcada.az';
+		}
+	}
 	// Açar yalnız yeni yazılıbsa dəyişir (gizli göstərilən dəyər geri gəlirsə toxunma).
 	if ( isset( $p['deepl_key'] ) && false === strpos( $p['deepl_key'], '•' ) ) {
 		$saved['deepl_key'] = sanitize_text_field( $p['deepl_key'] );

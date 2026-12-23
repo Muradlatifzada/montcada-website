@@ -48,6 +48,10 @@ function mc_settings() {
 		'phone2'     => '+994 55 204 65 98',
 		'email'      => 'info@montcada.az',
 		'map_url'    => 'https://maps.app.goo.gl/SySj16duXYWXhycb8',
+		'instagram'  => 'https://montcada.az',
+		'facebook'   => 'https://montcada.az',
+		'tiktok'     => 'https://montcada.az',
+		'linkedin'   => 'https://montcada.az',
 		'hero_speed'    => 10, // yuxarı slaydlar, saniyə
 		'project_speed' => 5,  // layihə karuselləri, saniyə (0 = avtomatik sürüşmə yoxdur)
 		'products_speed' => 3, // ana səhifədəki məhsul karuseli, saniyə

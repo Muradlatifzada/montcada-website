@@ -1049,6 +1049,12 @@
           f("phone2", "Telefon 2", s.phone2) +
           f("map_url", "Xəritə linki", s.map_url, "", "span2") +
         "</div></section>" +
+        '<section class="mc-card"><h2>Sosial şəbəkələr (saytın aşağısında “Bizi izləyin”)</h2><p class="mc-hint">Hər işarəyə basanda açılacaq link. Hələ səhifəniz yoxdursa, montcada.az qalsın.</p><div class="mc-grid2">' +
+          f("instagram", "Instagram", s.instagram) +
+          f("facebook", "Facebook", s.facebook) +
+          f("tiktok", "TikTok", s.tiktok) +
+          f("linkedin", "LinkedIn", s.linkedin) +
+        "</div></section>" +
         '<section class="mc-card"><h2>Slayd sürəti</h2><p class="mc-hint">Slaydların sürəti indi <b>Yuxarı slaydlar</b> bölməsindədir.</p></section>' +
         '<section class="mc-card"><h2>Sayt ikonu (brauzer vərəqindəki kiçik loqo)</h2>' +
           '<p class="mc-hint">Brauzer vərəqində, telefonda saytı ana ekrana əlavə edəndə və Google axtarışında saytın yanında görünən kiçik şəkil. Kvadrat şəkil seçin (ən azı 512×512 piksel, PNG yaxşıdır). Loqonun yalnız işarəsini (yazısız) seçmək daha yaxşı görünür.</p>' +

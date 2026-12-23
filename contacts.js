@@ -15,6 +15,12 @@ window.MONTCADA_CONTACTS = {
   address: {
     href: "https://maps.app.goo.gl/SySj16duXYWXhycb8",
     text: "📍 Bakı, Akademik Həsən Əliyev 93"
+  },
+  social: {
+    instagram: "https://montcada.az",
+    facebook: "https://montcada.az",
+    tiktok: "https://montcada.az",
+    linkedin: "https://montcada.az"
   }
 };
 
@@ -39,6 +45,11 @@ window.applyMontcadaContacts = function (root = document) {
   root.querySelectorAll("[data-contact-href]").forEach(element => {
     const contact = contacts[element.dataset.contactHref];
     if (contact && contact.href) element.setAttribute("href", contact.href);
+  });
+
+  root.querySelectorAll("[data-social]").forEach(element => {
+    const url = contacts.social && contacts.social[element.dataset.social];
+    if (url) element.setAttribute("href", url);
   });
 
   root.querySelectorAll("[data-contact-text]").forEach(element => {

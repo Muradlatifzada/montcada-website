@@ -56,7 +56,13 @@ function mc_generated_content( $file ) {
 				'phone1'  => array( 'href' => 'tel:' . preg_replace( '/[^\d+]/', '', $s['phone1'] ), 'text' => '☎ ' . $s['phone1'] ),
 				'phone2'  => array( 'href' => 'tel:' . preg_replace( '/[^\d+]/', '', $s['phone2'] ), 'text' => '☎ ' . $s['phone2'] ),
 				'email'   => array( 'href' => 'mailto:' . $s['email'], 'text' => '✉ ' . $s['email'] ),
-				'address' => array( 'href' => $s['map_url'], 'text' => '📍 BAKI, AZƏRBAYCAN' ),
+				'address' => array( 'href' => $s['map_url'], 'text' => '📍 Bakı, Akademik Həsən Əliyev 93' ),
+				'social'  => array(
+					'instagram' => $s['instagram'],
+					'facebook'  => $s['facebook'],
+					'tiktok'    => $s['tiktok'],
+					'linkedin'  => $s['linkedin'],
+				),
 			);
 			$end = strpos( $src, "};\n" );
 			if ( false === $end ) {

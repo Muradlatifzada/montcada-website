@@ -477,6 +477,7 @@ window.MONTCADA_TRANSLATIONS = {
       "products": "Məhsullarımız",
       "contact": "Əlaqə",
       "map": "Bakı, Akademik Həsən Əliyev 93 — Xəritədə",
+      "follow": "Bizi izləyin",
       "rights": "© MONTCADA — Bütün hüquqlar qorunur."
     },
     "seo": {
@@ -1076,6 +1077,7 @@ window.MONTCADA_TRANSLATIONS = {
       "products": "Наша продукция",
       "contact": "Контакты",
       "map": "Баку, ул. Академика Гасана Алиева 93 — на карте",
+      "follow": "Мы в соцсетях",
       "rights": "© MONTCADA — Все права защищены."
     },
     "seo": {
@@ -1675,6 +1677,7 @@ window.MONTCADA_TRANSLATIONS = {
       "products": "Our products",
       "contact": "Contact",
       "map": "Baku, 93 Academician Hasan Aliyev St. — on the map",
+      "follow": "Follow us",
       "rights": "© MONTCADA — All rights reserved."
     },
     "seo": {

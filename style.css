@@ -3628,6 +3628,16 @@ section#projects .pc-item,section#projects .project-card{height:clamp(150px,13vw
 .site-footer .footer-contact a[data-contact-href="address"]{align-items:flex-start;max-width:380px;line-height:1.5}
 .site-footer .footer-contact a[data-contact-href="address"]::before{margin-top:2px}
 
+/* Footer: "Bizi izləyin" — Məhsullarımız ilə Əlaqə arasında */
+.site-footer .footer-main{grid-template-columns:1.2fr .9fr 1fr 1.5fr;gap:40px}
+.site-footer .footer-social{display:flex;flex-direction:column;align-items:flex-start}
+.site-footer .social-icons{display:flex;flex-wrap:nowrap;gap:10px}
+.site-footer .social-icons a{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(197,163,106,.6);color:var(--gold);transition:background .25s,color .25s,transform .25s}
+.site-footer .social-icons a svg{width:19px;height:19px}
+.site-footer .social-icons a:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
+@media (max-width:1050px){.site-footer .footer-main{grid-template-columns:1fr 1fr}.site-footer .footer-brand{grid-column:1/-1}}
+@media (max-width:560px){.site-footer .footer-main{grid-template-columns:1fr}}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
@@ -3753,6 +3763,8 @@ html.theme-light #siteHeader.scrolled header{border:1px solid rgba(176,140,80,0.
 html.theme-light #siteHeader.scrolled .subbar{border:1px solid rgba(176,140,80,0.35)}
 html.theme-light section#projects{border:1px solid rgba(176,140,80,0.45)}
 html.theme-light section#projects:before{border:1px solid rgba(176,140,80,0.14)}
+html.theme-light .site-footer .social-icons a{border:1px solid rgba(176,140,80,0.6)}
+html.theme-light .site-footer .social-icons a:hover{color:#1c2820}
 
 /* Kartların aşağısındakı "duman" azaldılıb: qısa, yüngül kölgə; yazı açıq rəngdə */
 html.theme-light .category-card:after,html.theme-light .page-decking .collection-card:after,html.theme-light .page-parket .card:after,html.theme-light .page-laminat .card:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
@@ -3769,6 +3781,8 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 2px 4px rgba(60,42,20,.14),0 12px 24px rgba(60,42,20,.18),0 30px 60px rgba(60,42,20,.24);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
 html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
+html.theme-light .site-footer .social-icons a{color:#80612c;border-color:rgba(128,97,44,.55);background:rgba(255,255,255,.25)}
+html.theme-light .site-footer .social-icons a:hover{background:#80612c;color:#fff}
 html.theme-light section#projects{background:#ddd3c2;border-color:rgba(176,140,80,.45);box-shadow:0 24px 60px rgba(70,50,25,.22),0 6px 16px rgba(70,50,25,.10)}
 html.theme-light section#projects:before{border-color:rgba(176,140,80,.16)}
 html.theme-light #siteHeader.scrolled header{background:rgba(244,238,228,.95);border-color:rgba(171,133,69,.4);box-shadow:0 10px 30px rgba(70,50,25,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
