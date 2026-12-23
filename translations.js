@@ -476,7 +476,7 @@ window.MONTCADA_TRANSLATIONS = {
       "description": "İnteryer və eksteryer üçün seçilmiş premium materiallar və mebel həlləri.",
       "products": "Məhsullarımız",
       "contact": "Əlaqə",
-      "map": "Bakı, Azərbaycan — Xəritədə",
+      "map": "Bakı, Akademik Həsən Əliyev 93 — Xəritədə",
       "rights": "© MONTCADA — Bütün hüquqlar qorunur."
     },
     "seo": {
@@ -1075,7 +1075,7 @@ window.MONTCADA_TRANSLATIONS = {
       "description": "Премиальные материалы и мебель для интерьера и экстерьера.",
       "products": "Наша продукция",
       "contact": "Контакты",
-      "map": "Баку, Азербайджан — на карте",
+      "map": "Баку, ул. Академика Гасана Алиева 93 — на карте",
       "rights": "© MONTCADA — Все права защищены."
     },
     "seo": {
@@ -1674,7 +1674,7 @@ window.MONTCADA_TRANSLATIONS = {
       "description": "Selected premium materials and furniture for interiors and exteriors.",
       "products": "Our products",
       "contact": "Contact",
-      "map": "Baku, Azerbaijan — on the map",
+      "map": "Baku, 93 Academician Hasan Aliyev St. — on the map",
       "rights": "© MONTCADA — All rights reserved."
     },
     "seo": {

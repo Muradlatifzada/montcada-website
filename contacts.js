@@ -14,7 +14,7 @@ window.MONTCADA_CONTACTS = {
   },
   address: {
     href: "https://maps.app.goo.gl/SySj16duXYWXhycb8",
-    text: "📍 BAKI, AZƏRBAYCAN"
+    text: "📍 Bakı, Akademik Həsən Əliyev 93"
   }
 };
 

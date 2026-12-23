@@ -26,7 +26,7 @@ const MONTCADA_FOOTER_HTML = `
       <a href="mailto:info@montcada.az" data-contact="email" data-contact-plain>info@montcada.az</a>
       <a href="https://maps.app.goo.gl/SySj16duXYWXhycb8" data-contact-href="address"
          target="_blank" rel="noopener">
-        <span data-i18n="footer.map">Bakı, Azərbaycan — Xəritədə</span>
+        <span data-i18n="footer.map">Bakı, Akademik Həsən Əliyev 93 — Xəritədə</span>
       </a>
     </div>
 
