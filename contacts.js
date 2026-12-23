@@ -20,7 +20,7 @@ window.MONTCADA_CONTACTS = {
     whatsapp: "https://wa.me/994703640309",
     instagram: "https://instagram.com/montcada.az",
     facebook: "https://www.facebook.com/montcada.az",
-    tiktok: "https://montcada.az",
+    tiktok: "https://www.tiktok.com/@montcada.az",
     linkedin: "https://www.linkedin.com/company/montcada-az/"
   }
 };
