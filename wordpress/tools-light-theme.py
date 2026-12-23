@@ -4,7 +4,7 @@ end_marker='/* ===== LIGHT THEME (auto) ===== */'
 if end_marker in css: css=css[:css.index(end_marker)]
 src=re.sub(r'/\*.*?\*/',lambda m:' '*len(m.group()),css,flags=re.S)
 
-SKIP=re.compile(r'category-card|category-label|collection-card|hero|slide|shade|overlay|\.lb|lb-|mc-fs|qv-count|pg-count|pc-section|pc-play|mc-count|soon-badge|\.dots|dot\b|arrow|deck-media|about-photo|banner-img|caption|\.mc-new|mc-stock|badge|hp-tile\.cutout|hp-slide|hp-cut|mc-zoom|whatsapp|wa-|qv-back|lb-back',re.I)
+SKIP=re.compile(r'\.card\b|category-card|category-label|collection-card|hero|slide|shade|overlay|\.lb|lb-|mc-fs|qv-count|pg-count|pc-section|pc-play|mc-count|soon-badge|\.dots|dot\b|arrow|deck-media|about-photo|banner-img|caption|\.mc-new|mc-stock|badge|hp-tile\.cutout|hp-slide|hp-cut|mc-zoom|whatsapp|wa-|qv-back|lb-back',re.I)
 def hex2rgb(h):
     h=h.lstrip('#')
     if len(h) in(3,4): h=''.join(c*2 for c in h)
@@ -14,7 +14,7 @@ def lum(rgb): return (0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255
 def fmt(rgb,a):
     if a is None or a>=0.999: return '#%02x%02x%02x'%rgb
     return 'rgba(%d,%d,%d,%s)'%(rgb+(round(a,3),))
-CREAMS=[(0.00,(246,241,233)),(0.06,(241,234,222)),(0.10,(234,226,212)),(0.16,(226,216,200)),(0.25,(214,202,184))]
+CREAMS=[(0.00,(239,232,220)),(0.06,(234,226,212)),(0.10,(228,219,203)),(0.16,(220,209,191)),(0.25,(210,197,177))]
 def dark_to_cream(rgb):
     L=lum(rgb); best=CREAMS[0][1]
     for t,c in CREAMS:
@@ -98,12 +98,24 @@ def walk(text,wrap):
         i=k
 walk(src,[])
 manual='''
-html.theme-light{--bg:#f6f1e9;--panel:#efe7da;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
-html.theme-light body{background:#f6f1e9;color:#1c2820}
+html.theme-light{--bg:#efe8dc;--panel:#e7dece;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
+html.theme-light body{background:#efe8dc;color:#1c2820}
 html.theme-light{--gold:#ab8545}
 /* Şəkil üstündəki yazılar (yuxarı slayd, kateqoriya kartları) açıq rəngdə qalır */
-html.theme-light .hero,html.theme-light .category-card,html.theme-light .collection-card,html.theme-light .mc-fs,html.theme-light .lb{--cream:#eee6d8;--muted:#cfc8ba;--gold:#c5a36a;color:#eee6d8}
+html.theme-light .hero,html.theme-light .category-card,html.theme-light .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-fs,html.theme-light .lb{--cream:#eee6d8;--muted:#cfc8ba;--gold:#c5a36a;color:#eee6d8}
 html.theme-light header .logo img,html.theme-light .site-logo img{border-radius:6px}
 '''
-open(sys.argv[2],'w').write(end_marker+'\n'+manual+'\n'.join(out)+'\n')
+tail='''
+/* Kartların aşağısındakı "duman" azaldılıb: qısa, yüngül kölgə; yazı açıq rəngdə */
+html.theme-light .category-card:after,html.theme-light .page-decking .collection-card:after,html.theme-light .page-parket .card:after,html.theme-light .page-laminat .card:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
+html.theme-light .category-label,html.theme-light .collection-info,html.theme-light .page-parket .card .card-label,html.theme-light .page-laminat .card .card-label{text-shadow:0 1px 10px rgba(0,0,0,.45)}
+/* Yuxarı menyu: fondan bir az tünd, ayrıca seçilsin */
+html.theme-light .topbar{background:#d4c6ae;color:#2a332c}
+html.theme-light header{background:#e0d4bf;border-bottom:1px solid rgba(150,113,52,.28);box-shadow:0 4px 18px rgba(80,60,30,.08)}
+/* Aşağı hissə (əlaqə + footer): bir az tünd */
+html.theme-light .contact-section{background:#ddd0ba}
+html.theme-light .site-footer,html.theme-light footer{background:#d4c6ae}
+html.theme-light .site-footer .footer-bottom{border-top-color:rgba(150,113,52,.3)}
+'''
+open(sys.argv[2],'w').write(end_marker+'\n'+manual+'\n'.join(out)+'\n'+tail)
 print(len(out),'rules')
