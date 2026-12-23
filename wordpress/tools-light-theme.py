@@ -121,6 +121,8 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 2px 4px rgba(60,42,20,.14),0 12px 24px rgba(60,42,20,.18),0 30px 60px rgba(60,42,20,.24);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
 html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
+html.theme-light header .brand img.brand-mark{filter:brightness(0)}
+html.theme-light header .brand .brand-name{color:#111}
 html.theme-light .site-footer .social-icons a{color:#80612c;border-color:rgba(128,97,44,.55);background:rgba(255,255,255,.25)}
 html.theme-light .site-footer .social-icons a:hover{background:#80612c;color:#fff}
 html.theme-light section#projects{background:#ddd3c2;border-color:rgba(176,140,80,.45);box-shadow:0 24px 60px rgba(70,50,25,.22),0 6px 16px rgba(70,50,25,.10)}
