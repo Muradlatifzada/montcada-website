@@ -42,4 +42,10 @@ const MONTCADA_FOOTER_HTML = `
 (function () {
   const container = document.getElementById("siteFooter");
   if (container) container.innerHTML = MONTCADA_FOOTER_HTML;
+  // "Əlaqə" linkləri (#contact) aşağıdakı footer-ə aparsın
+  const f = container && container.querySelector(".site-footer");
+  if (f && !document.getElementById("contact")) {
+    f.id = "contact";
+    if (location.hash === "#contact") setTimeout(function () { f.scrollIntoView(); }, 60);
+  }
 })();
