@@ -1231,7 +1231,7 @@
       if (!nc.az) { toast("Rəngin adını yaz.", "err"); return; }
       var cid = nc.az.toLowerCase().replace(/[əƏ]/g, "e").replace(/[ıİ]/g, "i").replace(/[öÖ]/g, "o").replace(/[üÜ]/g, "u")
         .replace(/[şŞ]/g, "s").replace(/[çÇ]/g, "c").replace(/[ğĞ]/g, "g").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("reng-" + Date.now());
-      var extra = S.data.colors.filter(function (c) { return !c.labelKey; });
+      var extra = S.data.colors.map(function (c) { return { id: c.id, hex: c.hex, label: c.labelKey ? { az: label(c.labelKey) || c.id, ru: labelLang(c.labelKey, "ru"), en: labelLang(c.labelKey, "en") } : c.label }; });
       extra.push({ id: cid, hex: nc.hex, label: { az: nc.az, ru: nc.ru || nc.az, en: nc.en || nc.az } });
       readEditForm();
       busy(true);
@@ -1383,9 +1383,14 @@
       return;
     }
     if (t.hasAttribute("data-save-colors") || d.cdel !== undefined) {
-      if (d.cdel !== undefined) {
+      if (d.cdel !== undefined && !t.classList.contains("mc-sure")) {
+        // Brauzerin təsdiq pəncərəsi bloklana bilər — ona görə düymənin özündə təsdiq: ikinci basış silir.
         var used = S.data.products.filter(function (p) { return p.color === d.cdel; }).length;
-        if (!confirm("Bu rəng silinsin?" + (used ? "\n\n" + used + " məhsulda bu rəng seçilib — onlarda rəng görünməyəcək." : ""))) return;
+        root.querySelectorAll(".mc-sure").forEach(function (b) { b.classList.remove("mc-sure"); b.textContent = "Sil"; });
+        t.classList.add("mc-sure");
+        t.textContent = used ? "Əminsiniz? (" + used + " məhsulda var) — Bəli, sil" : "Əminsiniz? Bəli, sil";
+        setTimeout(function () { if (t.isConnected && t.classList.contains("mc-sure")) { t.classList.remove("mc-sure"); t.textContent = "Sil"; } }, 6000);
+        return;
       }
       var list = [];
       root.querySelectorAll("[data-cid]").forEach(function (row) {
@@ -1394,7 +1399,6 @@
         row.querySelectorAll("[data-cf]").forEach(function (el) { v[el.dataset.cf] = el.value.trim(); });
         list.push({ id: row.dataset.cid, hex: v.hex, label: { az: v.az, ru: v.ru || v.az, en: v.en || v.az } });
       });
-      if (d.cdel !== undefined && !confirm("Bu rəng silinsin? Bu rəngdə olan məhsulların rəngi boş qalacaq.")) return;
       busy(true);
       api("colors", "POST", { colors: list }).then(function (r) {
         busy(false); S.data.colors = r.colors; render(); toast(d.cdel !== undefined ? "Rəng silindi" : "Rənglər yadda saxlandı");

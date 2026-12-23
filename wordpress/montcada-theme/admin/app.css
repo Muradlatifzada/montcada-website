@@ -274,3 +274,5 @@ tr.mc-flash > *{animation:mcFlash 2.5s ease}
 .mc-theme-opt{display:flex;align-items:center;gap:10px;padding:10px 16px;border:2px solid #0002;border-radius:10px;background:#fff;cursor:pointer;font:inherit}
 .mc-theme-opt span{width:34px;height:34px;border-radius:8px;border:1px solid #0003}
 .mc-theme-opt.on{border-color:#c5a36a;box-shadow:0 0 0 3px #c5a36a33}
+
+.mc-link.danger.mc-sure{background:#c62828;color:#fff;border-radius:6px;padding:6px 10px;font-weight:700;white-space:nowrap}
