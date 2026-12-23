@@ -50,13 +50,9 @@
     <p data-i18n="spc.catalogText">Keyfiyyətli SPC döşəmə kolleksiyalarımızla tanış olun.</p>
   </div>
 
-  <div class="products spc-product-list" id="spcProducts">
-    <!-- Məhsullar gələcəkdə WordPress Admin panelindən yüklənəcək -->
+  <div class="spc-product-list" id="spcProducts" data-mc-category="spc" data-mc-prefix>
+    <!-- Məhsullar admin paneldən (SPC kateqoriyası) avtomatik gəlir -->
   </div>
-
-  <nav class="spc-pagination" aria-label="Məhsul səhifələri" data-i18n-aria="spc.paginationLabel">
-    <!-- Səhifə nömrələri WordPress inteqrasiyası zamanı əlavə olunacaq -->
-  </nav>
 </section>
 
 <section class="about" id="melumat">
@@ -87,6 +83,9 @@ function updateSpcTextNodes(translations) {
 document.addEventListener("siteLanguageChanged", event => updateSpcTextNodes(event.detail && event.detail.translations));
 </script>
 
+<script src="mc-config.js"></script>
+<script src="products-data.js"></script>
+<script src="mc-products.js"></script>
 <script src="translations.js"></script>
 <script src="contacts.js"></script>
 <script src="header.js"></script>
