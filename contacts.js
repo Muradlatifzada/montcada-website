@@ -18,8 +18,8 @@ window.MONTCADA_CONTACTS = {
   },
   social: {
     whatsapp: "https://wa.me/994703640309",
-    instagram: "https://montcada.az",
-    facebook: "https://montcada.az",
+    instagram: "https://instagram.com/montcada.az",
+    facebook: "https://www.facebook.com/montcada.az",
     tiktok: "https://montcada.az",
     linkedin: "https://montcada.az"
   }

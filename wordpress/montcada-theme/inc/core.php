@@ -48,8 +48,8 @@ function mc_settings() {
 		'phone2'     => '+994 55 204 65 98',
 		'email'      => 'info@montcada.az',
 		'map_url'    => 'https://maps.app.goo.gl/SySj16duXYWXhycb8',
-		'instagram'  => 'https://montcada.az',
-		'facebook'   => 'https://montcada.az',
+		'instagram'  => 'https://instagram.com/montcada.az',
+		'facebook'   => 'https://www.facebook.com/montcada.az',
 		'tiktok'     => 'https://montcada.az',
 		'linkedin'   => 'https://montcada.az',
 		'hero_speed'    => 10, // yuxarı slaydlar, saniyə
@@ -58,7 +58,14 @@ function mc_settings() {
 		'site_theme'     => 'light', // light = açıq krem, dark = tünd yaşıl
 	);
 	$saved = get_option( 'mc_settings', array() );
-	return array_merge( $defaults, is_array( $saved ) ? $saved : array() );
+	$out = array_merge( $defaults, is_array( $saved ) ? $saved : array() );
+	// Əvvəlki versiyada müvəqqəti yazılmış montcada.az linkləri əsl səhifələrlə əvəz olunsun.
+	foreach ( array( 'instagram', 'facebook', 'tiktok', 'linkedin' ) as $k ) {
+		if ( in_array( rtrim( (string) $out[ $k ], '/' ), array( '', 'https://montcada.az', 'http://montcada.az' ), true ) ) {
+			$out[ $k ] = $defaults[ $k ];
+		}
+	}
+	return $out;
 }
 
 /** Bütün rənglər: əsas rənglər + admin paneldə əlavə olunanlar. */
