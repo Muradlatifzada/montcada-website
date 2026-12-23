@@ -121,6 +121,8 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 2px 4px rgba(60,42,20,.14),0 12px 24px rgba(60,42,20,.18),0 30px 60px rgba(60,42,20,.24);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
 html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
+html.theme-light .mc-card,html.theme-light .mc-main{isolation:isolate}
+html.theme-light .mc-card img,html.theme-light .mc-main img{background:#fbf8f3;mix-blend-mode:multiply}
 html.theme-light .hp-tile{background:#f7f2e9;border:1px solid rgba(171,133,69,.55);box-shadow:0 0 0 5px #f3ede2,0 0 0 6px rgba(171,133,69,.25),0 14px 28px rgba(60,42,20,.22)}
 html.theme-light .hp-tile.cutout{background:radial-gradient(circle at 50% 45%,#fffdf9 0,#f1e9db 85%)}
 html.theme-light .hp-tile:hover{box-shadow:0 0 0 5px #f3ede2,0 0 0 6px rgba(171,133,69,.6),0 18px 34px rgba(60,42,20,.28)}
