@@ -19,7 +19,8 @@ body{
 margin:0;
 background:var(--bg);
 color:var(--cream);
-font-family:"DM Sans",sans-serif
+font-family:"DM Sans",sans-serif;
+font-weight:500
 }
 
 a{color:inherit}
@@ -127,7 +128,7 @@ flex:1
 nav a{
 text-decoration:none;
 color:#eee6d8;
-font:15px "Playfair Display",serif;
+font:500 15px "Playfair Display",serif;
 white-space:nowrap;
 transition:color .25s
 }
@@ -200,7 +201,7 @@ text-transform:uppercase
 }
 
 .hero h1{
-font:500 clamp(50px,6.2vw,82px)/1.02 "Playfair Display",serif;
+font:600 clamp(50px,6.2vw,82px)/1.02 "Playfair Display",serif;
 color:#f2eadc;
 margin:25px 0 20px;
 max-width:700px
@@ -230,7 +231,7 @@ padding:14px 21px;
 border:1px solid var(--gold);
 color:var(--cream);
 text-decoration:none;
-font:14px "Playfair Display",serif;
+font:500 14px "Playfair Display",serif;
 transition:background .25s,color .25s
 }
 
@@ -319,7 +320,7 @@ color:#07140f
   min-width:0;
   padding:7px;
   border:0;
-  font:400 16px "Playfair Display",serif;
+  font:500 16px "Playfair Display",serif;
 }
 
 .benefit-icon{
@@ -351,7 +352,7 @@ text-transform:uppercase
 }
 
 .section h2{
-font:500 clamp(34px,4vw,48px)/1.1 "Playfair Display",serif;
+font:600 clamp(34px,4vw,48px)/1.1 "Playfair Display",serif;
 margin:12px 0 0
 }
 
@@ -407,12 +408,11 @@ display:flex;
 align-items:flex-end;
 justify-content:space-between;
 gap:8px;
-font:20px "Playfair Display",serif
-}
+font:500 20px "Playfair Display",serif}
 
 .category-label small{
 display:block;
-font:11px "DM Sans",sans-serif;
+font:500 11px "DM Sans",sans-serif;
 margin-top:5px;
 color:#e4ded3
 }
@@ -444,7 +444,7 @@ justify-content:center
 }
 
 .about-copy h2{
-font:500 clamp(34px,4vw,48px)/1.12 "Playfair Display",serif;
+font:600 clamp(34px,4vw,48px)/1.12 "Playfair Display",serif;
 margin:15px 0 20px
 }
 
@@ -497,7 +497,7 @@ background:#0a1b13
 }
 
 .contact-section h2{
-font:500 42px "Playfair Display",serif;
+font:600 42px "Playfair Display",serif;
 margin:12px 0
 }
 
@@ -550,7 +550,7 @@ text-decoration:none
   font-size: 34px;
   letter-spacing: 4px;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .site-footer .footer-brand p {
@@ -579,7 +579,7 @@ text-decoration:none
   color: var(--gold);
   font-family: "Playfair Display", serif;
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .site-footer .footer-links a,
@@ -679,7 +679,7 @@ min-height:530px
   min-width:0;
   padding:4px 2px;
   border:0;
-  font:400 9px "Playfair Display",serif;
+  font:500 9px "Playfair Display",serif;
 }
 
 .benefit-icon{
@@ -1058,7 +1058,7 @@ height:100%;
   color:var(--gold);
   font-size:11px;
   letter-spacing:5px;
-  font-weight:600
+  font-weight:700
 }
 .page-mebel .hero h1{
   font:700 clamp(42px,5vw,65px)/1.08 "Playfair Display",serif;max-width:570px;
@@ -1135,7 +1135,7 @@ height:100%;
   margin:auto
 }
 .page-mebel .section h2{
-  font:600 clamp(30px,4vw,40px) "Playfair Display",serif;
+  font:700 clamp(30px,4vw,40px) "Playfair Display",serif;
   margin:12px 0;
   color:var(--cream)
 }
@@ -1179,7 +1179,7 @@ height:100%;
   right:14px
 }
 .page-mebel .cattext h3{
-  font:600 20px "Playfair Display",serif;
+  font:700 20px "Playfair Display",serif;
   margin:0 0 4px
 }
 .page-mebel.cattext p{
@@ -1211,7 +1211,7 @@ height:100%;
   align-self:center
 }
 .page-mebel .wtext h2{
-  font:600 42px "Playfair Display",serif;
+  font:700 42px "Playfair Display",serif;
   margin:12px 0;
   color:var(--cream)
 }
@@ -1282,7 +1282,7 @@ height:100%;
 }
 
 .page-decking .hero h1{
-  font:500 clamp(44px,5vw,66px)/1.05 "Playfair Display",serif;
+  font:600 clamp(44px,5vw,66px)/1.05 "Playfair Display",serif;
   margin:15px 0;
 }
 
@@ -1307,7 +1307,7 @@ height:100%;
   padding:13px 19px;
   border:1px solid var(--gold);
   color:var(--cream);
-  font:14px "Playfair Display",serif;
+  font:500 14px "Playfair Display",serif;
   transition:.3s;
 }
 
@@ -1325,7 +1325,7 @@ height:100%;
 .page-decking .section{padding:45px 7%}
 
 .page-decking .section-title{
-  font:500 32px "Playfair Display",serif;
+  font:600 32px "Playfair Display",serif;
   margin:8px 0 20px;
 }
 
@@ -1388,7 +1388,7 @@ height:100%;
 
 .page-decking .collection-info strong{
   display:block;
-  font:20px "Playfair Display",serif;
+  font:500 20px "Playfair Display",serif;
 }
 
 .page-decking .collection-info small{
@@ -1445,7 +1445,7 @@ height:100%;
 }
 
 .page-decking .details h3{
-  font:22px "Playfair Display",serif;
+  font:500 22px "Playfair Display",serif;
   margin:0 0 15px;
 }
 
@@ -1511,7 +1511,7 @@ height:100%;
 .page-decking .deck-caption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
   padding:22px 12px 9px;background:linear-gradient(transparent,rgba(3,16,11,.85));font-size:12px;border-radius:0 0 7px 7px}
 .page-decking .deck-caption[hidden]{display:none}
-.page-decking .deck-caption strong{font:500 15px "Playfair Display",serif;color:var(--cream)}
+.page-decking .deck-caption strong{font:600 15px "Playfair Display",serif;color:var(--cream)}
 .page-decking .deck-caption span{color:var(--gold);font-size:11px}
 .page-decking .deck-dots{position:absolute;top:9px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .page-decking .deck-dots button{width:7px;height:7px;padding:0;border-radius:50%;border:0;background:#ffffff66;cursor:pointer}
@@ -1571,7 +1571,7 @@ height:100%;
 
 /* DECKING LAYİHƏLƏRİ SƏHİFƏSİ */
 .deck-projects-page .projects-head{padding:40px 5.5% 10px}
-.deck-projects-page .projects-head h1{font:500 clamp(34px,4vw,50px)/1.1 "Playfair Display",serif;margin:12px 0}
+.deck-projects-page .projects-head h1{font:600 clamp(34px,4vw,50px)/1.1 "Playfair Display",serif;margin:12px 0}
 .deck-projects-page .projects-head p{color:#d6c4a4;max-width:560px;line-height:1.7;font-size:15px}
 .deck-projects-page .projects-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;padding:20px 5.5% 60px}
 .deck-projects-page .pg-item{margin:0}
@@ -1596,7 +1596,7 @@ height:100%;
 }
 
 .page-decking .quote h2{
-  font:23px "Playfair Display",serif;
+  font:500 23px "Playfair Display",serif;
   margin:0 0 7px;
 }
 
@@ -2052,11 +2052,11 @@ height:100%;
   letter-spacing: 5px;
   text-transform: uppercase;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .page-parket .hero h1 {
-  font: 500 clamp(42px,5vw,64px)/1.04 "Playfair Display",serif;
+  font: 600 clamp(42px,5vw,64px)/1.04 "Playfair Display",serif;
   margin: 10px 0 8px;
 }
 
@@ -2081,7 +2081,7 @@ height:100%;
   border: 1px solid var(--gold);
   border-radius: 4px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .page-parket .btn.primary {
@@ -2169,12 +2169,12 @@ height:100%;
   font-size: 12px;
   letter-spacing: 4px;
   color: var(--gold);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .page-parket .section h2,
 .page-parket .about h2 {
-  font: 600 clamp(28px,3vw,40px) "Playfair Display",serif;
+  font: 700 clamp(28px,3vw,40px) "Playfair Display",serif;
   margin: 6px 0;
 }
 
@@ -2545,7 +2545,7 @@ height:100%;
   min-width: 0;
   padding: 7px;
   border-right: 1px solid #c5a36a55;
-  font: 400 16px "Playfair Display", serif;
+  font: 500 16px "Playfair Display", serif;
 }
 
 .page-laminat .benefit:last-child {
@@ -2582,7 +2582,7 @@ height:100%;
 }
 
 .page-laminat .about-copy h2 {
-  font: 500 36px/1.15 "Playfair Display",serif;
+  font: 600 36px/1.15 "Playfair Display",serif;
   margin: 10px 0;
 }
 
@@ -2899,7 +2899,7 @@ height:100%;
 .page-spc .benefit b {
   font-size: 27px;
   color: var(--gold);
-  font-weight: 400;
+  font-weight: 500;
   flex-shrink: 0;
 }
 
@@ -2963,7 +2963,7 @@ height:100%;
 }
 
 .page-spc .product-info h3 {
-  font: 600 18px "DM Sans", sans-serif;
+  font: 700 18px "DM Sans", sans-serif;
   margin: 0 0 5px;
 }
 
@@ -3195,7 +3195,7 @@ height:100%;
 .mc-card:hover{border-color:var(--gold)}
 .mc-card img,.mc-card .mc-noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#16291f}
 .mc-card-body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
-.mc-card-body strong{font:500 17px "Playfair Display",serif}
+.mc-card-body strong{font:600 17px "Playfair Display",serif}
 .mc-card-price{display:flex;gap:8px;align-items:baseline;font-size:13px}
 .mc-price-now{color:var(--gold)}
 .mc-price-old{color:#b8ae9b;text-decoration:line-through}
@@ -3214,10 +3214,10 @@ height:100%;
 .mc-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .mc-info{display:flex;flex-direction:column;gap:20px}
 .mc-eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
-.mc-info h1{margin:-8px 0 0;font:500 clamp(30px,3.4vw,40px)/1.15 "Playfair Display",serif}
+.mc-info h1{margin:-8px 0 0;font:600 clamp(30px,3.4vw,40px)/1.15 "Playfair Display",serif}
 .mc-desc{margin:0;color:#d6c4a4;line-height:1.7;font-size:15px}
 .mc-specs{border:1px solid #c5a36a44;border-radius:12px;padding:18px 20px}
-.mc-specs h2{margin:0 0 6px;font:500 20px "Playfair Display",serif}
+.mc-specs h2{margin:0 0 6px;font:600 20px "Playfair Display",serif}
 .mc-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff15;font-size:14px}
 .mc-row span:first-child{color:#b8ae9b}
 .mc-row span:last-child{text-align:right}
@@ -3227,7 +3227,7 @@ height:100%;
 .mc-notes span{color:#b8ae9b}
 .mc-notes p{margin:6px 0 0;line-height:1.6}
 .mc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
-.mc-price .mc-price-now{font:500 34px "Playfair Display",serif}
+.mc-price .mc-price-now{font:600 34px "Playfair Display",serif}
 .mc-price .mc-price-old{font-size:18px}
 .mc-price-ask{color:var(--gold);font-size:16px}
 .mc-badge{font-size:13px;font-weight:700;color:#07140f;background:var(--gold);padding:4px 10px;border-radius:20px}
@@ -3249,7 +3249,7 @@ height:100%;
 .mc-card-color i{width:12px;height:12px;border-radius:50%;border:1px solid #fff5;display:inline-block}
 .mc-card-code{color:var(--gold,#c5a36a);letter-spacing:.02em}
 .mc-code-line{margin:-4px 0 14px;font-size:14px;color:#e9dcc3cc;letter-spacing:.02em}
-.mc-code-line b{color:var(--gold,#c5a36a);font-weight:600}
+.mc-code-line b{color:var(--gold,#c5a36a);font-weight:700}
 .mc-card-material{flex-basis:100%}
 .mc-card-code{flex-basis:100%}
 
@@ -3258,7 +3258,7 @@ height:100%;
 .mc-stock.low{background:#e0913a;color:#1a0f05}
 .mc-stock.out{background:#3b3b3b;color:#f2f2f2}
 .mc-stock[hidden]{display:none}
-.mc-stock-line{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;font-size:14px;font-weight:600}
+.mc-stock-line{display:flex;align-items:center;gap:8px;margin:-4px 0 10px;font-size:14px;font-weight:700}
 .mc-stock-line i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .mc-stock-line.in{color:#7cc49a}.mc-stock-line.in i{background:#4caf7a}
 .mc-stock-line.low{color:#f0a656}.mc-stock-line.low i{background:#e0913a}
@@ -3275,7 +3275,7 @@ height:100%;
 .deck-series:hover{border-color:var(--gold,#c5a36a);background:#10261c}
 .deck-series[hidden]{display:none}
 .deck-series span{color:#e9dcc3aa}
-.deck-series b{color:var(--gold,#c5a36a);font:600 16px "Playfair Display",serif}
+.deck-series b{color:var(--gold,#c5a36a);font:700 16px "Playfair Display",serif}
 .deck-series i{font-style:normal;margin-left:auto;font-size:13px;color:var(--gold,#c5a36a)}
 .deck-media{min-width:0}
 
@@ -3286,7 +3286,7 @@ height:100%;
 .proj-products-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e9dcc399}
 .proj-product{display:block;padding:8px 11px;border:1px solid #c5a36a55;border-radius:6px;background:#0c1d16;color:var(--cream,#efe6d6);text-decoration:none;font-size:13px;line-height:1.35;transition:border-color .2s,background .2s}
 .proj-product:hover{border-color:var(--gold,#c5a36a);background:#10261c}
-.proj-product b{font-weight:600;color:var(--gold,#c5a36a)}
+.proj-product b{font-weight:700;color:var(--gold,#c5a36a)}
 .proj-product em{display:block;font-style:normal;font-size:12px;color:#bdbdbd;margin-top:2px}
 .wall-products .mc-grid{padding:12px 0 0}.wall-products .mc-empty{padding:20px 0;color:#e9dcc3aa}
 
@@ -3309,7 +3309,7 @@ height:100%;
 .qv-thumbs img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .qv-info{padding:26px 26px 26px 8px;min-width:0}
 .qv-eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold,#c5a36a);text-transform:uppercase;padding-right:46px}
-.qv-info h2{font:500 30px/1.15 "Playfair Display",serif;margin:8px 0 10px;padding-right:46px}
+.qv-info h2{font:600 30px/1.15 "Playfair Display",serif;margin:8px 0 10px;padding-right:46px}
 .qv-desc{color:#e9dcc3bb;font-size:14px;line-height:1.55;margin:10px 0 14px}
 .qv-specs{border:1px solid #c5a36a44;border-radius:8px;padding:4px 14px;margin:12px 0}
 .qv-specs div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #c5a36a22;font-size:13px}
@@ -3319,7 +3319,7 @@ height:100%;
 .qv-notes{margin:12px 0;font-size:13px;color:#e9dcc3bb}.qv-notes span{display:block;color:var(--gold,#c5a36a);margin-bottom:4px}.qv-notes p{margin:0;white-space:pre-line;line-height:1.55}
 .qv-info .mc-price{margin:14px 0 4px}
 .qv-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.qv-btns a{flex:1 1 160px;text-align:center;padding:13px 16px;border-radius:6px;font-size:14px;font-weight:600;text-decoration:none}
+.qv-btns a{flex:1 1 160px;text-align:center;padding:13px 16px;border-radius:6px;font-size:14px;font-weight:700;text-decoration:none}
 .qv-wa{background:var(--gold,#c5a36a);color:#07140f}
 .qv-full{border:1px solid #c5a36a88;color:var(--gold,#c5a36a)}
 @media(max-width:760px){
@@ -3332,7 +3332,7 @@ height:100%;
 
 /* Məhsulda: istifadə olunduğu layihələr */
 .mc-used{margin:4px 0 14px;padding:10px 12px;border:1px dashed #c5a36a77;border-radius:8px;background:#0c1d16}
-.mc-used-head{display:block;color:var(--gold,#c5a36a);font-size:13px;font-weight:600;text-decoration:none;margin-bottom:8px}
+.mc-used-head{display:block;color:var(--gold,#c5a36a);font-size:13px;font-weight:700;text-decoration:none;margin-bottom:8px}
 .mc-used-head:hover{text-decoration:underline}
 .mc-used-list{display:flex;gap:8px;flex-wrap:wrap}
 .mc-used-list a{display:block;width:64px;height:48px;border-radius:5px;overflow:hidden;border:1px solid #c5a36a55}
@@ -3343,7 +3343,7 @@ height:100%;
 
 /* Layihə albomu: şəkil sayı nişanı və böyük baxış (lightbox) */
 .pg-open{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.pg-count{position:absolute;right:8px;bottom:8px;z-index:2;background:#07140fd9;color:#efe6d6;border:1px solid #c5a36a88;border-radius:14px;padding:4px 9px;font:600 12px "DM Sans",sans-serif}
+.pg-count{position:absolute;right:8px;bottom:8px;z-index:2;background:#07140fd9;color:#efe6d6;border:1px solid #c5a36a88;border-radius:14px;padding:4px 9px;font:700 12px "DM Sans",sans-serif}
 .lb-back{position:fixed;inset:0;z-index:1001;background:rgba(2,8,5,.92);display:flex;align-items:center;justify-content:center;padding:18px;animation:qvIn .2s ease}
 .lb-back[hidden]{display:none}
 .lb-box{position:relative;width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;color:var(--cream,#efe6d6)}
@@ -3358,7 +3358,7 @@ height:100%;
 .lb-thumbs button.on{border-color:var(--gold,#c5a36a)}
 .lb-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .lb-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;text-align:center}
-.lb-foot strong{font:500 18px "Playfair Display",serif}
+.lb-foot strong{font:600 18px "Playfair Display",serif}
 .lb-foot .proj-products{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;margin:0}
 @media(max-width:700px){.lb-back{padding:10px}.lb-stage img,.lb-stage video{max-height:calc(100vh - 230px)}.lb-arrow{width:38px;height:38px;font-size:22px}.lb-thumbs{justify-content:flex-start}}
 
@@ -3366,7 +3366,7 @@ height:100%;
 a.is-soon{cursor:default;pointer-events:none;position:relative}
 a.is-soon img{filter:grayscale(.55) brightness(.62)}
 a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility:hidden}
-.soon-badge{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;padding:9px 18px;border:1px solid var(--gold,#c5a36a);border-radius:4px;background:#07140fd9;color:var(--gold,#c5a36a);font:600 13px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.soon-badge{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;padding:9px 18px;border:1px solid var(--gold,#c5a36a);border-radius:4px;background:#07140fd9;color:var(--gold,#c5a36a);font:700 13px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 
 /* Ana səhifə: bütün layihələr karuseli (ekranda 5 layihə) */
 .project-carousel.pc-home .pc-track{grid-auto-columns:calc((100% - 4*16px)/5);column-gap:16px}
@@ -3375,7 +3375,7 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
 @media(max-width:950px){.project-carousel.pc-home .pc-track{grid-auto-columns:calc((100% - 2*16px)/3)}.project-carousel.pc-home .pc-item{height:200px}}
 @media(max-width:700px){.project-carousel.pc-home .pc-track{grid-auto-columns:calc((100% - 16px)/2)}}
 @media(max-width:460px){.project-carousel.pc-home .pc-track{grid-auto-columns:86%}}
-.pc-section{position:absolute;left:8px;top:8px;z-index:2;background:#07140fd9;color:var(--gold,#c5a36a);border:1px solid #c5a36a66;border-radius:12px;padding:3px 9px;font:600 11px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pc-section{position:absolute;left:8px;top:8px;z-index:2;background:#07140fd9;color:var(--gold,#c5a36a);border:1px solid #c5a36a66;border-radius:12px;padding:3px 9px;font:700 11px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .project-grid[hidden],.project-carousel[hidden]{display:none}
 
 /* Məhsul şəkli: lupa və tam ekran */
@@ -3629,24 +3629,3 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 /* Kartlar fondan "qalxmış" kimi: yumşaq qat-qat kölgə, üstünə gələndə bir az yuxarı qalxır */
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 1px 2px rgba(70,50,25,.10),0 6px 14px rgba(70,50,25,.12),0 18px 38px rgba(70,50,25,.16);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(70,50,25,.10),0 12px 24px rgba(70,50,25,.16),0 30px 56px rgba(70,50,25,.22)}
-
-/* Dil seçimi menyunun sağında: | 🌐 AZ ⌄  (üst əlaqə zolağı götürüldü) */
-.lang-switch{position:relative;display:flex;align-items:center;flex:none;margin-left:-6px;padding-left:22px;border-left:1px solid rgba(197,163,106,.45);height:30px}
-.lang-current{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;color:inherit;font:600 15px/1 "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
-.lang-current .globe{width:21px;height:21px}
-.lang-current .chev{width:12px;height:12px;opacity:.65;transition:transform .2s}
-.lang-switch.open .chev{transform:rotate(180deg)}
-.lang-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:170px;padding:6px;background:var(--panel);border:1px solid rgba(197,163,106,.4);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:60}
-.lang-switch.open .lang-menu{opacity:1;visibility:visible;transform:none}
-.lang-menu a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;font:500 14px "DM Sans",sans-serif;white-space:nowrap}
-.lang-menu a:hover{background:rgba(197,163,106,.16)}
-.lang-menu a.active{color:var(--gold);font-weight:700}
-@media (max-width:850px){
-  .lang-switch{margin-left:auto;margin-right:2px;padding-left:0;border-left:0}
-  .lang-menu{right:-50px}
-}
-@media (max-width:850px){
-  header .brand{order:0}
-  header .lang-switch{order:1}
-  header .menu-toggle{order:2;margin-left:0}
-}
