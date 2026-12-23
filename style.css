@@ -3643,9 +3643,9 @@ section#projects .pc-item,section#projects .project-card{height:clamp(150px,13vw
 .site-footer .social-icons a[data-social="whatsapp"]:hover{background:#25d366;border-color:#25d366;color:#fff}
 
 /* Loqo: işarə + yanında MONTCADA yazısı (qızılı) */
-header .brand,html body header .brand{width:auto!important;flex:0 0 auto!important;flex-basis:auto!important;height:auto!important;display:flex!important;align-items:center;gap:14px;text-decoration:none;transform:none}
+header .brand,html body header .brand{width:auto!important;flex:0 0 auto!important;flex-basis:auto!important;height:auto!important;display:flex!important;align-items:baseline!important;gap:12px;text-decoration:none;transform:none}
 header .brand img.brand-mark{width:auto!important;height:54px!important;object-fit:contain;flex:none;transition:height .4s}
-header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;letter-spacing:.2em;color:#ab8545;white-space:nowrap;transition:font-size .4s}
+header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;align-self:auto;letter-spacing:.2em;color:#ab8545;white-space:nowrap;transition:font-size .4s}
 #siteHeader.scrolled header .brand img.brand-mark{height:40px!important}
 #siteHeader.scrolled header .brand .brand-name{font-size:20px}
 @media (max-width:1250px) and (min-width:851px){header .brand .brand-name{font-size:20px;letter-spacing:.16em}header .brand img.brand-mark{height:46px!important}}
