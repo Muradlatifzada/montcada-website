@@ -52,6 +52,12 @@
     a.href = url(p);
     a.setAttribute("aria-label", name(p));
     a.dataset.src = p.images[0].thumb || p.images[0].url;
+    if (p.salePrice && Number(p.salePrice) < Number(p.price)) {
+      var b = document.createElement("span");
+      b.className = "mc-sale";
+      b.textContent = "−" + Math.round((1 - p.salePrice / p.price) * 100) + "%";
+      a.appendChild(b);
+    }
     return a;
   }
   cols.forEach(function (c) {

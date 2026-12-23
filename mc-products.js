@@ -57,7 +57,13 @@
 
   // "Yeni" nişanı (admin paneldə işarələnən məhsullar).
   function newBadge(p) {
-    return (p.isNew ? '<span class="mc-new">' + esc(t("products.new", "Yeni")) + "</span>" : "") + stockBadge(p);
+    return (p.isNew ? '<span class="mc-new">' + esc(t("products.new", "Yeni")) + "</span>" : "") + saleBadge(p) + stockBadge(p);
+  }
+  // Endirim nişanı: şəklin üstündə qırmızı "−20%".
+  function saleBadge(p) {
+    if (!(p.salePrice && Number(p.salePrice) < Number(p.price))) return "";
+    var pct = Math.round((1 - p.salePrice / p.price) * 100);
+    return '<span class="mc-sale" title="' + esc(t("products.discount", "endirim")) + '">−' + pct + "%</span>";
   }
   // Stok nişanı: az qalıb / bitib.
   function stockBadge(p) {

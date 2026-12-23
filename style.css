@@ -3529,6 +3529,12 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
 .about-image.hp-collage{gap:10px;padding:0 12px}
 .hp-tile{border:1px solid rgba(197,163,106,.55);box-shadow:0 0 0 5px rgba(255,255,255,.06),0 10px 24px rgba(0,0,0,.35)}
 
+/* Endirim: qırmızı fon, qara yazı */
+.mc-badge{background:#e53935!important;color:#111!important;font-weight:800}
+.mc-sale{position:absolute;left:12px;top:12px;z-index:4;font:800 14px/1 "DM Sans",sans-serif;color:#111;background:#e53935;padding:7px 10px;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.mc-new ~ .mc-sale{top:46px}
+.hp-tile .mc-sale{left:8px;top:8px;font-size:13px;padding:6px 8px}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
