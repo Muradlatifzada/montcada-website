@@ -2,7 +2,7 @@
 const MONTCADA_HEADER_HTML = `
 <header>
   <a class="brand" href="index.html#home" aria-label="MONTCADA ana səhifə">
-    <img src="montcada-logo.webp" alt="MONTCADA">
+    <img class="brand-mark" src="montcada-mark.png" alt="" width="331" height="600"><span class="brand-name">MONTCADA</span>
   </a>
 
   <button class="menu-toggle" id="menuToggle"
