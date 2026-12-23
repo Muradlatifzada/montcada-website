@@ -101,3 +101,23 @@ nav.querySelectorAll("a").forEach(link => {
 });
 }
 })();
+
+/* Fon naxışı: səhifə ilə birlikdə sürüşür, bölmələrin sərhədində naxış kəsilmir */
+(function () {
+  var SEL = "section:not(.hero),main>div:not(.hero)";
+  function align() {
+    if (!document.documentElement.classList.contains("theme-light")) return;
+    var sy = window.scrollY || 0, sx = window.scrollX || 0;
+    document.querySelectorAll(SEL).forEach(function (el) {
+      var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      var bl = parseFloat(cs.borderLeftWidth) || 0, bt = parseFloat(cs.borderTopWidth) || 0;
+      el.style.backgroundPosition = (-(r.left + sx + bl)) + "px " + (-(r.top + sy + bt)) + "px";
+    });
+  }
+  var t;
+  function later() { clearTimeout(t); t = setTimeout(align, 120); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", align); else align();
+  window.addEventListener("load", align);
+  window.addEventListener("resize", later);
+  if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
+})();
