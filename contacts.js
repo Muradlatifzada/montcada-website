@@ -21,7 +21,7 @@ window.MONTCADA_CONTACTS = {
     instagram: "https://instagram.com/montcada.az",
     facebook: "https://www.facebook.com/montcada.az",
     tiktok: "https://montcada.az",
-    linkedin: "https://montcada.az"
+    linkedin: "https://www.linkedin.com/company/montcada-az/"
   }
 };
 

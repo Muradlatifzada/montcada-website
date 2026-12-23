@@ -51,7 +51,7 @@ function mc_settings() {
 		'instagram'  => 'https://instagram.com/montcada.az',
 		'facebook'   => 'https://www.facebook.com/montcada.az',
 		'tiktok'     => 'https://montcada.az',
-		'linkedin'   => 'https://montcada.az',
+		'linkedin'   => 'https://www.linkedin.com/company/montcada-az/',
 		'hero_speed'    => 10, // yuxarı slaydlar, saniyə
 		'project_speed' => 5,  // layihə karuselləri, saniyə (0 = avtomatik sürüşmə yoxdur)
 		'products_speed' => 3, // ana səhifədəki məhsul karuseli, saniyə
