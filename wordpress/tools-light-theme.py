@@ -118,8 +118,9 @@ html.theme-light .site-footer,html.theme-light footer{background:#c3c9a7}
 html.theme-light .site-footer .footer-bottom{border-top-color:rgba(70,85,40,.25)}
 html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact-section{--gold:#80612c}
 /* Kartlar fondan "qalxmış" kimi: yumşaq qat-qat kölgə, üstünə gələndə bir az yuxarı qalxır */
-html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 1px 2px rgba(70,50,25,.10),0 6px 14px rgba(70,50,25,.12),0 18px 38px rgba(70,50,25,.16);transition:transform .35s ease,box-shadow .35s ease}
-html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(70,50,25,.10),0 12px 24px rgba(70,50,25,.16),0 30px 56px rgba(70,50,25,.22)}
+html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 2px 4px rgba(60,42,20,.14),0 12px 24px rgba(60,42,20,.18),0 30px 60px rgba(60,42,20,.24);transition:transform .35s ease,box-shadow .35s ease}
+html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
+html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
 '''
 open(sys.argv[2],'w').write(end_marker+'\n'+manual+'\n'.join(out)+'\n'+tail)
 print(len(out),'rules')
