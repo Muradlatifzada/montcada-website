@@ -172,7 +172,7 @@ nav.querySelectorAll("a").forEach(link => {
 
 /* Fon naxışı: səhifə ilə birlikdə sürüşür, bölmələrin sərhədində naxış kəsilmir */
 (function () {
-  var SEL = "section:not(.hero):not(.hp-about):not(.quote):not(#projects),main>div:not(.hero)";
+  var SEL = "section:not(.hero):not(.hp-about):not(.quote):not(#projects):not(#melumat),main>div:not(.hero)";
   function align() {
     if (!document.documentElement.classList.contains("theme-light")) return;
     var sy = window.scrollY || 0, sx = window.scrollX || 0;

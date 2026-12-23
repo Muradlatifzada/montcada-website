@@ -126,6 +126,7 @@ html.theme-light .site-footer .social-icons a{color:#80612c;border-color:rgba(12
 html.theme-light .site-footer .social-icons a:hover{background:#80612c;color:#fff}
 html.theme-light section#projects{background:#ddd3c2;border-color:rgba(176,140,80,.45);box-shadow:0 24px 60px rgba(70,50,25,.22),0 6px 16px rgba(70,50,25,.10)}
 html.theme-light section#projects:before{border-color:rgba(176,140,80,.16)}
+html.theme-light .page-spc .about#melumat{background:#ddd3c2;border-color:rgba(176,140,80,.45);box-shadow:0 24px 60px rgba(70,50,25,.22),0 6px 16px rgba(70,50,25,.10)}
 html.theme-light #siteHeader.scrolled header{background:rgba(244,238,228,.95);border-color:rgba(171,133,69,.4);box-shadow:0 10px 30px rgba(70,50,25,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.theme-light #siteHeader.scrolled .subbar{background:rgba(238,230,216,.96);border-color:rgba(171,133,69,.35);box-shadow:0 8px 22px rgba(70,50,25,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.theme-light .mc-fs{background:#f6f1e9}
