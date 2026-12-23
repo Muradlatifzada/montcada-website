@@ -3593,10 +3593,14 @@ html.theme-light:root body,html.theme-light section:not(.hero):not(.hp-about):no
   #siteHeader.scrolled .subbar{margin:6px 0 0;border-radius:22px}
 }
 
-/* Avtomatik sığdırma (header.js): uzun dillərdə (RU) menyu kiçilir, çölə çıxmır */
+/* Menyu ekran eninə və dilə görə ölçülür (CSS ilə — ilk görünüşdən düzgün, sonradan sıçramır).
+   Rus dilində sözlər uzun olduğu üçün bir az kiçik. */
 @media (min-width:851px){
-  header.fitted #mainNav a{font-size:var(--nav-fs)!important}
-  header.fitted #mainNav{gap:var(--nav-gap)!important}
+  html body #siteHeader #mainNav a{font-size:clamp(11px,1.1vw,16.5px)}
+  html body #siteHeader #mainNav{gap:clamp(6px,1.15vw,26px)}
+  html[lang="en"] body #siteHeader #mainNav a{font-size:clamp(11.5px,1.18vw,16.5px)}
+  html[lang="ru"] body #siteHeader #mainNav a{font-size:clamp(10.5px,.98vw,16px)}
+  html[lang="ru"] body #siteHeader #mainNav{gap:clamp(5px,.9vw,22px)}
 }
 
 /* ===== LIGHT THEME (auto) ===== */
