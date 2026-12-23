@@ -3629,3 +3629,24 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 /* Kartlar fondan "qalxmış" kimi: yumşaq qat-qat kölgə, üstünə gələndə bir az yuxarı qalxır */
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 1px 2px rgba(70,50,25,.10),0 6px 14px rgba(70,50,25,.12),0 18px 38px rgba(70,50,25,.16);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(70,50,25,.10),0 12px 24px rgba(70,50,25,.16),0 30px 56px rgba(70,50,25,.22)}
+
+/* Dil seçimi menyunun sağında: | 🌐 AZ ⌄  (üst əlaqə zolağı götürüldü) */
+.lang-switch{position:relative;display:flex;align-items:center;flex:none;margin-left:-6px;padding-left:22px;border-left:1px solid rgba(197,163,106,.45);height:30px}
+.lang-current{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;color:inherit;font:600 15px/1 "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang-current .globe{width:21px;height:21px}
+.lang-current .chev{width:12px;height:12px;opacity:.65;transition:transform .2s}
+.lang-switch.open .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:170px;padding:6px;background:var(--panel);border:1px solid rgba(197,163,106,.4);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:60}
+.lang-switch.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;font:500 14px "DM Sans",sans-serif;white-space:nowrap}
+.lang-menu a:hover{background:rgba(197,163,106,.16)}
+.lang-menu a.active{color:var(--gold);font-weight:700}
+@media (max-width:850px){
+  .lang-switch{margin-left:auto;margin-right:2px;padding-left:0;border-left:0}
+  .lang-menu{right:-50px}
+}
+@media (max-width:850px){
+  header .brand{order:0}
+  header .lang-switch{order:1}
+  header .menu-toggle{order:2;margin-left:0}
+}

@@ -1,24 +1,5 @@
 /* Header birbaşa JS-in içindədir: yükləmə gözləmədən dərhal görünür. */
 const MONTCADA_HEADER_HTML = `
-<div class="topbar">
-  
-<div class="top-contacts">
-  <a href="tel:+994703640309" data-contact="phone1">☎ +994 70 364 03 09</a>
-  <a href="tel:+994552046598" data-contact="phone2">☎ +994 55 204 65 98</a>
-</div>
-
-<a class="top-email" href="mailto:info@montcada.az" data-contact="email">
-  ✉ info@montcada.az
-</a>
-
-
-  <div class="languages">
-    <a href="#" data-lang="az">AZ</a>
-    <a href="#" data-lang="ru">RU</a>
-    <a href="#" data-lang="en">EN</a>
-  </div>
-</div>
-
 <header>
   <a class="brand" href="index.html#home" aria-label="MONTCADA ana səhifə">
     <img src="montcada-logo.webp" alt="MONTCADA">
@@ -39,6 +20,18 @@ const MONTCADA_HEADER_HTML = `
   <a href="index.html#about" data-i18n="nav.about">Haqqımızda</a>
   <a href="index.html#contact" data-i18n="nav.contact">Əlaqə</a>
 </nav>
+<div class="lang-switch" id="langSwitch">
+  <button type="button" class="lang-current" aria-haspopup="true" aria-expanded="false" aria-label="Dil / Language">
+    <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg>
+    <span class="lang-code">AZ</span>
+    <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+  </button>
+  <div class="lang-menu" role="menu">
+    <a href="#" data-lang="az" role="menuitem">AZ · Azərbaycan</a>
+    <a href="#" data-lang="ru" role="menuitem">RU · Русский</a>
+    <a href="#" data-lang="en" role="menuitem">EN · English</a>
+  </div>
+</div>
 </header>
 `;
 
@@ -71,6 +64,25 @@ links.forEach(link => {
     link.removeAttribute("aria-current");
   }
 });
+
+// Dil seçimi: qlobus + cari dil; basanda siyahı açılır.
+const ls = container.querySelector("#langSwitch");
+if (ls) {
+  const btn = ls.querySelector(".lang-current");
+  const code = ls.querySelector(".lang-code");
+  const setCode = l => { if (l) code.textContent = String(l).toUpperCase(); };
+  setCode(window.MC_LANG || document.documentElement.lang || "az");
+  document.addEventListener("siteLanguageChanged", e => setCode(e.detail && e.detail.lang));
+  const close = () => { ls.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const o = ls.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(o));
+  });
+  document.addEventListener("click", e => { if (!ls.contains(e.target)) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  ls.querySelectorAll("[data-lang]").forEach(a => a.addEventListener("click", close));
+}
 
 const menuToggle = container.querySelector("#menuToggle");
 
