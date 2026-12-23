@@ -103,23 +103,32 @@ const SUBMENU = {
   "parket.html": [["parket-plank.html","parket.plankTitle","Plank Flooring"],["parket-herringbone.html","parket.herringboneTitle","Herringbone"],["parket-french-herringbone.html","parket.frenchTitle","French Herringbone"],["parket-curved-leaf.html","parket.curvedTitle","Curved Leaf Parquet"]],
   "laminat.html": [["laminat-plank.html","laminat.plankTitle","Plank Flooring"],["laminat-herringbone.html","laminat.herringboneTitle","Herringbone"],["laminat-fishbone.html","laminat.fishboneTitle","Fishbone"],["laminat-modular.html","laminat.modularTitle","Modular"]]
 };
-links.forEach(link => {
-  const items = SUBMENU[link.getAttribute("href")];
+// Bölmənin səhifələri arasında keçid: menyunun altında zolaq (yalnız həmin bölmənin səhifələrində).
+function renderSubbar() {
+  const old = container.querySelector(".subbar");
+  if (old) old.remove();
+  const sec = currentPage === "mehsul.html" ? productSectionPage() : (SECTION_OF[currentPage] || currentPage);
+  const items = SUBMENU[sec];
   if (!items) return;
-  const wrap = document.createElement("div");
-  wrap.className = "nav-item has-drop";
-  link.parentNode.insertBefore(wrap, link);
-  wrap.appendChild(link);
-  const tog = document.createElement("button");
-  tog.type = "button"; tog.className = "nav-drop-toggle"; tog.setAttribute("aria-label", "Alt bölmələr");
-  tog.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
-  wrap.appendChild(tog);
-  const drop = document.createElement("div");
-  drop.className = "nav-drop";
-  drop.innerHTML = items.map(it => '<a href="' + it[0] + '" data-i18n="' + it[1] + '"' + (it[0] === currentPage ? ' class="active" aria-current="page"' : "") + ">" + it[2] + "</a>").join("");
-  wrap.appendChild(drop);
-  tog.addEventListener("click", e => { e.preventDefault(); wrap.classList.toggle("open"); });
-});
+  let activeSub = currentPage;
+  if (currentPage === "mehsul.html") {
+    const slug = new URLSearchParams(location.search).get("p");
+    const pr = (window.MONTCADA_PRODUCTS || []).filter(x => x.slug === slug)[0];
+    ((window.MONTCADA_CONFIG && window.MONTCADA_CONFIG.sections) || []).forEach(sc => (sc.categories || []).forEach(c => { if (pr && c.id === pr.category) activeSub = c.page; }));
+  }
+  const bar = document.createElement("div");
+  bar.setAttribute("role", "navigation");
+  bar.className = "subbar";
+  bar.setAttribute("aria-label", "Bölmənin səhifələri");
+  bar.innerHTML = '<div class="subbar-in">' + items.map(it => '<a href="' + it[0] + '" data-i18n="' + it[1] + '"' +
+    (it[0] === activeSub ? ' class="active" aria-current="page"' : "") + ">" +
+    it[2] + "</a>").join("") + "</div>";
+  const hdr = container.querySelector("header");
+  hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+  if (typeof applySiteLanguage === "function" && typeof getSiteLanguage === "function") { try { applySiteLanguage(getSiteLanguage()); } catch (e) {} }
+}
+renderSubbar();
+if (currentPage === "mehsul.html") window.addEventListener("DOMContentLoaded", renderSubbar);
 
 // Dil seçimi: qlobus + cari dil; basanda siyahı açılır.
 const ls = container.querySelector("#langSwitch");

@@ -127,10 +127,9 @@ html.theme-light .mc-fs-close,html.theme-light .mc-fs-arrow{background:rgba(255,
 html.theme-light .mc-fs-close:hover,html.theme-light .mc-fs-arrow:hover{background:#ab8545;color:#fff}
 html.theme-light .mc-fs-count{background:rgba(255,255,255,.9);color:#5a4420}
 html.theme-light #mainNav a:hover,html.theme-light #mainNav a.active{color:#8a6424}
-html.theme-light .nav-drop{background:#f3ede2;border-color:rgba(171,133,69,.45);box-shadow:0 16px 36px rgba(60,42,20,.18)}
-html.theme-light #mainNav .nav-drop a{color:#1c2820}
-html.theme-light #mainNav .nav-drop a:hover,html.theme-light #mainNav .nav-drop a.active{color:#8a6424!important;background:rgba(171,133,69,.12)}
-@media (max-width:850px){html.theme-light .nav-drop{background:transparent}}
+html.theme-light .subbar{background:#e6e9d6;border-bottom:1px solid rgba(95,110,60,.25)}
+html.theme-light .subbar a{color:#2c3a2c}
+html.theme-light .subbar a:hover,html.theme-light .subbar a.active{color:#8a6424}
 html.theme-light .mc-card,html.theme-light .mc-main{isolation:isolate}
 html.theme-light .mc-card,html.theme-light .mc-main,html.theme-light .qv-main{isolation:isolate}
 html.theme-light .mc-card img,html.theme-light .mc-main img,html.theme-light .qv-main>img,html.theme-light .qv-thumbs img,html.theme-light .mc-thumbs img{background:#fff;mix-blend-mode:multiply}
