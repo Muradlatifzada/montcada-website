@@ -644,10 +644,10 @@
     ["Ana səhifə", [["home", "Səhifənin mətnləri"], ["hero", "Slaydlar"], ["categories", "Kateqoriyalar"]]],
     ["Mebel", [["furniture", "Səhifənin mətnləri"], ["furnitureCategoryNav", "Kateqoriya menyusu"]]],
     ["Decking", [["decking", "Səhifənin mətnləri"], ["deckingSeriesNav", "Seriya menyusu"]]],
+    ["SPC", [["spc", "Səhifənin mətnləri"]]],
     ["Divar panelləri", [["wallPanels", "Səhifənin mətnləri"], ["wallSeriesNav", "Kateqoriya menyusu"]]],
     ["Parket", [["parket", "Səhifənin mətnləri"], ["parketSeriesNav", "Model menyusu"]]],
-    ["Laminat", [["laminat", "Səhifənin mətnləri"], ["laminatSeriesNav", "Model menyusu"]]],
-    ["SPC", [["spc", "Səhifənin mətnləri"]]]
+    ["Laminat", [["laminat", "Səhifənin mətnləri"], ["laminatSeriesNav", "Model menyusu"]]]
   ];
   function textNav(groups, q) {
     var used = {};
@@ -697,10 +697,10 @@
     { file: "index.html", name: "Ana səhifə", per: true, count: 9, title: function (i) { return "hero.slide" + (i + 1) + ".title"; }, desc: function (i) { return "hero.slide" + (i + 1) + ".description"; } },
     { file: "mebel.html", name: "Mebel", per: true, count: 9, eyebrow: "furniture.kicker", buttons: ["furniture.heroCta", "furniture.originCta"], title: function (i) { return "furniture.slides." + i + ".title"; }, desc: function (i) { return "furniture.slides." + i + ".description"; } },
     { file: "decking.html", name: "Decking", eyebrow: "decking.eyebrow", title: "decking.pageTitle", desc: "decking.heroDescription", buttons: ["decking.collectionsCta", "decking.projectsCta"] },
+    { file: "spc.html", name: "SPC", eyebrow: "spc.eyebrow", title: "spc.heroTitle", desc: "spc.heroText", buttons: ["spc.collectionsCta", "spc.aboutCta"] },
     { file: "divar-panelleri.html", name: "Divar panelləri", eyebrow: "wallPanels.kicker", title: "wallPanels.heroTitle", desc: "wallPanels.heroDescription", buttons: ["wallPanels.heroPanels", "wallPanels.consultation"] },
     { file: "parket.html", name: "Parket", eyebrow: "parket.eyebrow", title: "parket.heroTitle", desc: "parket.heroText", buttons: ["parket.modelsCta", "parket.technicalCta"] },
-    { file: "laminat.html", name: "Laminat", eyebrow: "laminat.eyebrow", title: "laminat.heroTitle", desc: "laminat.heroText", buttons: ["laminat.modelsCta", "laminat.technicalCta"] },
-    { file: "spc.html", name: "SPC", eyebrow: "spc.eyebrow", title: "spc.heroTitle", desc: "spc.heroText", buttons: ["spc.collectionsCta", "spc.aboutCta"] }
+    { file: "laminat.html", name: "Laminat", eyebrow: "laminat.eyebrow", title: "laminat.heroTitle", desc: "laminat.heroText", buttons: ["laminat.modelsCta", "laminat.technicalCta"] }
   ];
   function textByKey(key) {
     return S.textDirty[key] || S.data.texts.filter(function (x) { return x.key === key; })[0] || null;

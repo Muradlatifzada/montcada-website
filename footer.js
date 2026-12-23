@@ -13,10 +13,10 @@ const MONTCADA_FOOTER_HTML = `
       <h3 data-i18n="footer.products">Məhsullarımız</h3>
       <a href="mebel.html" data-i18n="nav.furniture">Mebel</a>
       <a href="decking.html" data-i18n="nav.decking">Decking</a>
+      <a href="spc.html" data-i18n="nav.spc">SPC</a>
       <a href="divar-panelleri.html" data-i18n="nav.panels">Divar panelləri</a>
       <a href="parket.html" data-i18n="nav.parquet">Parket</a>
       <a href="laminat.html" data-i18n="nav.laminate">Laminat</a>
-      <a href="spc.html" data-i18n="nav.spc">SPC</a>
     </div>
 
     <div class="footer-contact">
