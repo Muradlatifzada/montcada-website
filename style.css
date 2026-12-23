@@ -3703,9 +3703,18 @@ header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;align-self:au
 .page-spc .about#melumat{margin:40px max(5.5%,calc(50% - 800px));border-radius:22px;overflow:hidden;border:1px solid rgba(197,163,106,.45);box-shadow:0 24px 60px rgba(0,0,0,.30),0 6px 16px rgba(0,0,0,.10)}
 @media (max-width:850px){.page-spc .about#melumat{margin:28px 4%;border-radius:18px}}
 @media (min-width:1051px){
-  .page-spc .about{min-height:380px;max-height:460px}
+  .page-spc .about{min-height:380px}
   .page-spc .about > img{height:0;min-height:100%;object-position:50% 47%}
 }
+
+/* SPC haqqında: üstünlüklər (başlıq + qısa izah) */
+.page-spc .about-copy p{margin-bottom:18px}
+.spc-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+.spc-feat{position:relative;padding-left:24px}
+.spc-feat:before{content:"";position:absolute;left:2px;top:6px;width:9px;height:9px;border:1.5px solid var(--gold);transform:rotate(45deg)}
+.spc-feat b{display:block;font:700 15px/1.3 "DM Sans",sans-serif;color:inherit;margin-bottom:3px}
+.spc-feat span{display:block;font:400 13.5px/1.45 "DM Sans",sans-serif;opacity:.82}
+@media (max-width:560px){.spc-feats{grid-template-columns:1fr}}
 
 /* ===== LIGHT THEME (auto) ===== */
 

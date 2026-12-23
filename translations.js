@@ -405,12 +405,38 @@ window.MONTCADA_TRANSLATIONS = {
       "aboutAlt": "Müasir SPC döşəmə interyeri",
       "aboutEyebrow": "SPC DÖŞƏMƏ HAQQINDA",
       "aboutTitle": "Gündəlik həyat üçün praktik həll",
-      "aboutText": "SPC döşəmə daş-polimer kompozit əsaslı çoxqatlı döşəmə örtüyüdür. Sabit konstruksiyası və dekorativ üst qatı ilə yaşayış və kommersiya məkanlarında istifadə üçün nəzərdə tutulur. Məhsul seçərkən qalınlıq, aşınma qatı, altlıq və istehsalçı göstəricilərini nəzərə almaq vacibdir.",
+      "aboutText": "SPC daş tozu və polimerdən hazırlanan sərt nüvəli döşəmədir. Təbii taxta və daş görünüşünü suya davamlılıq və yüksək möhkəmliklə birləşdirir — evdən restorana qədər hər məkan üçün uzunömürlü seçimdir.",
       "aboutPoints": [
         "Suya davamlılıq",
         "Dayanıqlı əsas",
         "Müxtəlif dekorlar",
         "Asan qulluq"
+      ],
+      "aboutFeatures": [
+        {
+                "t": "100% suya davamlı",
+                "d": "Nəmdən şişmir, mətbəx və hamamda da rahat istifadə olunur."
+        },
+        {
+                "t": "43-cü sinif aşınma müqaviməti",
+                "d": "Restoran, ofis və mağaza kimi sıx gediş-gəlişə davamlıdır."
+        },
+        {
+                "t": "Zərbə və cızılmaya davamlı",
+                "d": "Sərt daş-polimer nüvə mebel ayaqlarından əzilmir."
+        },
+        {
+                "t": "Ölçü sabitliyi",
+                "d": "İstidən və soyuqdan genişlənib-daralmır, illərlə forması qalır."
+        },
+        {
+                "t": "İsti döşəməyə uyğun",
+                "d": "Döşəmə altı istilik sistemi ilə təhlükəsiz işləyir."
+        },
+        {
+                "t": "Asan quraşdırma və qulluq",
+                "d": "Klik sistemi ilə yapışqansız döşənir, nəm dəsmalla təmizlənir."
+        }
       ],
       "slideLabel": "Slayd",
       "prevSlide": "Əvvəlki slayd",
@@ -1024,12 +1050,38 @@ window.MONTCADA_TRANSLATIONS = {
       "aboutAlt": "Современный интерьер с SPC-покрытием",
       "aboutEyebrow": "О SPC-ПОКРЫТИИ",
       "aboutTitle": "Практичное решение для повседневной жизни",
-      "aboutText": "SPC-покрытие — это многослойное напольное покрытие на основе каменно-полимерного композита. Благодаря стабильной конструкции и декоративному верхнему слою оно предназначено для жилых и коммерческих помещений. При выборе продукта важно учитывать толщину, слой износа, подложку и характеристики производителя.",
+      "aboutText": "SPC — напольное покрытие с жёстким ядром из каменной муки и полимера. Оно сочетает вид натурального дерева и камня с водостойкостью и высокой прочностью — долговечный выбор для любого помещения, от дома до ресторана.",
       "aboutPoints": [
         "Водостойкость",
         "Прочная основа",
         "Разнообразие декоров",
         "Простой уход"
+      ],
+      "aboutFeatures": [
+        {
+                "t": "100% водостойкость",
+                "d": "Не разбухает от влаги, подходит даже для кухни и ванной."
+        },
+        {
+                "t": "Класс износостойкости 43",
+                "d": "Выдерживает высокую проходимость ресторанов, офисов и магазинов."
+        },
+        {
+                "t": "Устойчивость к ударам и царапинам",
+                "d": "Жёсткое каменно-полимерное ядро не продавливается мебелью."
+        },
+        {
+                "t": "Стабильность размеров",
+                "d": "Не расширяется и не сжимается от перепадов температуры."
+        },
+        {
+                "t": "Совместим с тёплым полом",
+                "d": "Безопасно работает с системой подогрева пола."
+        },
+        {
+                "t": "Простой монтаж и уход",
+                "d": "Замковая система без клея, уход — влажной салфеткой."
+        }
       ],
       "slideLabel": "Слайд",
       "prevSlide": "Предыдущий слайд",
@@ -1643,12 +1695,38 @@ window.MONTCADA_TRANSLATIONS = {
       "aboutAlt": "Modern interior with SPC flooring",
       "aboutEyebrow": "ABOUT SPC FLOORING",
       "aboutTitle": "A practical solution for everyday living",
-      "aboutText": "SPC flooring is a multi-layer floor covering with a stone-polymer composite core. Its stable construction and decorative wear layer make it suitable for residential and commercial spaces. When choosing a product, it is important to consider thickness, wear layer, underlay and manufacturer specifications.",
+      "aboutText": "SPC is a rigid-core floor made of stone powder and polymer. It combines the look of natural wood and stone with water resistance and high strength — a long-lasting choice for any space, from homes to restaurants.",
       "aboutPoints": [
         "Water resistance",
         "Durable core",
         "Various designs",
         "Easy maintenance"
+      ],
+      "aboutFeatures": [
+        {
+                "t": "100% waterproof",
+                "d": "Won't swell from moisture — suitable even for kitchens and bathrooms."
+        },
+        {
+                "t": "Class 43 wear resistance",
+                "d": "Handles heavy foot traffic in restaurants, offices and shops."
+        },
+        {
+                "t": "Impact & scratch resistant",
+                "d": "The rigid stone-polymer core doesn't dent under furniture."
+        },
+        {
+                "t": "Dimensional stability",
+                "d": "Doesn't expand or shrink with temperature changes."
+        },
+        {
+                "t": "Underfloor heating ready",
+                "d": "Works safely with underfloor heating systems."
+        },
+        {
+                "t": "Easy installation & care",
+                "d": "Glue-free click system; cleans with a damp cloth."
+        }
       ],
       "slideLabel": "Slide",
       "prevSlide": "Previous slide",

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MC_VERSION', '1.41.2' );
+define( 'MC_VERSION', '1.41.3' );
 define( 'MC_DIR', get_template_directory() );
 define( 'MC_SITE_DIR', MC_DIR . '/site' );
 
