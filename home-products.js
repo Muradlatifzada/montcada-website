@@ -118,7 +118,7 @@
     cols.forEach(function (c, i) {
       c.h = c.track.scrollHeight / 2;
       var first = c.track.firstChild;
-      c.card = first ? first.getBoundingClientRect().height + 14 : 200;
+      c.card = first ? first.getBoundingClientRect().height + (parseFloat(getComputedStyle(c.track || first.parentNode).rowGap) || 14) : 200;
       if (!c.y) c.y = (i === 1 ? c.card * 0.45 : i === 2 ? c.card * 0.2 : 0); // pilləli başlanğıc
     });
   }
