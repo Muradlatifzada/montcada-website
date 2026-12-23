@@ -3653,6 +3653,9 @@ header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;align-self:au
 @media (max-width:850px){header .brand img.brand-mark{height:44px!important}header .brand .brand-name{font-size:19px;letter-spacing:.16em}#siteHeader.scrolled header .brand img.brand-mark{height:36px!important}#siteHeader.scrolled header .brand .brand-name{font-size:17px}}
 @media (max-width:380px){header .brand .brand-name{font-size:16px;letter-spacing:.12em}}
 
+.spc-product-list .mc-grid{padding:18px 0 0!important}
+.spc-product-list .mc-empty{padding:20px 0}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
