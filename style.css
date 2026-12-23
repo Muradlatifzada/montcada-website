@@ -3579,7 +3579,9 @@ html.theme-light:root body,html.theme-light section:not(.hero):not(.hp-about):no
 #siteHeader{position:sticky;top:0;z-index:90;transition:padding .4s cubic-bezier(.2,.7,.2,1)}
 #siteHeader header,#siteHeader .subbar{transition:border-radius .4s cubic-bezier(.2,.7,.2,1),margin .4s cubic-bezier(.2,.7,.2,1),min-height .4s,padding .4s,box-shadow .4s,background-color .4s}
 #siteHeader .brand{transition:height .4s,width .4s,flex-basis .4s}
-#siteHeader.scrolled{padding:10px clamp(10px,3.5vw,56px) 0}
+#siteHeader.scrolled{padding:10px clamp(8px,2vw,40px) 0}
+@media (min-width:851px){#siteHeader.scrolled #mainNav{gap:clamp(10px,1.3vw,22px)}#siteHeader.scrolled .brand{width:150px;flex-basis:150px;transform:none}#siteHeader.scrolled header{gap:16px}#siteHeader.scrolled .lang-switch{padding-left:14px;margin-left:0}}
+@media (max-width:1000px) and (min-width:851px){#siteHeader.scrolled{padding-left:6px;padding-right:6px}#siteHeader.scrolled #mainNav{gap:6px}#siteHeader.scrolled header{padding-left:14px;padding-right:14px;gap:10px}#siteHeader.scrolled .brand{width:120px;flex-basis:120px}}
 #siteHeader.scrolled header{border-radius:999px;min-height:64px;padding-top:4px;padding-bottom:4px;padding-left:clamp(18px,2.4vw,34px);padding-right:clamp(18px,2.4vw,34px);border:1px solid rgba(197,163,106,.35);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 #siteHeader.scrolled .brand{height:50px}
 #siteHeader.scrolled .subbar{margin:8px clamp(20px,8vw,160px) 0;border-radius:999px;border:1px solid rgba(197,163,106,.35);box-shadow:0 8px 22px rgba(0,0,0,.14);overflow:hidden}
