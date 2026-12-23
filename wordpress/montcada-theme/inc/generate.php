@@ -58,6 +58,7 @@ function mc_generated_content( $file ) {
 				'email'   => array( 'href' => 'mailto:' . $s['email'], 'text' => '✉ ' . $s['email'] ),
 				'address' => array( 'href' => $s['map_url'], 'text' => '📍 Bakı, Akademik Həsən Əliyev 93' ),
 				'social'  => array(
+					'whatsapp'  => 'https://wa.me/' . preg_replace( '/\D/', '', $s['whatsapp'] ?: '994703640309' ),
 					'instagram' => $s['instagram'],
 					'facebook'  => $s['facebook'],
 					'tiktok'    => $s['tiktok'],

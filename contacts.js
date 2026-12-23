@@ -17,6 +17,7 @@ window.MONTCADA_CONTACTS = {
     text: "📍 Bakı, Akademik Həsən Əliyev 93"
   },
   social: {
+    whatsapp: "https://wa.me/994703640309",
     instagram: "https://montcada.az",
     facebook: "https://montcada.az",
     tiktok: "https://montcada.az",
