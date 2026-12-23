@@ -110,12 +110,13 @@ tail='''
 html.theme-light .category-card:after,html.theme-light .page-decking .collection-card:after,html.theme-light .page-parket .card:after,html.theme-light .page-laminat .card:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
 html.theme-light .category-label,html.theme-light .collection-info,html.theme-light .page-parket .card .card-label,html.theme-light .page-laminat .card .card-label{text-shadow:0 1px 10px rgba(0,0,0,.45)}
 /* Yuxarı menyu: fondan bir az tünd, ayrıca seçilsin */
-html.theme-light .topbar{background:#d4c6ae;color:#2a332c}
-html.theme-light header{background:#e0d4bf;border-bottom:1px solid rgba(150,113,52,.28);box-shadow:0 4px 18px rgba(80,60,30,.08)}
+html.theme-light .topbar{background:#b9c09c;color:#25301f}
+html.theme-light header{background:#d3d8bd;border-bottom:1px solid rgba(95,110,60,.3);box-shadow:0 4px 18px rgba(60,70,30,.08)}
 /* Aşağı hissə (əlaqə + footer): bir az tünd */
-html.theme-light .contact-section{background:#ddd0ba}
-html.theme-light .site-footer,html.theme-light footer{background:#d4c6ae}
-html.theme-light .site-footer .footer-bottom{border-top-color:rgba(150,113,52,.3)}
+html.theme-light .contact-section{background:#d6dbc2}
+html.theme-light .site-footer,html.theme-light footer{background:#c3c9a7}
+html.theme-light .site-footer .footer-bottom{border-top-color:rgba(70,85,40,.25)}
+html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact-section{--gold:#80612c}
 '''
 open(sys.argv[2],'w').write(end_marker+'\n'+manual+'\n'.join(out)+'\n'+tail)
 print(len(out),'rules')
