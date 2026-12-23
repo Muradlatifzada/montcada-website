@@ -105,7 +105,7 @@ const SUBMENU = {
 };
 // Bölmənin səhifələri arasında keçid: menyunun altında zolaq (yalnız həmin bölmənin səhifələrində).
 function renderSubbar() {
-  const old = container.querySelector(".subbar");
+  const old = document.querySelector(".subbar");
   if (old) old.remove();
   const sec = currentPage === "mehsul.html" ? productSectionPage() : (SECTION_OF[currentPage] || currentPage);
   const items = SUBMENU[sec];
@@ -126,8 +126,8 @@ function renderSubbar() {
   bar.innerHTML = '<div class="subbar-in">' + items.map(it => '<a href="' + it[0] + '" data-i18n="' + it[1] + '"' +
     (it[0] === activeSub ? ' class="active" aria-current="page"' : "") + ">" +
     it[2] + "</a>").join("") + "</div>";
-  const hdr = container.querySelector("header");
-  hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+  // Konteynerdən kənarda: səhifəni aşağı sürüşdürəndə zolaq yuxarıda yapışıb qalsın.
+  container.parentNode.insertBefore(bar, container.nextSibling);
   if (typeof applySiteLanguage === "function" && typeof getSiteLanguage === "function") { try { applySiteLanguage(getSiteLanguage()); } catch (e) {} }
 }
 renderSubbar();

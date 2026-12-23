@@ -3566,7 +3566,7 @@ html.theme-light:root body,html.theme-light section:not(.hero),html.theme-light 
 
 /* Seriyalar artıq menyunun altında açılır — səhifələrdəki ayrıca seriya zolağı göstərilmir */
 .category-nav-wrap{display:none!important}
-.subbar{background:#0d1d16;border-bottom:1px solid #c5a36a33}
+.subbar{position:sticky;top:0;z-index:60;background:#0d1d16;border-bottom:1px solid #c5a36a33;box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .subbar-in{display:flex;justify-content:center;gap:clamp(18px,3vw,44px);padding:0 5.5%;overflow-x:auto;scrollbar-width:none}
 .subbar-in::-webkit-scrollbar{display:none}
 .subbar a{flex:none;position:relative;padding:14px 2px 13px;font:600 15px "DM Sans",sans-serif;letter-spacing:.02em;color:#d9cfbd;text-decoration:none;white-space:nowrap;transition:color .2s}
