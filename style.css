@@ -3498,6 +3498,26 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
 .about.hp-about .about-image.hp-collage{min-height:440px}
 @media (max-width:850px){.about.hp-about .about-image.hp-collage{min-height:380px}}
 
+
+/* Dil seçimi menyunun sağında: | 🌐 AZ ⌄  (üst əlaqə zolağı götürüldü) */
+.lang-switch{position:relative;display:flex;align-items:center;flex:none;margin-left:-6px;padding-left:22px;border-left:1px solid rgba(197,163,106,.45);height:30px}
+.lang-current{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 2px;color:inherit;font:700 15px/1 "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
+.lang-current .globe{width:21px;height:21px;flex:none}
+.lang-current .chev{width:12px;height:12px;flex:none;opacity:.65;transition:transform .2s}
+.lang-switch.open .chev{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 12px);min-width:170px;padding:6px;background:var(--panel);border:1px solid rgba(197,163,106,.4);border-radius:10px;box-shadow:0 14px 34px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;z-index:60}
+.lang-switch.open .lang-menu{opacity:1;visibility:visible;transform:none}
+.lang-menu a{display:block;padding:9px 12px;border-radius:7px;text-decoration:none;font:600 14px "DM Sans",sans-serif;white-space:nowrap;color:inherit}
+.lang-menu a:hover{background:rgba(197,163,106,.16)}
+.lang-menu a.active{color:var(--gold);font-weight:700}
+@media (max-width:850px){
+  .lang-switch{margin-left:auto;margin-right:2px;padding-left:0;border-left:0}
+  .lang-menu{right:-50px}
+  header .brand{order:0}
+  header .lang-switch{order:1}
+  header .menu-toggle{order:2;margin-left:0}
+}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
@@ -3614,6 +3634,8 @@ html.theme-light .about.hp-about{border:1px solid rgba(176,140,80,0.45)}
 html.theme-light .about.hp-about:before{border:1px solid rgba(176,140,80,0.14)}
 html.theme-light .about-image.hp-collage{background:#ddd3c2}
 html.theme-light .hp-tile{background:#ddd3c2}
+html.theme-light .lang-switch{border-left:1px solid rgba(176,140,80,0.45)}
+html.theme-light .lang-menu{border:1px solid rgba(176,140,80,0.4)}
 
 /* Kartların aşağısındakı "duman" azaldılıb: qısa, yüngül kölgə; yazı açıq rəngdə */
 html.theme-light .category-card:after,html.theme-light .page-decking .collection-card:after,html.theme-light .page-parket .card:after,html.theme-light .page-laminat .card:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
