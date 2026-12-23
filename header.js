@@ -126,8 +126,8 @@ function renderSubbar() {
   bar.innerHTML = '<div class="subbar-in">' + items.map(it => '<a href="' + it[0] + '" data-i18n="' + it[1] + '"' +
     (it[0] === activeSub ? ' class="active" aria-current="page"' : "") + ">" +
     it[2] + "</a>").join("") + "</div>";
-  // Konteynerdən kənarda: səhifəni aşağı sürüşdürəndə zolaq yuxarıda yapışıb qalsın.
-  container.parentNode.insertBefore(bar, container.nextSibling);
+  const hdr = container.querySelector("header");
+  hdr.parentNode.insertBefore(bar, hdr.nextSibling);
   if (typeof applySiteLanguage === "function" && typeof getSiteLanguage === "function") { try { applySiteLanguage(getSiteLanguage()); } catch (e) {} }
 }
 renderSubbar();
@@ -188,4 +188,19 @@ nav.querySelectorAll("a").forEach(link => {
   window.addEventListener("load", align);
   window.addEventListener("resize", later);
   if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
+})();
+
+/* Aşağı sürüşdürəndə menyu (və kateqoriya zolağı) yuxarıda qalır, kənarlardan yığılıb yumru olur */
+(function () {
+  const box = document.getElementById("siteHeader");
+  if (!box) return;
+  let on = false, ticking = false;
+  function check() {
+    ticking = false;
+    const y = window.scrollY || 0;
+    if (!on && y > 90) { on = true; box.classList.add("scrolled"); }
+    else if (on && y < 20) { on = false; box.classList.remove("scrolled"); }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  check();
 })();

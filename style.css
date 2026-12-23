@@ -3566,7 +3566,7 @@ html.theme-light:root body,html.theme-light section:not(.hero),html.theme-light 
 
 /* Seriyalar artıq menyunun altında açılır — səhifələrdəki ayrıca seriya zolağı göstərilmir */
 .category-nav-wrap{display:none!important}
-.subbar{position:sticky;top:0;z-index:60;background:#0d1d16;border-bottom:1px solid #c5a36a33;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.subbar{background:#0d1d16;border-bottom:1px solid #c5a36a33}
 .subbar-in{display:flex;justify-content:center;gap:clamp(18px,3vw,44px);padding:0 5.5%;overflow-x:auto;scrollbar-width:none}
 .subbar-in::-webkit-scrollbar{display:none}
 .subbar a{flex:none;position:relative;padding:14px 2px 13px;font:600 15px "DM Sans",sans-serif;letter-spacing:.02em;color:#d9cfbd;text-decoration:none;white-space:nowrap;transition:color .2s}
@@ -3574,6 +3574,22 @@ html.theme-light:root body,html.theme-light section:not(.hero),html.theme-light 
 .subbar a:hover,.subbar a.active{color:var(--gold)}
 .subbar a:hover::after,.subbar a.active::after{transform:scaleX(1)}
 @media (max-width:850px){.subbar-in{justify-content:flex-start;gap:22px;padding:0 18px}.subbar a{font-size:14px;padding:12px 0 11px}}
+
+/* Yapışan menyu: aşağı sürüşdürəndə kənarlardan yığılır, yumru (kapsul) olur */
+#siteHeader{position:sticky;top:0;z-index:90;transition:padding .4s cubic-bezier(.2,.7,.2,1)}
+#siteHeader header,#siteHeader .subbar{transition:border-radius .4s cubic-bezier(.2,.7,.2,1),margin .4s cubic-bezier(.2,.7,.2,1),min-height .4s,padding .4s,box-shadow .4s,background-color .4s}
+#siteHeader .brand{transition:height .4s,width .4s,flex-basis .4s}
+#siteHeader.scrolled{padding:10px clamp(10px,3.5vw,56px) 0}
+#siteHeader.scrolled header{border-radius:999px;min-height:64px;padding-top:4px;padding-bottom:4px;padding-left:clamp(18px,2.4vw,34px);padding-right:clamp(18px,2.4vw,34px);border:1px solid rgba(197,163,106,.35);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#siteHeader.scrolled .brand{height:50px}
+#siteHeader.scrolled .subbar{margin:8px clamp(20px,8vw,160px) 0;border-radius:999px;border:1px solid rgba(197,163,106,.35);box-shadow:0 8px 22px rgba(0,0,0,.14);overflow:hidden}
+#siteHeader.scrolled .subbar a{padding-top:10px;padding-bottom:9px}
+@media (max-width:850px){
+  #siteHeader.scrolled{padding:8px 10px 0}
+  #siteHeader.scrolled header{border-radius:26px;min-height:58px;padding-left:14px;padding-right:10px}
+  #siteHeader.scrolled .brand{height:44px!important}
+  #siteHeader.scrolled .subbar{margin:6px 0 0;border-radius:22px}
+}
 
 /* ===== LIGHT THEME (auto) ===== */
 
@@ -3696,6 +3712,8 @@ html.theme-light .lang-menu{border:1px solid rgba(176,140,80,0.4)}
 html.theme-light .hp-tile{border:1px solid rgba(176,140,80,0.55)}
 html.theme-light .subbar{background:#e3dacb;border-bottom:1px solid rgba(176,140,80,0.2)}
 html.theme-light .subbar a{color:#343e37}
+html.theme-light #siteHeader.scrolled header{border:1px solid rgba(176,140,80,0.35)}
+html.theme-light #siteHeader.scrolled .subbar{border:1px solid rgba(176,140,80,0.35)}
 
 /* Kartların aşağısındakı "duman" azaldılıb: qısa, yüngül kölgə; yazı açıq rəngdə */
 html.theme-light .category-card:after,html.theme-light .page-decking .collection-card:after,html.theme-light .page-parket .card:after,html.theme-light .page-laminat .card:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(10,16,12,.62))}
@@ -3712,6 +3730,8 @@ html.theme-light .site-footer,html.theme-light .topbar,html.theme-light .contact
 html.theme-light .category-card,html.theme-light .page-decking .collection-card,html.theme-light .page-parket .card,html.theme-light .page-laminat .card,html.theme-light .mc-card,html.theme-light .project-card,html.theme-light .pg-item,html.theme-light .pc-item{box-shadow:0 2px 4px rgba(60,42,20,.14),0 12px 24px rgba(60,42,20,.18),0 30px 60px rgba(60,42,20,.24);transition:transform .35s ease,box-shadow .35s ease}
 html.theme-light .category-card:hover,html.theme-light .page-decking .collection-card:hover,html.theme-light .page-parket .card:hover,html.theme-light .page-laminat .card:hover,html.theme-light .mc-card:hover,html.theme-light .project-card:hover,html.theme-light .pg-item:hover,html.theme-light .pc-item:hover{transform:translateY(-8px);box-shadow:0 4px 8px rgba(60,42,20,.14),0 20px 36px rgba(60,42,20,.22),0 44px 80px rgba(60,42,20,.30)}
 html.theme-light .category-card{border:4px solid #f3ede2;border-radius:14px}
+html.theme-light #siteHeader.scrolled header{background:rgba(211,216,189,.94);border-color:rgba(95,110,60,.3);box-shadow:0 10px 30px rgba(60,70,30,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.theme-light #siteHeader.scrolled .subbar{background:rgba(230,233,214,.95);border-color:rgba(95,110,60,.28);box-shadow:0 8px 22px rgba(60,70,30,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.theme-light .mc-fs{background:#f6f1e9}
 html.theme-light .mc-fs img{background:#fff;mix-blend-mode:multiply}
 html.theme-light .mc-fs-close,html.theme-light .mc-fs-arrow{background:rgba(255,255,255,.9);color:#5a4420;border-color:rgba(171,133,69,.6);box-shadow:0 4px 14px rgba(60,42,20,.15)}
