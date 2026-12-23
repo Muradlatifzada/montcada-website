@@ -3699,6 +3699,12 @@ header .brand .brand-name{font:600 25px/1 "Playfair Display",serif;align-self:au
   .sp-feat{font-size:10px}
 }
 
+/* SPC "haqqında" bloku: şəkil bloku uzatmasın — hündürlüyü mətnə görə olsun */
+@media (min-width:1051px){
+  .page-spc .about{min-height:380px;max-height:460px}
+  .page-spc .about > img{height:0;min-height:100%;object-position:50% 47%}
+}
+
 /* ===== LIGHT THEME (auto) ===== */
 
 html.theme-light{--bg:#e8e0d2;--panel:#e0d6c5;--cream:#1c2820;--muted:#5d645b;--gold-text:#96713a}
