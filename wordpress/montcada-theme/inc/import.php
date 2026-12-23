@@ -41,6 +41,9 @@ function mc_import_done_map() {
 }
 
 function mc_import_status() {
+	if ( get_option( 'mc_import_closed' ) ) {
+		return array( 'total' => 0, 'done' => 0, 'left' => 0, 'closed' => true );
+	}
 	$items = mc_import_items();
 	$done  = mc_import_done_map();
 	$left  = 0;
@@ -156,7 +159,11 @@ function mc_import_next() {
 
 function mc_rest_import( WP_REST_Request $r ) {
 	$p = (array) $r->get_json_params();
-	$step = ! empty( $p['step'] ) ? mc_import_next() : null;
+	if ( ! empty( $p['close'] ) ) {
+		update_option( 'mc_import_closed', 1, false );
+		return mc_import_status();
+	}
+	$step = ( ! empty( $p['step'] ) && ! get_option( 'mc_import_closed' ) ) ? mc_import_next() : null;
 	$out  = mc_import_status();
 	$out['step'] = $step;
 	if ( $step && empty( $step['finished'] ) ) {

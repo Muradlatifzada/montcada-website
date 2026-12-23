@@ -184,6 +184,14 @@
     });
   }
 
+  // Brauzerin təsdiq pəncərəsi bloklana bilər: düymənin özündə təsdiq (ikinci basış).
+  function confirmInline(btn, text) {
+    if (btn.classList.contains("mc-sure")) return true;
+    var old = btn.textContent;
+    btn.classList.add("mc-sure"); btn.textContent = text;
+    setTimeout(function () { if (btn.isConnected && btn.classList.contains("mc-sure")) { btn.classList.remove("mc-sure"); btn.textContent = old; } }, 6000);
+    return false;
+  }
   // ========== KÖHNƏ SAYTDAN İDXAL ==========
   function importCard() {
     var im = S.data.import || { total: 0, done: 0, left: 0 };
@@ -197,8 +205,11 @@
       '<p class="mc-import-text">' + (S.importRun ? esc(S.importRun) : (im.left ? im.done + " / " + im.total + " köçürülüb" : "✓ Hamısı köçürülüb (" + im.total + ")")) + "</p>" +
       (S.importErrors && S.importErrors.length ? '<details class="mc-import-err"><summary>Yüklənməyən şəkillər (' + S.importErrors.length + ")</summary><ul>" +
         S.importErrors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></details>" : "") +
+      (im.left && im.done ? '<p class="mc-hint" style="margin-top:12px">Bəzi məhsulları özünüz silmisinizsə, <b>“Davam et”</b> onları yenidən köçürəcək. Köçürmə sizin üçün bitibsə, <b>“Köçürməni tamamla”</b> basın — bu bölmə gizlənəcək, silinən məhsullar geri gəlməyəcək.</p>' : "") +
+      '<div class="mc-row" style="display:flex;gap:10px;flex-wrap:wrap">' +
       (im.left ? '<button type="button" class="mc-btn gold" data-import' + (S.importRun ? " disabled" : "") + ">" + (im.done ? "Davam et" : "Köçürməyə başla") + "</button>" : "") +
-      "</section>" + webpCard();
+      (im.done ? '<button type="button" class="mc-btn" data-import-close' + (S.importRun ? " disabled" : "") + ">✓ Köçürməni tamamla</button>" : "") +
+      "</div></section>" + webpCard();
   }
   // Məhsul şəkillərindən JPG/PNG olanları WebP-ə çevirir (id dəyişmir, məhsullar toxunulmur).
   function webpCard() {
@@ -1434,6 +1445,14 @@
       return;
     }
     if (t.hasAttribute("data-import")) { runImport(); return; }
+    if (t.hasAttribute("data-import-close")) {
+      if (!confirmInline(t, "Əminsiniz? Bəli, tamamla")) return;
+      busy(true);
+      api("import", "POST", { close: 1 }).then(function (r) {
+        busy(false); S.data.import = r; render(); toast("Köçürmə tamamlandı");
+      }).catch(function (er) { busy(false); toast(er.message, "err"); });
+      return;
+    }
     if (t.hasAttribute("data-webp")) { runWebp(); return; }
     if (t.hasAttribute("data-go-import")) { S.view = "settings"; render(); var ic = document.getElementById("mc-import"); if (ic) ic.scrollIntoView(); return; }
     if (t.hasAttribute("data-save-settings")) {

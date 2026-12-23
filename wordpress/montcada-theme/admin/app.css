@@ -276,3 +276,5 @@ tr.mc-flash > *{animation:mcFlash 2.5s ease}
 .mc-theme-opt.on{border-color:#c5a36a;box-shadow:0 0 0 3px #c5a36a33}
 
 .mc-link.danger.mc-sure{background:#c62828;color:#fff;border-radius:6px;padding:6px 10px;font-weight:700;white-space:nowrap}
+
+.mc-btn.mc-sure{background:#c62828!important;color:#fff!important;border-color:#c62828!important}
