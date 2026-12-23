@@ -49,6 +49,35 @@ const currentPage = location.pathname.split("/").pop() || "index.html";
 const nav = container.querySelector("#mainNav");
 const links = nav.querySelectorAll("a");
 
+// Alt səhifələr və məhsul səhifəsi menyuda öz bölməsini qızılı göstərsin.
+const SECTION_OF = {
+  "qonaq-otagi.html": "mebel.html", "yataq-otagi.html": "mebel.html", "yemek-otagi.html": "mebel.html",
+  "ofis-mebeli.html": "mebel.html", "dekorativ-mebel.html": "mebel.html", "bag-mebeli.html": "mebel.html",
+  "decking-classic.html": "decking.html", "decking-natural.html": "decking.html", "decking-elite.html": "decking.html",
+  "decking-layiheler.html": "decking.html",
+  "dekorativ-paneller.html": "divar-panelleri.html", "taxta-paneller.html": "divar-panelleri.html", "reyka-paneller.html": "divar-panelleri.html",
+  "parket-plank.html": "parket.html", "parket-herringbone.html": "parket.html", "parket-french-herringbone.html": "parket.html", "parket-curved-leaf.html": "parket.html",
+  "laminat-plank.html": "laminat.html", "laminat-herringbone.html": "laminat.html", "laminat-fishbone.html": "laminat.html", "laminat-modular.html": "laminat.html"
+};
+function productSectionPage() {
+  const slug = new URLSearchParams(location.search).get("p");
+  const p = (window.MONTCADA_PRODUCTS || []).filter(x => x.slug === slug)[0];
+  if (!p || !p.category) return "";
+  const sec = String(p.category).split("/")[0];
+  return { mebel: "mebel.html", decking: "decking.html", spc: "spc.html", "divar-panelleri": "divar-panelleri.html", parket: "parket.html", laminat: "laminat.html" }[sec] || "";
+}
+function markActive() {
+  const navPage = currentPage === "mehsul.html" ? productSectionPage() : (SECTION_OF[currentPage] || currentPage);
+  links.forEach(link => {
+    const url = new URL(link.getAttribute("href"), location.href);
+    const targetPage = url.pathname.split("/").pop() || "index.html";
+    const on = targetPage === navPage && (!url.hash || (navPage === "index.html" && url.hash === "#home"));
+    link.classList.toggle("active", on);
+    if (on) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+  });
+}
+if (currentPage === "mehsul.html") window.addEventListener("DOMContentLoaded", markActive);
+
 links.forEach(link => {
   const url = new URL(link.getAttribute("href"), location.href);
   const targetPage = url.pathname.split("/").pop() || "index.html";
@@ -64,6 +93,7 @@ links.forEach(link => {
     link.removeAttribute("aria-current");
   }
 });
+markActive();
 
 // Dil seçimi: qlobus + cari dil; basanda siyahı açılır.
 const ls = container.querySelector("#langSwitch");
