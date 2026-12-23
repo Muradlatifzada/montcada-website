@@ -3536,7 +3536,7 @@ a.is-soon .category-arrow,a.is-soon b,a.is-soon .collection-info>span{visibility
 .hp-tile .mc-sale{left:8px;top:8px;font-size:13px;padding:6px 8px}
 
 /* Krem fonda birləşmiş MONTCADA loqo naxışı (kölgə kimi) */
-html.theme-light:root body,html.theme-light section:not(.hero),html.theme-light main>div:not(.hero){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39.90' height='76.44' viewBox='0 0 95 182'%3E%3Cg fill='none' stroke='%236b5530' stroke-opacity='.10' stroke-width='3'%3E%3Cpath d='M0 0V182M95 0V182M0 0L75 50M95 0L20 50M0 182L75 132M95 182L20 132M20 50L30 42V64L47.5 57L65 64V42L75 50V132L65 140V118L47.5 125L30 118V140L20 132ZM0 103L20 94M95 103L75 94'/%3E%3C/g%3E%3C/svg%3E");background-attachment:scroll;background-size:39.90px 76.44px}
+html.theme-light:root body,html.theme-light section:not(.hero):not(.hp-about):not(.quote),html.theme-light main>div:not(.hero){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='39.90' height='76.44' viewBox='0 0 95 182'%3E%3Cg fill='none' stroke='%236b5530' stroke-opacity='.10' stroke-width='3'%3E%3Cpath d='M0 0V182M95 0V182M0 0L75 50M95 0L20 50M0 182L75 132M95 182L20 132M20 50L30 42V64L47.5 57L65 64V42L75 50V132L65 140V118L47.5 125L30 118V140L20 132ZM0 103L20 94M95 103L75 94'/%3E%3C/g%3E%3C/svg%3E");background-attachment:scroll;background-size:39.90px 76.44px}
 
 /* Üstünlüklər zolağı (Premium keyfiyyət, Davamlı…) bütün səhifələrdən götürüldü; slayd onun yerinə qədər uzanır */
 .site-benefits,section.benefits{display:none!important}
