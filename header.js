@@ -110,12 +110,15 @@ function renderSubbar() {
   const sec = currentPage === "mehsul.html" ? productSectionPage() : (SECTION_OF[currentPage] || currentPage);
   const items = SUBMENU[sec];
   if (!items) return;
+  // Əsas bölmə səhifəsində (məs. mebel.html) göstərmə — yalnız kateqoriya səhifəsinə girəndən sonra.
+  if (currentPage === sec) return;
   let activeSub = currentPage;
   if (currentPage === "mehsul.html") {
     const slug = new URLSearchParams(location.search).get("p");
     const pr = (window.MONTCADA_PRODUCTS || []).filter(x => x.slug === slug)[0];
     ((window.MONTCADA_CONFIG && window.MONTCADA_CONFIG.sections) || []).forEach(sc => (sc.categories || []).forEach(c => { if (pr && c.id === pr.category) activeSub = c.page; }));
   }
+  if (currentPage === "mehsul.html" && !items.some(it => it[0] === activeSub)) return;
   const bar = document.createElement("div");
   bar.setAttribute("role", "navigation");
   bar.className = "subbar";
